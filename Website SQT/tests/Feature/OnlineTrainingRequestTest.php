@@ -1,0 +1,109 @@
+<?php
+namespace Tests\Feature;
+
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class OnlineTrainingRequestTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guest_can_submit_a_request_without_an_account_and_admin_can_see_it(): void
+    {
+        Storage::fake('local');
+        $batch = \App\Models\Batch::where('method', 'UT Level II')->where('status', 'active')->firstOrFail();
+        \Carbon\Carbon::setTestNow('2026-11-11');
+        $this->post(route('online-training-requests.store'), ['applicant_type' => 'individual', 'name' => 'Test Participant', 'phone' => '08123456789', 'registration_type' => 'certification', 'batch_id' => $batch->id, 'training' => 'UT Level II', 'return_page' => 'home', 'cv' => UploadedFile::fake()->create('cv.pdf', 10, 'application/pdf'), 'ijazah' => UploadedFile::fake()->create('ijazah.pdf', 10, 'application/pdf'), 'photo' => UploadedFile::fake()->image('photo.jpg')])->assertRedirect(route('home').'#schedule')->assertSessionHas('online_registration_success');
+        \Carbon\Carbon::setTestNow();
+        $this->assertGuest();
+        $this->assertDatabaseHas('online_training_requests', ['name' => 'Test Participant', 'training' => 'UT Level II']);
+        $this->assertDatabaseHas('participants', ['name' => 'Test Participant', 'user_id' => null]);
+        $entry = DB::table('online_training_requests')->first();
+        Storage::disk('local')->assertExists([$entry->cv_path, $entry->ijazah_path, $entry->photo_path]);
+        $this->assertSame(0, DB::table('users')->count());
+        $this->seed(RoleSeeder::class);
+        $admin = User::factory()->create();
+        $admin->assignRole('Admin Training');
+        $this->actingAs($admin)->get(route('admin.participants.index'))->assertOk()->assertSee('Test Participant')->assertSee('UT Level II');
+        $this->actingAs($admin)->get(route('admin.online-registrations.show', $entry->id))->assertOk()->assertSee('Test Participant');
+        $this->actingAs($admin)->get(route('admin.online-registrations.document', [$entry->id, 'cv']))->assertOk();
+    }
+
+    public function test_invalid_request_is_not_saved(): void
+    {
+        $this->from(route('training'))->post(route('online-training-requests.store'), ['name' => '', 'training' => 'unknown', 'return_page' => 'training'])->assertSessionHasErrorsIn('onlineRegistration', ['name', 'phone', 'training']);
+        $this->assertDatabaseCount('online_training_requests', 0);
+    }
+
+    public function test_company_request_requires_contact_and_stores_delivery_details(): void
+    {
+        Storage::fake('local');
+        \Carbon\Carbon::setTestNow('2026-11-11');
+        $batch = \App\Models\Batch::where('method', 'UT Level II')->where('status', 'active')->firstOrFail();
+        $data = ['applicant_type' => 'company', 'company' => 'Example Company', 'name' => 'Participant', 'phone' => '08123456789', 'registration_type' => 'certification', 'batch_id' => $batch->id, 'training' => 'UT Level II', 'return_page' => 'home', 'cv' => UploadedFile::fake()->create('cv.pdf', 10, 'application/pdf'), 'ijazah' => UploadedFile::fake()->create('diploma.pdf', 10, 'application/pdf'), 'photo' => UploadedFile::fake()->image('photo.jpg')];
+        $this->post(route('online-training-requests.store'), $data)->assertSessionHasErrorsIn('onlineRegistration', ['contact_name', 'contact_phone', 'contact_email']);
+        $data['contact_name'] = 'Contact Person'; $data['contact_phone'] = '08123456788'; $data['contact_email'] = 'contact@example.com';
+        $this->post(route('online-training-requests.store'), $data)->assertSessionHas('online_registration_success');
+        $this->assertDatabaseHas('online_training_requests', ['applicant_type' => 'company', 'company' => 'Example Company', 'contact_name' => 'Contact Person', 'contact_email' => 'contact@example.com', 'email' => null]);
+        \Carbon\Carbon::setTestNow();
+    }
+
+    public function test_company_certificate_is_not_accessible_to_participant(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $user = User::factory()->create();
+        $user->assignRole('Participant');
+        $participant = \App\Models\Participant::create(['user_id' => $user->id, 'name' => 'Participant', 'phone' => '08123456789']);
+        $batch = \App\Models\Batch::where('method', 'UT Level II')->where('status', 'active')->firstOrFail();
+        DB::table('online_training_requests')->insert(['participant_id' => $participant->id, 'batch_id' => $batch->id, 'registration_type' => 'certification', 'applicant_type' => 'company', 'name' => 'Participant', 'email' => 'person@example.com', 'phone' => '08123456789', 'training' => $batch->method]);
+        $registration = \App\Models\Registration::create(['participant_id' => $participant->id, 'batch_id' => $batch->id, 'registration_type' => 'certification', 'passing_status' => 'lulus']);
+        $this->actingAs($user)->get(route('participant.download_cert', $registration->id))->assertForbidden();
+    }
+
+    public function test_initial_registration_rejects_closed_or_wrong_method_batches(): void
+    {
+        \Carbon\Carbon::setTestNow('2026-11-11');
+        $pending = \App\Models\Batch::where('method', 'UT Level II')->where('status', 'inactive')->firstOrFail();
+        $openOtherMethod = \App\Models\Batch::where('method', 'PT & MT Level II')->where('status', 'active')->firstOrFail();
+        foreach ([$pending, $openOtherMethod] as $batch) {
+            $this->post(route('online-training-requests.store'), ['name' => 'Test', 'email' => 'test@example.com', 'phone' => '08123456789', 'registration_type' => 'certification', 'batch_id' => $batch->id, 'training' => 'UT Level II', 'return_page' => 'home', 'cv' => UploadedFile::fake()->create('cv.pdf', 10, 'application/pdf'), 'ijazah' => UploadedFile::fake()->create('ijazah.pdf', 10, 'application/pdf'), 'photo' => UploadedFile::fake()->image('photo.jpg')])->assertSessionHasErrorsIn('onlineRegistration', ['batch_id']);
+        }
+        $this->assertDatabaseCount('online_training_requests', 0);
+        \Carbon\Carbon::setTestNow();
+    }
+
+    public function test_schedule_shows_three_upcoming_batches_and_full_calendar(): void
+    {
+        \Carbon\Carbon::setTestNow('2026-11-11');
+        $this->assertSame(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'], \App\Models\Batch::whereYear('start_date', 2027)->orderBy('start_date')->pluck('batch_number')->all());
+        $response = $this->get(route('training'))->assertOk();
+        $response->assertSee('Open Registration')->assertSee('On Schedule')->assertSee('09 Nov 2027')->assertSee('15 Dec 2027');
+        \Carbon\Carbon::setTestNow();
+    }
+
+    public function test_schedule_counts_online_requests_and_registered_participants_only_once(): void
+    {
+        \Carbon\Carbon::setTestNow('2026-11-11');
+        $batch = \App\Models\Batch::where('method', 'UT Level II')->where('status', 'active')->firstOrFail();
+        $participant = \App\Models\Participant::create(['name' => 'Seat Test', 'phone' => '08123456789']);
+        DB::table('online_training_requests')->insert(['participant_id' => $participant->id, 'batch_id' => $batch->id, 'name' => 'Seat Test', 'email' => 'seat@example.com', 'phone' => '08123456789', 'training' => $batch->method]);
+        \App\Models\Registration::create(['participant_id' => $participant->id, 'batch_id' => $batch->id, 'status' => 'lunas']);
+        $this->assertSame(1, $batch->requestedSeatsCount());
+        $this->get(route('home'))->assertOk()->assertSee('17 of 18 seats remaining')->assertDontSee('SQT calendar');
+        \Carbon\Carbon::setTestNow();
+    }
+
+    public function test_request_list_requires_authorized_admin(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $user = User::factory()->create();
+        $user->assignRole('Participant');
+        $this->actingAs($user)->get(route('admin.participants.index'))->assertForbidden();
+        $this->actingAs($user)->get(route('admin.online-registrations.document', [1, 'cv']))->assertForbidden();
+    }
+}

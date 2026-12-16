@@ -1,0 +1,209 @@
+<section id="about" class="scroll-mt-40 overflow-hidden bg-red-50 bg-dots hero-dots md:scroll-mt-24">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-red-800">NDT consumables · MR Chemie</p>
+            <div class="mr-chemie-logo mt-4"><img src="{{ asset('images/mr-chemie-logo.png') }}" alt="MR Chemie NDT Materials"></div>
+            <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">@foreach (preg_split('/(invisible visible)/i', website_content('consumables', 'heading'), -1, PREG_SPLIT_DELIM_CAPTURE) as $part)@if (strcasecmp($part, 'invisible visible') === 0)<span class="hero-marker">{{ $part }}</span>@else{{ $part }}@endif @endforeach</h1>
+            <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">{{ website_content('consumables', 'description') }}</p>
+            <a href="#premium-series" class="mt-8 inline-flex rounded bg-red-800 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-red-900">Explore products &rarr;</a>
+        </div>
+        <div id="consumables-hero-carousel" role="region" aria-roledescription="carousel" aria-label="MR Chemie product images" class="w-full">
+            <div class="flex aspect-[600/365] items-center justify-center">
+                @foreach ([['penetrant-trio.png', 'MR Chemie penetrant, developer and remover'], ['magnetic-enhanced.png', 'Illustration of MR Chemie magnetic particle inspection products'], ['smartchoice-premium-caps.png', 'MR Chemie SmartChoice products']] as [$image, $alt])
+                    <div data-hero-slide class="h-full w-full" {{ $loop->first ? '' : 'hidden' }}><img src="{{ asset('images/mr-chemie/hero/'.$image) }}" alt="{{ $alt }}" class="h-full w-full object-contain {{ $image === 'magnetic-enhanced.png' ? 'hero-magnetic-aligned' : '' }}"></div>
+                @endforeach
+                <div data-hero-slide hidden class="high-temp-slide h-full w-full" role="img" aria-label="MR 68 H penetrant, MR 70 H developer and MR 91 H remover for high-temperature inspection">
+                    <div class="high-temp-frame">
+                        @for ($i = 1; $i <= 3; $i++)<img src="{{ asset('images/mr-chemie/hero/high-temp-enhanced.png') }}" alt="" aria-hidden="true" class="high-temp-cutout high-temp-cutout-{{ $i }}">@endfor
+                    </div>
+                </div>
+            </div>
+            <p id="consumables-hero-label" class="mt-3 text-center text-sm font-bold uppercase tracking-widest text-red-800" aria-live="polite">Penetrant Material</p>
+            <div class="mt-4 flex justify-center gap-2" aria-label="Choose product image">
+                @foreach (['Penetrant Material', 'Magnetic Particle', 'SmartChoice', 'High Temp'] as $label)<button type="button" data-hero-dot="{{ $loop->index }}" aria-label="Show {{ $label }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" class="hero-product-dot h-3 w-3 rounded-full bg-red-200 hover:bg-red-600"></button>@endforeach
+            </div>
+        </div>
+    </div>
+</section>
+<nav id="catalogue-navigation" aria-label="Catalogue navigation" class="sticky z-40 mx-auto flex max-w-7xl flex-wrap gap-2 border-b border-blue-100 bg-white px-6 py-4 text-sm font-semibold before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:border-b before:border-blue-100 before:bg-white sm:px-8" style="top:var(--public-header-height, 80px)">
+    <a href="#chemie-discovery">About MR Chemie</a><a href="#premium-series">Premium Series</a><a href="#smartchoice">SmartChoice</a><a href="#high-temperature">High Temp</a><a href="#coverage-calculator">Savings Calculator</a>
+</nav>
+<style>#consumables-hero-carousel [data-hero-slide][hidden]{display:none}.hero-product-dot[aria-pressed="true"]{background:#991b1b}.hero-magnetic-products{filter:saturate(1.2) contrast(1.04);transform:scale(1.04)}</style>
+<style>
+    .hero-magnetic-aligned{transform:scale(1.08)}
+    .high-temp-slide{display:flex;align-items:center;justify-content:center}.high-temp-frame{position:relative;height:100%;aspect-ratio:3/2;max-width:100%}.high-temp-cutout{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.high-temp-cutout-1{clip-path:polygon(14.7% 4%,15.3% 2%,34.8% 2%,35.5% 4%,35.5% 96%,34.8% 98%,15.3% 98%,14.7% 96%)}.high-temp-cutout-2{clip-path:polygon(39.5% 4%,40.2% 2%,59.8% 2%,60.5% 4%,60.5% 96%,59.8% 98%,40.2% 98%,39.5% 96%)}.high-temp-cutout-3{clip-path:polygon(64.5% 4%,65.2% 2%,84.8% 2%,85.5% 4%,85.5% 96%,84.8% 98%,65.2% 98%,64.5% 96%)}
+</style>
+<script>(() => { const carousel = document.getElementById('consumables-hero-carousel'); const slides = [...carousel.querySelectorAll('[data-hero-slide]')], dots = [...carousel.querySelectorAll('[data-hero-dot]')], labels = ['Penetrant Material', 'Magnetic Particle', 'SmartChoice', 'High Temp'], reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');let current=0,timer;const show=i=>{current=i;slides.forEach((slide,index)=>slide.hidden=index!==i);dots.forEach((button,index)=>button.setAttribute('aria-pressed',String(index===i)));document.getElementById('consumables-hero-label').textContent=labels[i]};const start=()=>{clearInterval(timer);if(!reducedMotion.matches&&slides.length>1)timer=setInterval(()=>show((current+1)%slides.length),3000)};dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start()}));reducedMotion.addEventListener?.('change',start);start(); })();</script>
+<section id="chemie-discovery" aria-labelledby="consumables-video-title" class="bg-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-14 pb-6 sm:px-8 sm:pt-16 sm:pb-8 lg:grid-cols-2 lg:gap-20 xl:gap-24">
+        <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-red-800">MR Chemie</p>
+        <h2 id="consumables-video-title" class="mt-3 text-3xl font-bold tracking-tight text-slate-900">Discover MR Chemie</h2>
+        <div class="mt-4 max-w-xl space-y-4 leading-relaxed text-slate-600">
+            <p>We are MR Chemie and <strong>we make the invisible visible.</strong></p>
+            <p><strong>Now Available in Indonesia at PT Sarana Quality Teknik.</strong> Produk NDT dari Jerman kini hadir di Balikpapan untuk mendukung kebutuhan inspeksi Anda.</p>
+            <p>MR Chemie menyediakan pilihan penetrant, developer, cleaner, dan material magnetic particle untuk membantu menghasilkan indikasi yang jelas. Pilihan produknya mendukung berbagai kebutuhan pengujian permukaan, termasuk inspeksi visual dan fluoresen.</p>
+            <p class="text-sm font-semibold text-red-800">#NDTIndonesia #MRChemie #NDTMaterials #PenetrantTesting #MagneticParticleTesting #Balikpapan</p>
+        </div>
+        </div>
+        <div class="w-full" role="region" aria-roledescription="carousel" aria-label="MR Chemie product highlights" id="chemie-carousel">
+            <div class="relative overflow-hidden rounded-2xl border border-red-100 bg-white">
+                <div class="chemie-slide aspect-video bg-slate-900" role="group" aria-roledescription="slide" aria-label="1 of 4"><iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/lqxvy5WUffE" title="MR Chemie video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                <div class="chemie-slide" role="group" aria-roledescription="slide" aria-label="2 of 4" hidden><img src="{{ asset('images/mr-chemie/carousel/coverage.png') }}" alt="MR Chemie surface area coverage test comparison" class="block aspect-video w-full object-contain" loading="lazy"></div>
+                <div class="chemie-slide" role="group" aria-roledescription="slide" aria-label="3 of 4" hidden><img src="{{ asset('images/mr-chemie/carousel/ecoline.png') }}" alt="MR Chemie Ecoline product information" class="block aspect-video w-full object-contain" loading="lazy"></div>
+                <div class="chemie-slide" role="group" aria-roledescription="slide" aria-label="4 of 4" hidden><img src="{{ asset('images/mr-chemie/carousel/comparison.png') }}" alt="Fluorescent inspection comparison between MR Chemie and competitor B" class="block aspect-video w-full object-contain" loading="lazy"></div>
+                <button type="button" data-chemie-prev aria-label="Previous slide" class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/70 text-2xl text-white hover:bg-red-800">&#8249;</button>
+                <button type="button" data-chemie-next aria-label="Next slide" class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/70 text-2xl text-white hover:bg-red-800">&#8250;</button>
+            </div>
+            <div class="mt-4 flex justify-center gap-2" aria-label="Choose slide">
+                @for ($slide = 0; $slide < 4; $slide++)
+                    <button type="button" data-chemie-dot="{{ $slide }}" aria-label="Show slide {{ $slide + 1 }}" aria-pressed="{{ $slide === 0 ? 'true' : 'false' }}" class="chemie-carousel-dot h-3 w-3 rounded-full bg-red-200 transition-colors hover:bg-red-600"></button>
+                @endfor
+            </div>
+        </div>
+        <style>.chemie-slide[hidden] { display: none; } .chemie-carousel-dot[aria-pressed="true"] { background-color: #991b1b; }</style>
+        <script>(() => { const carousel = document.getElementById('chemie-carousel'); const slides = [...carousel.querySelectorAll('.chemie-slide')]; const dots = [...carousel.querySelectorAll('[data-chemie-dot]')]; const video = carousel.querySelector('iframe'); let current = 0; const show = (index) => { const next = (index + slides.length) % slides.length; if (current === 0 && next !== 0) video.src = video.src; current = next; slides.forEach((slide, i) => slide.hidden = i !== current); dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current))); }; carousel.querySelector('[data-chemie-prev]').addEventListener('click', () => show(current - 1)); carousel.querySelector('[data-chemie-next]').addEventListener('click', () => show(current + 1)); dots.forEach((dot, i) => dot.addEventListener('click', () => show(i))); })();</script>
+    </div>
+</section>
+<section class="bg-white">
+<div class="mx-auto max-w-7xl px-6 sm:px-8 pt-6 pb-14">
+    @php($series = ['premium-series' => 'Premium Series', 'smartchoice' => 'SmartChoice', 'high-temperature' => 'High Temp'])
+    @php($seriesDescriptions = [
+        'premium-series' => 'Explore the Premium Series, including selected low-toxicity and biodegradable products for penetrant and magnetic particle testing. Refer to each product specification and safety data sheet for its properties.',
+        'smartchoice' => 'Discover SmartChoice, an affordable range of penetrants, developers, cleaners and magnetic particle inspection materials.',
+        'high-temperature' => 'Explore the High Temp range, designed for inspection at elevated temperatures. Check each product specification for its applicable temperature range.',
+    ])
+    @php($productDescriptions = website_content('consumables', 'products', []))
+    @php($threeAkImages = [
+        'MR 72' => 'https://3akchemie.com/wp-content/uploads/2023/03/WhatsApp-Image-2022-10-22-at-1.30.56-PM-700x700.jpeg',
+        'MR 76 S' => 'https://3akchemie.com/wp-content/uploads/2023/03/WhatsApp-Image-2022-10-22-at-1.30.56-PM-1-700x700.jpeg',
+        'MR 76 F' => 'https://3akchemie.com/wp-content/uploads/2023/03/MR76F-700x700.jpg',
+        'MR 114 HB' => 'https://3akchemie.com/wp-content/uploads/2023/03/MR-114HB-copy-700x700.jpg',
+        'MR 76 SH' => 'https://3akchemie.com/wp-content/uploads/2023/03/MR-76SH-copy-700x700.jpg',
+        'MR 68 H' => 'https://3akchemie.com/wp-content/uploads/2023/03/MR-68H-700x700.jpg',
+        'MR 70 H' => 'https://3akchemie.com/wp-content/uploads/2023/03/MR-70H-700x700.jpg',
+        'MR 91 H' => 'https://3akchemie.com/wp-content/uploads/2023/03/MR-91H-700x700.jpg',
+        'MR 62' => 'https://3akchemie.com/wp-content/uploads/2023/03/WhatsApp-Image-2022-10-22-at-1.32.07-PM-1-700x700.jpeg',
+        'MR 672 F' => 'https://3akchemie.com/wp-content/uploads/2023/03/MR-672F-700x700.jpg',
+        'MR 67' => 'https://3akchemie.com/wp-content/uploads/2023/02/MR-67-Bulk-1-scaled-300x300.jpg',
+        'MR 79' => 'https://3akchemie.com/wp-content/uploads/2023/03/MR-79-700x700.jpg',
+        'MR 70 I' => 'https://3akchemie.com/wp-content/uploads/2023/03/WhatsApp-Image-2023-01-12-at-7.32.09-PM-1-700x700.jpeg',
+        'MR 70' => 'https://3akchemie.com/wp-content/uploads/2023/03/WhatsApp-Image-2022-10-22-at-1.32.09-PM-1-700x700.jpeg',
+        'SP-10' => 'https://3akchemie.com/wp-content/uploads/2023/03/Smart-Choice-SP-10-700x700.jpg',
+        'WP-15' => 'https://3akchemie.com/wp-content/uploads/2023/03/Smart-Choice-WP-15-700x700.jpg',
+        'SC-20' => 'https://3akchemie.com/wp-content/uploads/2023/03/Smart-Choice-SP-20-700x700.jpg',
+        'SD-30' => 'https://3akchemie.com/wp-content/uploads/2023/03/Smart-Choice-SP-30-700x700.jpg',
+        'MR 230' => 'https://3akchemie.com/wp-content/uploads/2023/03/MR-230-copy-700x700.jpg',
+    ])
+    <div class="max-w-2xl pt-10 sm:pt-14">
+        <p class="text-xs font-bold uppercase tracking-widest text-red-800">Consumables catalogue</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">NDT inspection materials</h2>
+        <p class="mt-4 leading-relaxed text-slate-600">Explore MR Chemie penetrants, developers, cleaners, and magnetic particle inspection materials available through PT Sarana Quality Teknik.</p>
+    </div>
+    <p class="text-sm text-slate-600">Select a product to see its application and download its documents.</p>
+    @foreach ($series as $slug => $name)
+        <section id="{{ $slug }}" class="catalogue-category mt-10 border-t border-red-100 pt-6">
+            <h2 class="text-2xl font-bold text-red-900">{{ $name }}</h2>
+            <p class="mt-2 mb-5 max-w-3xl leading-relaxed text-slate-600">{{ $seriesDescriptions[$slug] }}</p>
+            <div class="grid auto-rows-fr grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+                @foreach ($catalog->where('series', $slug) as $product)
+                    @php($product['description'] = $productDescriptions[$product['code']] ?? $product['description'])
+                    @php($productImage = $threeAkImages[$product['code']] ?? asset('images/mr-chemie/'.$product['image']))
+                    @php($dialogId = 'product-'.$slug.'-'.$loop->index)
+                    <div class="product-card h-full overflow-hidden rounded-lg border border-slate-200 bg-white">
+                        <button type="button" class="group block h-full w-full cursor-pointer p-3 text-center focus-visible:outline-red-800" onclick="document.getElementById('{{ $dialogId }}').showModal()" aria-label="Details for {{ $product['code'] }}" aria-haspopup="dialog">
+                            <img loading="lazy" class="h-40 sm:h-48 w-full object-contain" src="{{ $productImage }}" data-fallback="{{ asset('images/mr-chemie/'.$product['image']) }}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="{{ $product['code'] }}">
+                            <span class="mt-2 block font-bold text-slate-900 group-hover:text-red-700">{{ $product['code'] }}</span>
+                            <span class="mt-1 block text-sm text-slate-600 group-hover:text-red-700">{{ $product['description'] }}</span>
+                        </button>
+                        <dialog id="{{ $dialogId }}" aria-labelledby="{{ $dialogId }}-title" class="product-dialog">
+                            <div class="product-dialog-header flex items-start justify-between gap-4 border-b border-red-100 bg-red-50 px-6 py-5 sm:px-8">
+                                <div><p class="text-xs font-bold uppercase tracking-widest text-red-800">MR Chemie <span class="text-red-400">/</span> {{ $name }}</p><h3 id="{{ $dialogId }}-title" class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ $product['code'] }}</h3></div>
+                                <form method="dialog"><button aria-label="Close product details" class="flex h-10 w-10 items-center justify-center rounded-full border border-red-200 bg-white text-2xl leading-none text-red-800 hover:bg-red-100">&times;</button></form>
+                            </div>
+                            <div class="grid gap-6 p-6 sm:grid-cols-2 sm:gap-8 sm:p-8">
+                                <div class="flex min-h-52 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-5"><img loading="lazy" class="h-56 w-full object-contain sm:h-64" src="{{ $productImage }}" data-fallback="{{ asset('images/mr-chemie/'.$product['image']) }}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="{{ $product['code'] }}"></div>
+                                <div class="flex flex-col justify-center">
+                                    <h4 class="text-xs font-bold uppercase tracking-widest text-red-800">About this product</h4>
+                                    <p class="mt-3 text-base leading-relaxed text-slate-700">{{ $product['description'] }}</p>
+                                    <div class="mt-6 border-t border-slate-200 pt-5"><h4 class="text-xs font-bold uppercase tracking-widest text-red-800">Product documents</h4>
+                                    <p class="mt-2 text-sm text-slate-500">Download the available documents below.</p>
+                                    <div class="mt-4 space-y-2 text-sm">
+                                        @foreach ($product['documents'] as $label => $url)
+                                            <a class="flex w-fit items-center gap-2 font-semibold text-red-800 underline underline-offset-4 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800" href="{{ $url }}" download><span>{{ $label }} <span class="font-normal">(PDF)</span></span><span aria-hidden="true">&darr;</span></a>
+                                        @endforeach
+                                        @unless (isset($product['documents']['MSDS / SDS']))
+                                            <a class="block text-red-800 underline" href="mailto:sales@saranaqt.web.id?subject={{ rawurlencode('SDS request for '.$product['code']) }}">Request the SDS from SQT</a>
+                                        @endunless
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </dialog>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endforeach
+    <section id="coverage-calculator" aria-labelledby="coverage-calculator-title" class="mt-14 rounded-2xl border border-red-100 bg-red-50 p-6 sm:p-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-red-800">MR Chemie · White Contrast Paint</p>
+        <h2 id="coverage-calculator-title" class="mt-3 text-3xl font-bold tracking-tight text-slate-900">White Contrast Paint Savings Calculator</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate-700">Estimate the quantity and cost of white contrast paint for magnetic particle testing, using the surface coverage shown in the reference test.</p>
+        <div class="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+        <figure class="overflow-hidden rounded-xl border border-red-100 bg-white">
+            <img src="{{ asset('images/mr-chemie/carousel/coverage.png') }}" alt="Reference surface coverage test: MR Chemie 4 square metres, competitors 2.2, 2.3 and 2.4 square metres" class="block h-auto w-full" loading="lazy">
+            <figcaption class="border-t border-red-100 px-4 py-3 text-sm text-slate-600">White contrast paint surface coverage test used as the basis for this estimate.</figcaption>
+        </figure>
+        <div>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <label class="text-sm font-semibold text-slate-800">Surface area (m²)<input id="coverage-area" type="number" min="0.01" step="any" value="100" class="mt-2 block w-full rounded-lg border border-red-200 bg-white px-3 py-3 font-normal text-slate-900"></label>
+            <label class="text-sm font-semibold text-slate-800">Comparison<select id="coverage-competitor" class="mt-2 block w-full rounded-lg border border-red-200 bg-white px-3 py-3 font-normal text-slate-900"><option value="2.2">Competitor 1 · 2.2 m²</option><option value="2.3">Competitor 2 · 2.3 m²</option><option value="2.4">Competitor 3 · 2.4 m²</option></select></label>
+            <label class="text-sm font-semibold text-slate-800">MR Chemie price per unit (Rp)<input id="coverage-mr-price" type="number" min="0" step="any" placeholder="Enter price" class="mt-2 block w-full rounded-lg border border-red-200 bg-white px-3 py-3 font-normal text-slate-900"></label>
+            <label class="text-sm font-semibold text-slate-800">Competitor price per unit (Rp)<input id="coverage-other-price" type="number" min="0" step="any" placeholder="Enter price" class="mt-2 block w-full rounded-lg border border-red-200 bg-white px-3 py-3 font-normal text-slate-900"></label>
+        </div>
+        <div aria-live="polite" id="coverage-result" class="mt-6 rounded-xl border border-red-100 bg-white p-5"></div>
+        <p class="mt-4 text-sm leading-relaxed text-slate-600">Reference: MR Chemie 4 m² versus competitors 2.2, 2.3 or 2.4 m² per equivalent test unit. Estimated quantities are rounded up to whole units. The reference image does not specify package sizes or test conditions; actual coverage and costs may differ.</p>
+        </div>
+        </div>
+        <div class="mt-8 border-t border-red-200 pt-6">
+            <h3 class="text-lg font-bold text-red-900">Why can it be more economical?</h3>
+            <p class="mt-2 max-w-4xl leading-relaxed text-slate-700">The potential savings come from coverage and contrast, rather than assuming there is more paint in the can. MR Chemie white contrast paint can provide clear contrast with fewer coats, helping you cover more surface with less product. The number of coats needed depends on the surface and application conditions.</p>
+            <p class="mt-4 leading-relaxed text-slate-700">For a product demonstration, contact Muhammad Toha through the SQT team.</p>
+            <a href="https://wa.me/62811546205?text=Hello%2C%20I%20would%20like%20to%20request%20a%20white%20contrast%20paint%20demonstration%20with%20Muhammad%20Toha." target="_blank" rel="noopener noreferrer" class="mt-3 inline-block font-semibold text-red-800 underline underline-offset-4 hover:text-red-900">Request a demo with Muhammad Toha &rarr;</a>
+        </div>
+    </section>
+    <script>(() => {
+        const ids = ['coverage-area', 'coverage-competitor', 'coverage-mr-price', 'coverage-other-price'];
+        const inputs = ids.map(id => document.getElementById(id));
+        const output = document.getElementById('coverage-result');
+        const money = value => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
+        function update() {
+            const [area, competitor, mrPrice, otherPrice] = inputs.map(input => input.valueAsNumber ?? Number(input.value));
+            const coverage = Number(inputs[1].value);
+            if (!Number.isFinite(area) || area <= 0) { output.textContent = 'Enter a surface area greater than zero.'; return; }
+            const mrUnits = Math.ceil(area / 4), otherUnits = Math.ceil(area / coverage);
+            const quantities = `MR Chemie: ${mrUnits} units · Competitor: ${otherUnits} units · ${otherUnits - mrUnits} fewer units estimated`;
+            if (!Number.isFinite(mrPrice) || !Number.isFinite(otherPrice) || mrPrice < 0 || otherPrice < 0) { output.textContent = `${quantities}. Enter both unit prices to compare costs.`; return; }
+            const mrCost = mrUnits * mrPrice, otherCost = otherUnits * otherPrice, difference = otherCost - mrCost;
+            output.textContent = `${quantities}. MR Chemie: ${money(mrCost)} · Competitor: ${money(otherCost)} · ${difference >= 0 ? 'Estimated saving' : 'Estimated additional cost'}: ${money(Math.abs(difference))}.`;
+        }
+        inputs.forEach(input => input.addEventListener('input', update));
+        update();
+    })();</script>
+    <a class="mt-10 inline-block text-sm underline" href="{{ route('consumables.dashboard') }}">Consumables dashboard</a>
+</div>
+</section>
+<style>
+.catalogue-category { scroll-margin-top: calc(var(--public-header-height, 80px) + var(--catalogue-navigation-height, 80px) + 12px); }
+.product-dialog { width: min(92vw, 760px); max-height: 85vh; padding: 0; border: 0; border-radius: 16px; box-shadow: 0 20px 60px #0005; }
+.product-dialog::backdrop { background: rgba(15, 23, 42, .65); }
+</style>
+<script>
+    (() => {
+        const nav = document.getElementById('catalogue-navigation');
+        const updateNavHeight = () => document.documentElement.style.setProperty('--catalogue-navigation-height', `${nav.getBoundingClientRect().height}px`);
+        updateNavHeight();
+        if (window.ResizeObserver) new ResizeObserver(updateNavHeight).observe(nav);
+        else window.addEventListener('resize', updateNavHeight);
+    })();
+</script>

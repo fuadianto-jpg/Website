@@ -1,0 +1,45 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+/.codex/
+/.cursor/
+/.idea/
+/.nova/
+/.vscode/
+/.zed/
+
+# Environment, Secrets & Credentials (JANGAN DI-COMMIT)
+.env
+.env.*
+!.env.example
+auth.json
+*.key
+*.pem
+
+# Dependencies & Build Artifacts
+node_modules/
+vendor/
+public/build/
+public/hot
+public/storage
+public/fonts-manifest.dev.json
+
+# Logs & Test Caches
+*.log
+.phpunit.result.cache
+.phpunit.cache/
+.phpactor.json
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+storage/sf_proc_*
+
+# Local Scratch, Temp, Output & Deployment Archives
+scratch/
+tmp/
+output/
+deployment-build/
+count())
+New Text Document.txt
+*.zip
+*.tar.gz

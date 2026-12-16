@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.client-marquee { overflow: hidden; }
+.client-marquee-track, .client-marquee-group { display: flex; width: max-content; align-items: center; }
+.client-marquee-track { animation: client-marquee-scroll 100s linear infinite; }
+.client-marquee-group { gap: 1rem; padding-right: 1rem; }
+.client-logo { display: flex; width: 150px; height: 84px; flex: 0 0 auto; align-items: center; justify-content: center; padding: .65rem; border: 1px solid #e2e8f0; border-radius: .75rem; background: white; overflow: hidden; }
+.client-logo svg { display: block; width: 100%; height: 100%; }
+.client-marquee:is(:hover, :focus-within) .client-marquee-track { animation-play-state: paused; }
+@keyframes client-marquee-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .client-marquee { overflow-x: auto; } .client-marquee-track { animation: none; } .client-marquee-group[aria-hidden="true"] { display: none; } }
+
+@media (max-width: 767px) {
+    .public-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .public-header-inner > a { grid-column: 1; grid-row: 1; }
+    #public-login { grid-column: 2; grid-row: 1; justify-self: end; }
+    #mobile-menu-toggle { grid-column: 1; grid-row: 2; justify-self: start; margin-left: 0; }
+    #public-navigation { grid-column: 1 / -1; grid-row: 3; }
+}
+
+/* Keep the section navigation compact and usable on narrow screens. */
+@media (max-width: 639px) {
+    .site-highlights :is(#home-nav, #training-nav, #catalogue-navigation, #equipment-nav, #contact-nav, #calibration-nav) {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .site-highlights :is(#home-nav, #training-nav, #catalogue-navigation, #equipment-nav, #contact-nav, #calibration-nav)::-webkit-scrollbar { display: none; }
+    .site-highlights :is(#home-nav, #training-nav, #catalogue-navigation, #equipment-nav, #contact-nav, #calibration-nav) a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+    .site-highlights dialog {
+        max-width: calc(100vw - 1.5rem);
+        max-height: calc(100dvh - 1.5rem);
+    }
+    .home-hero > div { padding-inline: 1.25rem; }
+}
+
+.instagram-contact-icon { background: linear-gradient(135deg, #6d3dc6, #c13584, #f77737); }
+.instagram-contact-icon:hover { filter: brightness(.9); }
+.method-card { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+.method-card:hover { transform: translateY(-4px); border-color: currentColor; box-shadow: 0 12px 24px rgba(15, 23, 42, .1); }
+.method-code { align-self: flex-start; font-size: 1.9rem; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; background: linear-gradient(transparent 55%, color-mix(in srgb, currentColor 18%, transparent) 55%, color-mix(in srgb, currentColor 18%, transparent) 92%, transparent 92%); }
+.method-status { display: inline-block; border: 1px solid currentColor; border-radius: 9999px; padding: .3rem .7rem; font-size: .75rem; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .method-card { transition: none; } .method-card:hover { transform: none; } }
+
+/* Translucent marker accents follow the colour of each service. */
+.site-highlights { --marker-color: rgba(147, 197, 253, .55); }
+.highlight-red { --marker-color: rgba(252, 165, 165, .55); }
+.highlight-green { --marker-color: rgba(155, 242, 44, .58); }
+.highlight-gray { --marker-color: rgba(148, 163, 184, .45); }
+.highlight-orange { --marker-color: rgba(253, 186, 116, .55); }
+.hero-marker {
+    background: linear-gradient(transparent 65%, var(--marker-color) 65%, var(--marker-color) 94%, transparent 94%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.site-highlights :is(#home-nav, #training-nav, #catalogue-navigation, #equipment-nav, #contact-nav, #calibration-nav) a {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    padding: .5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: .3rem;
+    background: transparent;
+    color: #334155;
+    font-size: .8125rem;
+    transition: border-color 180ms ease;
+}
+.site-highlights :is(#home-nav, #training-nav, #catalogue-navigation, #equipment-nav, #contact-nav, #calibration-nav) a[aria-current="location"] {
+    border-color: transparent;
+    background: transparent;
+}
+.site-highlights :is(#home-nav, #training-nav, #catalogue-navigation, #equipment-nav, #contact-nav, #calibration-nav) a[aria-current="location"]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 5% -2%;
+    background: #e2e8f0;
+    border-radius: .2rem;
+}
+.site-highlights :is(#chemie-discovery, #coverage-calculator, #calibration-enquiries, #calibration-process) {
+    scroll-margin-top: calc(var(--public-header-height, 80px) + 5.5rem);
+}
+.site-highlights :is(a, button).underline {
+    background-image: linear-gradient(var(--marker-color), var(--marker-color));
+    background-repeat: no-repeat;
+    background-position: left 88%;
+    background-size: 0 0.5em;
+    transition: background-size 180ms ease;
+}
+.site-highlights :is(a, button).underline:is(:hover, :focus-visible) { background-size: 100% 0.5em; }
+@media (prefers-reduced-motion: reduce) {
+    .site-highlights :is(a, button).underline { transition: none; }
+}
+
+.home-gallery {
+    max-width: 760px;
+    margin-inline: auto;
+}
+.gallery-dot {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 9999px;
+    background: #cbd5e1;
+    cursor: pointer;
+}
+.gallery-dot[aria-pressed="true"] { background: #0056b3; }
+.gallery-dot:focus-visible {
+    outline: 2px solid #0056b3;
+    outline-offset: 3px;
+}
+
+.product-card {
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.product-card:hover,
+.product-card:focus-within {
+    border-color: #b91c1c;
+    box-shadow: inset 0 0 0 1px #b91c1c, 0 0 0 2px rgba(185, 28, 28, .12), 0 0 18px rgba(220, 38, 38, .25);
+}
+
+.mr-chemie-logo {
+    position: relative;
+    width: min(220px, 100%);
+    height: 58px;
+    overflow: hidden;
+}
+.mr-chemie-logo img {
+    position: absolute;
+    width: 225%;
+    max-width: none;
+    height: auto;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.online-file {
+    min-height: 44px;
+    padding: 0;
+    cursor: pointer;
+}
+.online-file::file-selector-button {
+    margin-right: 12px;
+    padding: 11px 16px;
+    border: 0;
+    border-right: 1px solid #cbd5e1;
+    background: #eff6ff;
+    color: #1e40af;
+    font-weight: 600;
+    cursor: pointer;
+}
+.online-file:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.bg-dots {
+    background-image: radial-gradient(circle, #9eb8d6 1.3px, transparent 1.4px);
+    background-size: 24px 24px;
+}
+.home-geometric,
+.bg-dots,
+.home-geometric-section::before {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23799fc8' stroke-opacity='.55' stroke-width='.7'%3E%3Cpath d='M0 17 135 152 M-18 28 113 159 M18 0 160 142 M42 0 160 118 M0 55 105 160 M62 0 160 98 M0 88 72 160 M91 0 160 69 M0 132 28 160 M132 0 160 28 M160 19 19 160 M160 41 41 160 M138 0 0 138 M112 0 0 112 M85 0 0 85 M160 73 73 160 M160 102 102 160 M52 0 0 52 M160 140 140 160'/%3E%3C/g%3E%3Cg fill='none' stroke='%23799fc8' stroke-opacity='.65' stroke-width='1' stroke-dasharray='13 5 3 8'%3E%3Cpath d='M0 22 138 160 M0 49 111 160 M25 0 160 135 M55 0 160 105 M160 25 25 160 M130 0 0 130 M100 0 0 100 M160 75 75 160'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23799fc8' stroke-opacity='.48' stroke-width='.8' stroke-dasharray='22 9 4 7 11 13'%3E%3Cpath d='M0 10 150 160 M0 72 88 160 M36 0 160 124 M80 0 160 80 M160 12 12 160 M123 0 0 123 M160 57 57 160 M160 114 114 160'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 144px 144px, 144px 144px;
+    background-blend-mode: multiply;
+}
+.home-geometric {
+    background-size: 144px 144px, 144px 144px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .home-geometric,
+    .home-geometric-section::before,
+    .bg-dots.hero-dots { animation: home-shapes-drift 24s linear infinite; }
+    @keyframes home-shapes-drift {
+        from { background-position: 0 0, 0 0; }
+        to { background-position: 144px 144px, -288px 144px; }
+    }
+    .home-geometric { animation-name: home-hero-shapes-drift; }
+    @keyframes home-hero-shapes-drift {
+        from { background-position: 0 0, 0 0; }
+        to { background-position: 144px 144px, -288px 144px; }
+    }
+    .hero-dots { animation: hero-dots-drift 9s linear infinite; }
+    .home-ndt-pulse path { stroke-dasharray: 220; animation: ndt-pulse-scan 2.5s linear infinite; }
+    @keyframes hero-dots-drift {
+        from { background-position: 0 0; }
+        to { background-position: 24px 24px; }
+    }
+    @keyframes ndt-pulse-scan {
+        from { stroke-dashoffset: 220; }
+        to { stroke-dashoffset: -220; }
+    }
+}
+.site-highlights .hero-dots > div:first-child {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+@media (min-width: 640px) {
+    .site-highlights .hero-dots > div:first-child { padding-top: 5rem; padding-bottom: 5rem; }
+}
+@media (min-width: 1024px) {
+    .site-highlights .home-hero,
+    .site-highlights .hero-dots {
+        min-height: 48rem;
+        display: flex;
+        align-items: center;
+    }
+    .site-highlights .home-hero > div:first-child,
+    .site-highlights .hero-dots > div:first-child {
+        width: 100%;
+    }
+    .site-highlights .hero-dots > div:first-child { padding-top: 8rem; padding-bottom: 8rem; }
+}
+.text-highlight {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+}
+.text-highlight-inline {
+    background: linear-gradient(to bottom, transparent 60%, #bfdbfe 60%, #bfdbfe 94%, transparent 94%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.text-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: -4px;
+    right: -4px;
+    height: 40%;
+    background-color: #bfdbfe; /* brand-200 */
+    z-index: -1;
+    border-radius: 4px;
+}
+
+/* Contact calendar uses the existing hero illustrations. */
+.sqt-calendar {
+    width: min(1050px, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    color: #0f172a;
+    background: #fff;
+    box-shadow: 0 24px 80px rgb(15 23 42 / .2);
+    overscroll-behavior: contain;
+}
+.sqt-calendar::backdrop { background: rgb(15 23 42 / .6); }
+.sqt-calendar-header, .sqt-calendar-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.75rem; }
+.sqt-calendar-eyebrow { color: #9a3412; text-transform: uppercase; letter-spacing: .16em; font-size: .65rem; font-weight: 700; }
+.sqt-calendar-header h2 { margin-top: .3rem; font-size: 1.6rem; font-weight: 700; letter-spacing: -.04em; }
+.sqt-calendar-header h2 span { color: #c2410c; }
+.sqt-calendar-close { width: 36px; height: 36px; border: 1px solid #e2e8f0; border-radius: 50%; font-size: 1.5rem; line-height: 1; }
+.sqt-calendar-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: .25rem; border-block: 1px solid #f1f5f9; padding: .7rem 1.75rem; }
+.sqt-calendar-months button { padding: .55rem .2rem; font-size: .75rem; font-weight: 600; border-radius: 5px; color: #475569; }
+.sqt-calendar-months button:hover, .sqt-calendar-close:hover { background: #fff7ed; }
+.sqt-calendar-months [aria-current] { background: #c2410c; color: #fff; }
+.sqt-calendar-months [aria-current]:hover { background: #9a3412; }
+.sqt-calendar-panel { display: grid; grid-template-columns: 1fr 1fr; min-height: 380px; }
+.sqt-calendar-panel[hidden] { display: none; }
+.sqt-calendar-art { display: flex; flex-direction: column; justify-content: space-between; padding: 2rem; background-color: var(--calendar-background); }
+.sqt-calendar-art-heading p { font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; color: var(--calendar-accent); font-weight: 700; }
+.sqt-calendar-art-heading h3 { margin-top: .5rem; max-width: 320px; font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.2; font-weight: 700; letter-spacing: -.03em; }
+.sqt-calendar-art img { width: 100%; height: 210px; object-fit: contain; margin-block: 1rem; }
+.sqt-calendar-art .hero-marker { --marker-color: color-mix(in srgb, var(--calendar-accent) 20%, transparent); }
+.sqt-calendar-art figcaption { font-size: .7rem; color: #64748b; }
+.sqt-calendar-dates { padding: 2rem; }
+.sqt-calendar-date-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: 1.5rem; }
+.sqt-calendar-date-heading h3 { color: var(--calendar-accent); font-size: 1.65rem; font-weight: 700; letter-spacing: -.04em; }
+.sqt-calendar-date-heading span { font-size: .9rem; color: #94a3b8; }
+.sqt-calendar table { width: 100%; table-layout: fixed; text-align: center; }
+.sqt-calendar th { padding-bottom: .8rem; color: #64748b; font-size: .65rem; font-weight: 600; text-transform: uppercase; }
+.sqt-calendar td { height: 38px; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.sqt-calendar th:first-child, .sqt-calendar td:first-child { color: #dc2626; }
+.sqt-calendar-note { margin-top: 1rem; font-size: .65rem; color: #64748b; }
+.sqt-calendar-footer { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #f1f5f9; font-size: .75rem; }
+.sqt-calendar-footer button { border: 1px solid #e2e8f0; border-radius: 6px; padding: .6rem .85rem; font-weight: 600; }
+.sqt-calendar-footer button:hover:not(:disabled) { background: #fff7ed; border-color: #fed7aa; }
+.sqt-calendar-footer button:disabled { opacity: .35; cursor: default; }
+.sqt-calendar-footer p { color: #64748b; text-align: center; }
+.sqt-calendar button:focus-visible { outline: 2px solid #c2410c; outline-offset: 3px; }
+@media (max-width: 640px) {
+    .sqt-calendar-header, .sqt-calendar-footer { padding: 1rem; }
+    .sqt-calendar-months { grid-template-columns: repeat(6, 1fr); padding: .5rem 1rem; }
+    .sqt-calendar-panel { grid-template-columns: 1fr; }
+    .sqt-calendar-art { padding: 1.25rem; }
+    .sqt-calendar-art img { height: 140px; margin-block: .5rem; }
+    .sqt-calendar-art figcaption { display: none; }
+    .sqt-calendar-dates { padding: 1.25rem; }
+    .sqt-calendar-date-heading { margin-bottom: .75rem; }
+    .sqt-calendar-footer { gap: .5rem; font-size: .65rem; }
+}
+
+.sqt-calendar-partner { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
+.sqt-calendar-partner span { color: #475569; font-size: .65rem; font-weight: 600; }
+.sqt-calendar-partner img { width: 64px; height: 30px; margin: 0; object-fit: contain; }
+.sqt-calendar-art .sqt-calendar-brand { width: 120px; height: 32px; margin-top: .6rem; }
+.sqt-calendar-art .sqt-calendar-brand img { width: 225%; height: auto; max-width: none; margin: 0; }
+
+/* The calendar artwork follows the website's text-left, image-right hero. */
+.sqt-calendar-art { padding: 1.5rem; justify-content: center; }
+.sqt-calendar-hero-content { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: .8rem; margin-block: 1rem; }
+.sqt-calendar-hero-copy h3 { font-size: clamp(1rem, 1.8vw, 1.4rem); line-height: 1.15; letter-spacing: -.035em; font-weight: 700; }
+.sqt-calendar-hero-copy p { margin-top: .75rem; font-size: .65rem; line-height: 1.65; color: #475569; }
+.sqt-calendar-art .sqt-calendar-hero-image { height: 210px; margin: 0; }
+@media (max-width: 640px) {
+    .sqt-calendar-art { padding: 1.1rem; }
+    .sqt-calendar-hero-content { gap: .6rem; }
+    .sqt-calendar-hero-copy h3 { font-size: 1.05rem; }
+    .sqt-calendar-art .sqt-calendar-hero-image { height: 160px; }
+}
+
+.sqt-calendar .calendar-holiday-national { color: #c62828; font-weight: 700; }
+.sqt-calendar .calendar-holiday-collective { color: #c62828; font-weight: 700; }
+.sqt-calendar-holidays { margin-top: .7rem; padding: 0; list-style: none; font-size: .65rem; line-height: 1.6; }
+.sqt-calendar-holidays li + li { margin-top: .35rem; }
+.sqt-calendar-holidays li { font-weight: 400 !important; }

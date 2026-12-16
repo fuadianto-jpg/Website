@@ -1,0 +1,31 @@
+{
+  "source": "Daftar pada tiga gambar yang diberikan pengguna.",
+  "events": [
+    {"date": "2027-01-01", "type": "national", "name": "Tahun Baru 2027 Masehi"},
+    {"date": "2027-01-05", "type": "national", "name": "Isra Mikraj Nabi Muhammad SAW 1448 H"},
+    {"date": "2027-02-06", "type": "national", "name": "Tahun Baru Imlek 2578 Kongzili"},
+    {"date": "2027-03-08", "type": "national", "name": "Hari Suci Nyepi (Tahun Baru Saka 1949)"},
+    {"date": "2027-03-10", "type": "national", "name": "Idul Fitri 1448 H"},
+    {"date": "2027-03-11", "type": "national", "name": "Idul Fitri 1448 H"},
+    {"date": "2027-03-26", "type": "national", "name": "Wafat Yesus Kristus"},
+    {"date": "2027-03-28", "type": "national", "name": "Kebangkitan Yesus Kristus (Paskah)"},
+    {"date": "2027-05-01", "type": "national", "name": "Hari Buruh Internasional"},
+    {"date": "2027-05-06", "type": "national", "name": "Kenaikan Yesus Kristus"},
+    {"date": "2027-05-17", "type": "national", "name": "Idul Adha 1448 H"},
+    {"date": "2027-05-20", "type": "national", "name": "Hari Raya Waisak 2571 BE"},
+    {"date": "2027-06-01", "type": "national", "name": "Hari Lahir Pancasila"},
+    {"date": "2027-06-06", "type": "national", "name": "Tahun Baru Islam 1449 H"},
+    {"date": "2027-08-15", "type": "national", "name": "Maulid Nabi Muhammad SAW"},
+    {"date": "2027-08-17", "type": "national", "name": "Proklamasi Kemerdekaan"},
+    {"date": "2027-12-25", "type": "national", "name": "Kelahiran Yesus Kristus"},
+    {"date": "2027-12-26", "type": "national", "name": "Isra Mikraj Nabi Muhammad SAW 1449 H"},
+    {"date": "2027-02-05", "type": "collective", "name": "Tahun Baru Imlek 2578 Kongzili"},
+    {"date": "2027-03-09", "type": "collective", "name": "Idul Fitri 1448 H"},
+    {"date": "2027-03-12", "type": "collective", "name": "Idul Fitri 1448 H"},
+    {"date": "2027-03-15", "type": "collective", "name": "Idul Fitri 1448 H"},
+    {"date": "2027-03-25", "type": "collective", "name": "Wafat Yesus Kristus"},
+    {"date": "2027-05-18", "type": "collective", "name": "Idul Adha 1448 H"},
+    {"date": "2027-05-19", "type": "collective", "name": "Hari Raya Waisak 2571 BE"},
+    {"date": "2027-12-24", "type": "collective", "name": "Kelahiran Yesus Kristus"}
+  ]
+}

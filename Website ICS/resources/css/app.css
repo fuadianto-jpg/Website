@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.instagram-contact-icon { background: linear-gradient(135deg, #6d3dc6, #c13584, #f77737); }
+.instagram-contact-icon:hover { filter: brightness(.9); }
+.method-card { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+.method-card:hover { transform: translateY(-4px); border-color: currentColor; box-shadow: 0 12px 24px rgba(15, 23, 42, .1); }
+.method-code { align-self: flex-start; font-size: 1.9rem; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; background: linear-gradient(transparent 55%, color-mix(in srgb, currentColor 18%, transparent) 55%, color-mix(in srgb, currentColor 18%, transparent) 92%, transparent 92%); }
+.method-status { display: inline-block; border: 1px solid currentColor; border-radius: 9999px; padding: .3rem .7rem; font-size: .75rem; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .method-card { transition: none; } .method-card:hover { transform: none; } }
+
+/* Translucent marker accents follow the colour of each service. */
+.site-highlights { --marker-color: rgba(147, 197, 253, .55); }
+.highlight-red { --marker-color: rgba(252, 165, 165, .55); }
+.highlight-green { --marker-color: rgba(155, 242, 44, .58); }
+.highlight-gray { --marker-color: rgba(148, 163, 184, .45); }
+.highlight-orange { --marker-color: rgba(253, 186, 116, .55); }
+.hero-marker {
+    background: linear-gradient(transparent 65%, var(--marker-color) 65%, var(--marker-color) 94%, transparent 94%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* Sinergi Link background: smaller, softer hexagon texture */
+body .sinergi-section {
+    position: relative;
+    isolation: isolate;
+    background-color: #eef0f2 !important;
+    background-image: none !important;
+    overflow: hidden;
+}
+body .sinergi-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: rgba(238, 240, 242, .06);
+    -webkit-backdrop-filter: grayscale(1) blur(1.15px);
+    backdrop-filter: grayscale(1) blur(1.15px);
+    pointer-events: none;
+    transform: none;
+}
+body .sinergi-section > * { position: relative; z-index: 1; }
+
+/* Keep section tabs readable in title case and leave accreditation cards uncluttered. */
+body .home-section-tabs a { text-transform: capitalize; }
+body .home-standards-carousel .ics-carousel-arrow,
+body .standards-carousel .ics-carousel-arrow,
+body .record-carousel .ics-carousel-arrow { display: none !important; }
+.site-highlights :is(#home-nav, #training-nav, #catalogue-navigation, #equipment-nav, #contact-nav) a {
+    position: relative;
+    isolation: isolate;
+    border-radius: .3rem;
+    border-color: transparent;
+    background: transparent;
+    transition: border-color 180ms ease;
+}
+.site-highlights :is(#home-nav, #training-nav, #catalogue-navigation, #equipment-nav, #contact-nav) a[aria-current="location"] {
+    border-color: transparent;
+    background: transparent;
+}
+.site-highlights :is(#home-nav, #training-nav, #catalogue-navigation, #equipment-nav, #contact-nav) a[aria-current="location"]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 5% -2%;
+    background: var(--marker-color);
+    border-radius: .2rem;
+}
+.site-highlights :is(a, button).underline {
+    background-image: linear-gradient(var(--marker-color), var(--marker-color));
+    background-repeat: no-repeat;
+    background-position: left 88%;
+    background-size: 0 0.5em;
+    transition: background-size 180ms ease;
+}
+.site-highlights :is(a, button).underline:is(:hover, :focus-visible) { background-size: 100% 0.5em; }
+@media (prefers-reduced-motion: reduce) {
+    .site-highlights :is(a, button).underline { transition: none; }
+}
+
+.home-gallery {
+    max-width: 760px;
+    margin-inline: auto;
+}
+.gallery-dot {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 9999px;
+    background: #cbd5e1;
+    cursor: pointer;
+}
+.gallery-dot[aria-pressed="true"] { background: #0056b3; }
+.gallery-dot:focus-visible {
+    outline: 2px solid #0056b3;
+    outline-offset: 3px;
+}
+
+.product-card {
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.product-card:hover,
+.product-card:focus-within {
+    border-color: #b91c1c;
+    box-shadow: inset 0 0 0 1px #b91c1c, 0 0 0 2px rgba(185, 28, 28, .12), 0 0 18px rgba(220, 38, 38, .25);
+}
+
+.mr-chemie-logo {
+    position: relative;
+    width: min(220px, 100%);
+    height: 58px;
+    overflow: hidden;
+}
+.mr-chemie-logo img {
+    position: absolute;
+    width: 225%;
+    max-width: none;
+    height: auto;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.online-file {
+    min-height: 44px;
+    padding: 0;
+    cursor: pointer;
+}
+.online-file::file-selector-button {
+    margin-right: 12px;
+    padding: 11px 16px;
+    border: 0;
+    border-right: 1px solid #cbd5e1;
+    background: #eff6ff;
+    color: #1e40af;
+    font-weight: 600;
+    cursor: pointer;
+}
+.online-file:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.bg-dots {
+    background-image: radial-gradient(circle, #9eb8d6 1.3px, transparent 1.4px);
+    background-size: 24px 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero-dots { animation: hero-dots-drift 9s linear infinite; }
+    .home-ndt-pulse path { stroke-dasharray: 220; animation: ndt-pulse-scan 2.5s linear infinite; }
+    @keyframes hero-dots-drift {
+        from { background-position: 0 0; }
+        to { background-position: 24px 24px; }
+    }
+    @keyframes ndt-pulse-scan {
+        from { stroke-dashoffset: 220; }
+        to { stroke-dashoffset: -220; }
+    }
+}
+.text-highlight {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+}
+.text-highlight-inline {
+    background: linear-gradient(to bottom, transparent 60%, #bfdbfe 60%, #bfdbfe 94%, transparent 94%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.text-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: -4px;
+    right: -4px;
+    height: 40%;
+    background-color: #bfdbfe; /* brand-200 */
+    z-index: -1;
+    border-radius: 4px;
+}
