@@ -1,0 +1,150 @@
+name: Deploy Website ICS & SQT to Dewaweb
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Pilih website yang ingin di-deploy"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - ics
+          - sqt
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      ics: ${{ steps.filter.outputs.ics }}
+      sqt: ${{ steps.filter.outputs.sqt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            ics:
+              - 'Website ICS/**'
+            sqt:
+              - 'Website SQT/**'
+
+  deploy-ics:
+    needs: detect-changes
+    if: >-
+      needs.detect-changes.outputs.ics == 'true' ||
+      github.event.inputs.target == 'all' ||
+      github.event.inputs.target == 'ics'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Website ICS
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: Website ICS/package-lock.json
+
+      - name: Install Composer dependencies (production)
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Install NPM & build Vite assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy Website ICS via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: Website ICS/
+          server-dir: Website/icsinergi.com/
+          exclude: |
+            **/.git*
+            **/.env
+            **/.env.*
+            storage/**
+            public/storage
+            database/*.sqlite
+            node_modules/**
+            tests/**
+            scratch/**
+            tmp/**
+            output/**
+            deployment-build/**
+
+  deploy-sqt:
+    needs: detect-changes
+    if: >-
+      needs.detect-changes.outputs.sqt == 'true' ||
+      github.event.inputs.target == 'all' ||
+      github.event.inputs.target == 'sqt'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Website SQT
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: Website SQT/package-lock.json
+
+      - name: Install Composer dependencies (production)
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Install NPM & build Vite assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy Website SQT via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: Website SQT/
+          server-dir: Website/saranaqt.com/
+          exclude: |
+            **/.git*
+            **/.env
+            **/.env.*
+            storage/**
+            public/storage
+            database/*.sqlite
+            node_modules/**
+            tests/**
+            scratch/**
+            tmp/**
+            output/**
+            deployment-build/**
