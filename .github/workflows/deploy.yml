@@ -60,9 +60,6 @@ jobs:
           cache: npm
           cache-dependency-path: Website ICS/package-lock.json
 
-      - name: Install Composer dependencies (production)
-        run: composer install --no-dev --optimize-autoloader --no-interaction
-
       - name: Install NPM & build Vite assets
         run: |
           npm ci
@@ -75,12 +72,14 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
+          timeout: 120000
           local-dir: Website ICS/
           server-dir: Website/icsinergi.com/
           exclude: |
             **/.git*
             **/.env
             **/.env.*
+            vendor/**
             storage/**
             public/storage
             database/*.sqlite
@@ -118,9 +117,6 @@ jobs:
           cache: npm
           cache-dependency-path: Website SQT/package-lock.json
 
-      - name: Install Composer dependencies (production)
-        run: composer install --no-dev --optimize-autoloader --no-interaction
-
       - name: Install NPM & build Vite assets
         run: |
           npm ci
@@ -133,12 +129,14 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
+          timeout: 120000
           local-dir: Website SQT/
           server-dir: Website/saranaqt.com/
           exclude: |
             **/.git*
             **/.env
             **/.env.*
+            vendor/**
             storage/**
             public/storage
             database/*.sqlite
