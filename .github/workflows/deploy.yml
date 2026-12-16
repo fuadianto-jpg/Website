@@ -91,11 +91,12 @@ jobs:
             deployment-build/**
 
   deploy-sqt:
-    needs: detect-changes
+    needs: [detect-changes, deploy-ics]
     if: >-
-      needs.detect-changes.outputs.sqt == 'true' ||
+      always() && !cancelled() &&
+      (needs.detect-changes.outputs.sqt == 'true' ||
       github.event.inputs.target == 'all' ||
-      github.event.inputs.target == 'sqt'
+      github.event.inputs.target == 'sqt')
     runs-on: ubuntu-latest
     defaults:
       run:
