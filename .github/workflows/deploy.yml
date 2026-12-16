@@ -40,18 +40,9 @@ jobs:
       github.event.inputs.target == 'all' ||
       github.event.inputs.target == 'ics'
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Website ICS
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Setup PHP 8.4
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.4"
-          tools: composer:v2
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
@@ -61,34 +52,44 @@ jobs:
           cache-dependency-path: Website ICS/package-lock.json
 
       - name: Install NPM & build Vite assets
+        working-directory: Website ICS
         run: |
           npm ci
           npm run build
 
-      - name: Deploy Website ICS via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          timeout: 120000
-          local-dir: Website ICS/
-          server-dir: Website/icsinergi.com/
-          exclude: |
-            **/.git*
-            **/.env
-            **/.env.*
-            vendor/**
-            storage/**
-            public/storage
-            database/*.sqlite
-            node_modules/**
-            tests/**
-            scratch/**
-            tmp/**
-            output/**
-            deployment-build/**
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Deploy Website ICS via FTPS (lftp)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << 'EOF'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
+          set net:timeout 30
+          set net:max-retries 5
+          set net:reconnect-interval-base 5
+          mirror -R --verbose --no-perms \
+            --exclude-glob .git* \
+            --exclude-glob .env \
+            --exclude-glob .env.* \
+            --exclude ^vendor/ \
+            --exclude ^storage/ \
+            --exclude ^public/storage \
+            --exclude "^database/.*\.sqlite$" \
+            --exclude ^node_modules/ \
+            --exclude ^tests/ \
+            --exclude ^scratch/ \
+            --exclude ^tmp/ \
+            --exclude ^output/ \
+            --exclude ^deployment-build/ \
+            "Website ICS/" "Website/icsinergi.com/"
+          bye
+          EOF
 
   deploy-sqt:
     needs: [detect-changes, deploy-ics]
@@ -98,18 +99,9 @@ jobs:
       github.event.inputs.target == 'all' ||
       github.event.inputs.target == 'sqt')
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Website SQT
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Setup PHP 8.4
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.4"
-          tools: composer:v2
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
@@ -119,31 +111,41 @@ jobs:
           cache-dependency-path: Website SQT/package-lock.json
 
       - name: Install NPM & build Vite assets
+        working-directory: Website SQT
         run: |
           npm ci
           npm run build
 
-      - name: Deploy Website SQT via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          timeout: 120000
-          local-dir: Website SQT/
-          server-dir: Website/saranaqt.com/
-          exclude: |
-            **/.git*
-            **/.env
-            **/.env.*
-            vendor/**
-            storage/**
-            public/storage
-            database/*.sqlite
-            node_modules/**
-            tests/**
-            scratch/**
-            tmp/**
-            output/**
-            deployment-build/**
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Deploy Website SQT via FTPS (lftp)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << 'EOF'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate no
+          set net:timeout 30
+          set net:max-retries 5
+          set net:reconnect-interval-base 5
+          mirror -R --verbose --no-perms \
+            --exclude-glob .git* \
+            --exclude-glob .env \
+            --exclude-glob .env.* \
+            --exclude ^vendor/ \
+            --exclude ^storage/ \
+            --exclude ^public/storage \
+            --exclude "^database/.*\.sqlite$" \
+            --exclude ^node_modules/ \
+            --exclude ^tests/ \
+            --exclude ^scratch/ \
+            --exclude ^tmp/ \
+            --exclude ^output/ \
+            --exclude ^deployment-build/ \
+            "Website SQT/" "Website/saranaqt.com/"
+          bye
+          EOF
