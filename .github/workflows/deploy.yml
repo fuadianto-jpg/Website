@@ -15,6 +15,14 @@ on:
           - all
           - ics
           - sqt
+      mode:
+        description: "Mode deploy"
+        required: true
+        default: "incremental"
+        type: choice
+        options:
+          - incremental
+          - full
 
 jobs:
   detect-changes:
@@ -43,6 +51,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
@@ -65,15 +75,42 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          DEPLOY_MODE: ${{ github.event.inputs.mode || 'incremental' }}
         run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << 'EOF'
+          set -euo pipefail
+          PREFIX="Website ICS"
+          REMOTE_DIR="Website/icsinergi.com"
+          LOG_FILE="deploy-history-ics.md"
+
+          lftp_common='
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
           set ssl:verify-certificate no
           set net:timeout 30
           set net:max-retries 5
           set net:reconnect-interval-base 5
-          mirror -R --verbose --no-perms \
+          '
+
+          is_excluded() {
+            case "$1" in
+              .git*|.env|.env.*|vendor/*|storage/*|public/storage|public/storage/*|database/*.sqlite|node_modules/*|tests/*|scratch/*|tmp/*|output/*|deployment-build/*|public/build/*) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
+          {
+            echo "## Deploy History — $PREFIX"
+            echo "- **Commit:** \`$HEAD_SHA\`"
+            echo "- **Timestamp (UTC):** $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+          } > "$LOG_FILE"
+
+          if [ "$DEPLOY_MODE" = "full" ] || [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "- **Mode:** Full mirror (\`--parallel=4 --ignore-time\`)" >> "$LOG_FILE"
+            lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << EOF
+          $lftp_common
+          mirror -R --verbose --no-perms --parallel=4 --ignore-time \
             --exclude-glob .git* \
             --exclude-glob .env \
             --exclude-glob .env.* \
@@ -87,9 +124,65 @@ jobs:
             --exclude ^tmp/ \
             --exclude ^output/ \
             --exclude ^deployment-build/ \
-            "Website ICS/" "Website/icsinergi.com/"
+            "$PREFIX/" "$REMOTE_DIR/"
           bye
           EOF
+          else
+            echo "- **Mode:** Incremental (\`$BASE_SHA..$HEAD_SHA\`)" >> "$LOG_FILE"
+            mapfile -t CHANGED < <(git diff --name-only --diff-filter=ACMR "$BASE_SHA" "$HEAD_SHA" -- "$PREFIX/" | sed "s|^$PREFIX/||")
+            mapfile -t DELETED < <(git diff --name-only --diff-filter=D "$BASE_SHA" "$HEAD_SHA" -- "$PREFIX/" | sed "s|^$PREFIX/||")
+
+            CMDS=""
+            UPLOAD_LIST=()
+            DELETE_LIST=()
+
+            for rel in "${CHANGED[@]}"; do
+              [ -z "$rel" ] && continue
+              if is_excluded "$rel"; then continue; fi
+              if [ -f "$PREFIX/$rel" ]; then
+                dir=$(dirname "$rel")
+                target_dir="$REMOTE_DIR"
+                if [ "$dir" != "." ]; then
+                  target_dir="$REMOTE_DIR/$dir"
+                  CMDS+="mkdir -p -f \"$target_dir\"\n"
+                fi
+                CMDS+="put -O \"$target_dir\" \"$PREFIX/$rel\"\n"
+                UPLOAD_LIST+=("$rel")
+              fi
+            done
+
+            for rel in "${DELETED[@]}"; do
+              [ -z "$rel" ] && continue
+              if is_excluded "$rel"; then continue; fi
+              CMDS+="rm -f \"$REMOTE_DIR/$rel\"\n"
+              DELETE_LIST+=("$rel")
+            done
+
+            {
+              echo "### Uploaded Files (${#UPLOAD_LIST[@]})"
+              if [ ${#UPLOAD_LIST[@]} -eq 0 ]; then echo "- *(none)*"; else printf -- "- \`%s\`\n" "${UPLOAD_LIST[@]}"; fi
+              echo "### Deleted Files (${#DELETE_LIST[@]})"
+              if [ ${#DELETE_LIST[@]} -eq 0 ]; then echo "- *(none)*"; else printf -- "- \`%s\`\n" "${DELETE_LIST[@]}"; fi
+              echo "- **Vite assets:** \`public/build/\` synced"
+            } >> "$LOG_FILE"
+
+            lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << EOF
+          $lftp_common
+          $(printf "%b" "$CMDS")
+          mirror -R --delete --verbose --no-perms --parallel=3 "$PREFIX/public/build/" "$REMOTE_DIR/public/build/"
+          bye
+          EOF
+          fi
+
+          cat "$LOG_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Deploy History Artifact (ICS)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-history-ics-${{ github.run_id }}
+          path: deploy-history-ics.md
+          retention-days: 90
 
   deploy-sqt:
     needs: [detect-changes, deploy-ics]
@@ -102,6 +195,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
@@ -124,15 +219,42 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          DEPLOY_MODE: ${{ github.event.inputs.mode || 'incremental' }}
         run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << 'EOF'
+          set -euo pipefail
+          PREFIX="Website SQT"
+          REMOTE_DIR="Website/saranaqt.com"
+          LOG_FILE="deploy-history-sqt.md"
+
+          lftp_common='
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
           set ssl:verify-certificate no
           set net:timeout 30
           set net:max-retries 5
           set net:reconnect-interval-base 5
-          mirror -R --verbose --no-perms \
+          '
+
+          is_excluded() {
+            case "$1" in
+              .git*|.env|.env.*|vendor/*|storage/*|public/storage|public/storage/*|database/*.sqlite|node_modules/*|tests/*|scratch/*|tmp/*|output/*|deployment-build/*|public/build/*) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
+          {
+            echo "## Deploy History — $PREFIX"
+            echo "- **Commit:** \`$HEAD_SHA\`"
+            echo "- **Timestamp (UTC):** $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+          } > "$LOG_FILE"
+
+          if [ "$DEPLOY_MODE" = "full" ] || [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "- **Mode:** Full mirror (\`--parallel=4 --ignore-time\`)" >> "$LOG_FILE"
+            lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << EOF
+          $lftp_common
+          mirror -R --verbose --no-perms --parallel=4 --ignore-time \
             --exclude-glob .git* \
             --exclude-glob .env \
             --exclude-glob .env.* \
@@ -146,6 +268,62 @@ jobs:
             --exclude ^tmp/ \
             --exclude ^output/ \
             --exclude ^deployment-build/ \
-            "Website SQT/" "Website/saranaqt.com/"
+            "$PREFIX/" "$REMOTE_DIR/"
           bye
           EOF
+          else
+            echo "- **Mode:** Incremental (\`$BASE_SHA..$HEAD_SHA\`)" >> "$LOG_FILE"
+            mapfile -t CHANGED < <(git diff --name-only --diff-filter=ACMR "$BASE_SHA" "$HEAD_SHA" -- "$PREFIX/" | sed "s|^$PREFIX/||")
+            mapfile -t DELETED < <(git diff --name-only --diff-filter=D "$BASE_SHA" "$HEAD_SHA" -- "$PREFIX/" | sed "s|^$PREFIX/||")
+
+            CMDS=""
+            UPLOAD_LIST=()
+            DELETE_LIST=()
+
+            for rel in "${CHANGED[@]}"; do
+              [ -z "$rel" ] && continue
+              if is_excluded "$rel"; then continue; fi
+              if [ -f "$PREFIX/$rel" ]; then
+                dir=$(dirname "$rel")
+                target_dir="$REMOTE_DIR"
+                if [ "$dir" != "." ]; then
+                  target_dir="$REMOTE_DIR/$dir"
+                  CMDS+="mkdir -p -f \"$target_dir\"\n"
+                fi
+                CMDS+="put -O \"$target_dir\" \"$PREFIX/$rel\"\n"
+                UPLOAD_LIST+=("$rel")
+              fi
+            done
+
+            for rel in "${DELETED[@]}"; do
+              [ -z "$rel" ] && continue
+              if is_excluded "$rel"; then continue; fi
+              CMDS+="rm -f \"$REMOTE_DIR/$rel\"\n"
+              DELETE_LIST+=("$rel")
+            done
+
+            {
+              echo "### Uploaded Files (${#UPLOAD_LIST[@]})"
+              if [ ${#UPLOAD_LIST[@]} -eq 0 ]; then echo "- *(none)*"; else printf -- "- \`%s\`\n" "${UPLOAD_LIST[@]}"; fi
+              echo "### Deleted Files (${#DELETE_LIST[@]})"
+              if [ ${#DELETE_LIST[@]} -eq 0 ]; then echo "- *(none)*"; else printf -- "- \`%s\`\n" "${DELETE_LIST[@]}"; fi
+              echo "- **Vite assets:** \`public/build/\` synced"
+            } >> "$LOG_FILE"
+
+            lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << EOF
+          $lftp_common
+          $(printf "%b" "$CMDS")
+          mirror -R --delete --verbose --no-perms --parallel=3 "$PREFIX/public/build/" "$REMOTE_DIR/public/build/"
+          bye
+          EOF
+          fi
+
+          cat "$LOG_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Deploy History Artifact (SQT)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-history-sqt-${{ github.run_id }}
+          path: deploy-history-sqt.md
+          retention-days: 90
