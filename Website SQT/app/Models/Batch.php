@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -16,6 +17,7 @@ class Batch extends Model
         'level',
         'start_date',
         'end_date',
+        'registration_deadline',
         'location',
         'price',
         'quota',
@@ -29,6 +31,7 @@ class Batch extends Model
     protected $casts = [
         'start_date' => 'date',
         'end_date' => 'date',
+        'registration_deadline' => 'date',
         'price' => 'decimal:2',
         'bundle_methods' => 'array',
         'training_dates' => 'array',
@@ -122,5 +125,55 @@ class Batch extends Model
             ->select('participant_id');
 
         return DB::query()->fromSub($registered->union($requested), 'batch_seats')->count();
+    }
+
+    /**
+     * Synchronize certification batch statuses:
+     * - Batches on or past their start date become 'completed'.
+     * - The earliest upcoming batch per method is 'active' (Open Registration).
+     * - Within 14 days of the earliest upcoming batch's start date, the next batch for that method also becomes 'active'.
+     */
+    public static function syncScheduleStatuses(?CarbonInterface $referenceDate = null): void
+    {
+        $today = ($referenceDate ? $referenceDate->copy() : today('Asia/Makassar'))->startOfDay();
+        $todayDate = $today->toDateString();
+        $openLeadDate = $today->copy()->addDays(14)->toDateString();
+
+        $batches = static::where('batch_type', 'certification')
+            ->whereIn('status', ['active', 'inactive', 'completed'])
+            ->orderBy('start_date')
+            ->orderBy('id')
+            ->get();
+
+        $batches->groupBy('method')->each(function ($methodBatches) use ($todayDate, $openLeadDate) {
+            $upcoming = $methodBatches->filter(
+                fn (self $batch) => $batch->start_date && $batch->start_date->toDateString() > $todayDate && $batch->status !== 'completed'
+            )->values();
+
+            $firstUpcoming = $upcoming->get(0);
+            $secondUpcoming = $upcoming->get(1);
+            $openSecond = $firstUpcoming && $secondUpcoming
+                && $firstUpcoming->start_date->toDateString() <= $openLeadDate;
+
+            foreach ($methodBatches as $batch) {
+                if (!$batch->start_date) {
+                    continue;
+                }
+
+                if ($batch->start_date->toDateString() <= $todayDate) {
+                    $targetStatus = 'completed';
+                } elseif ($firstUpcoming && $batch->id === $firstUpcoming->id) {
+                    $targetStatus = 'active';
+                } elseif ($openSecond && $batch->id === $secondUpcoming->id) {
+                    $targetStatus = 'active';
+                } else {
+                    $targetStatus = $batch->status === 'completed' ? 'completed' : 'inactive';
+                }
+
+                if ($batch->status !== $targetStatus) {
+                    $batch->update(['status' => $targetStatus]);
+                }
+            }
+        });
     }
 }

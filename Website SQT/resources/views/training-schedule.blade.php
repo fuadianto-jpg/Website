@@ -14,6 +14,7 @@
                 <h3 class="mt-4 text-lg font-bold text-slate-900">{{ $batch->method }}</h3>
                 <p class="mt-2 text-base font-medium text-slate-700">{{ $batch->start_date->format('d M Y') }} – {{ $batch->end_date->format('d M Y') }}</p>
                 <p class="mt-2 text-sm text-slate-600">Balikpapan @if($batch->training_days) · {{ $batch->training_days }} days @endif · Rp {{ number_format($batch->price, 0, ',', '.') }}</p>
+                @if($batch->registration_deadline)<p class="mt-1 text-xs text-slate-500">Registration deadline: {{ $batch->registration_deadline->format('d M Y') }}</p>@endif
                 <div class="mt-auto border-t border-blue-100 pt-4"><p class="text-sm font-semibold text-blue-900">{{ $remainingSeats }} of 18 seats remaining</p><p class="mt-1 text-xs text-slate-500">Including registration requests, subject to confirmation.</p></div>
             </article>
         @empty
@@ -26,13 +27,13 @@
     @endif
     <button type="button" onclick="document.getElementById('schedule-2027').showModal()" aria-haspopup="dialog" class="mt-6 inline-block font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-800">View Schedule 2027 &rarr;</button>
 </section>
-<dialog id="schedule-2027" aria-labelledby="schedule-2027-title" class="w-11/12 max-w-3xl rounded-2xl border-0 p-0 shadow-xl backdrop:bg-slate-900/60" style="max-height: 90vh;">
+<dialog id="schedule-2027" aria-labelledby="schedule-2027-title" class="w-11/12 max-w-5xl rounded-2xl border-0 p-0 shadow-xl backdrop:bg-slate-900/60" style="max-height: 90vh;">
     <div class="border-b border-blue-100 bg-blue-50 px-6 py-5 sm:px-8"><div class="flex items-start justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-widest text-brand-700">NDT Training</p><h2 id="schedule-2027-title" class="mt-2 text-2xl font-bold text-slate-900">Training Schedule 2027</h2></div><form method="dialog"><button aria-label="Close schedule" class="flex h-10 w-10 items-center justify-center rounded-full border border-blue-200 bg-white text-2xl leading-none text-blue-900 hover:bg-blue-100">&times;</button></form></div></div>
     <div class="p-6 sm:p-8">
         <p class="text-sm leading-relaxed text-slate-600">Training and examinations take place from 08:00 to 17:00 WITA in Balikpapan. Dates may change due to operational needs or customer requests.</p>
-        <div class="mt-6 overflow-x-auto rounded-xl border border-blue-100"><table class="w-full text-left text-sm"><thead class="bg-blue-50 text-blue-900"><tr><th scope="col" class="px-4 py-3 font-semibold">Batch</th><th scope="col" class="px-4 py-3 font-semibold">Training</th><th scope="col" class="px-4 py-3 font-semibold">Dates</th><th scope="col" class="px-4 py-3 font-semibold">Days</th><th scope="col" class="px-4 py-3 font-semibold">Status</th></tr></thead><tbody class="divide-y divide-blue-100 text-slate-700">
+        <div class="mt-6 overflow-x-auto rounded-xl border border-blue-100"><table class="w-full text-left text-sm"><thead class="bg-blue-50 text-blue-900"><tr><th scope="col" class="px-4 py-3 font-semibold">Batch</th><th scope="col" class="px-4 py-3 font-semibold">Training</th><th scope="col" class="px-4 py-3 font-semibold">Dates</th><th scope="col" class="px-4 py-3 font-semibold">Days</th><th scope="col" class="px-4 py-3 font-semibold">Reg. Deadline</th><th scope="col" class="px-4 py-3 font-semibold">Fee (Initial)</th><th scope="col" class="px-4 py-3 font-semibold">Status</th></tr></thead><tbody class="divide-y divide-blue-100 text-slate-700">
             @foreach ($schedule2027 as $batch)
-                <tr><td class="px-4 py-4">{{ $batch->batch_number ? '#'.$batch->batch_number : '—' }}</td><th scope="row" class="px-4 py-4 font-semibold text-slate-900">{{ $batch->method }}</th><td class="px-4 py-4">{{ $batch->start_date->format('d M Y') }} – {{ $batch->end_date->format('d M Y') }}</td><td class="px-4 py-4">{{ $batch->training_days ?? '—' }}</td><td class="px-4 py-4" style="white-space: nowrap">@if($batch->status === 'active' && $enrollmentBatches->contains('id', $batch->id) && in_array($batch->method, ['PT & MT Level II', 'UT Level II', 'UT Thickness Gauging'], true))<button type="button" data-register-batch="{{ $batch->id }}" data-register-method="{{ $batch->method }}" class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900" style="white-space: nowrap">Open Registration</button>@else{{ $statusLabels[$batch->status] }}@endif</td></tr>
+                <tr><td class="px-4 py-4">{{ $batch->batch_number ? '#'.$batch->batch_number : '—' }}</td><th scope="row" class="px-4 py-4 font-semibold text-slate-900">{{ $batch->method }}</th><td class="px-4 py-4 whitespace-nowrap">{{ $batch->start_date->format('d M Y') }} – {{ $batch->end_date->format('d M Y') }}</td><td class="px-4 py-4">{{ $batch->training_days ?? '—' }}</td><td class="px-4 py-4 whitespace-nowrap">{{ $batch->registration_deadline ? $batch->registration_deadline->format('d M Y') : '—' }}</td><td class="px-4 py-4 whitespace-nowrap">Rp {{ number_format($batch->price, 0, ',', '.') }}</td><td class="px-4 py-4" style="white-space: nowrap">@if($batch->status === 'active' && $enrollmentBatches->contains('id', $batch->id) && in_array($batch->method, ['PT & MT Level II', 'UT Level II', 'UT Thickness Gauging'], true))<button type="button" data-register-batch="{{ $batch->id }}" data-register-method="{{ $batch->method }}" class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900" style="white-space: nowrap">Open Registration</button>@else{{ $statusLabels[$batch->status] }}@endif</td></tr>
             @endforeach
         </tbody></table></div>
         <p class="mt-5 text-sm leading-relaxed text-slate-600">UT participants bringing their own equipment for practical training and examination receive a Rp 500.000 discount. Contact us for recertification arrangements and further details.</p>
@@ -52,6 +53,7 @@
                 <div><label for="online-applicant-type" class="block text-sm font-semibold text-slate-800">Registering as</label><select id="online-applicant-type" name="applicant_type" required class="mt-1 w-full rounded-lg border-slate-300"><option value="individual" @selected(old('applicant_type', 'individual') === 'individual')>Individual</option><option value="company" @selected(old('applicant_type') === 'company')>Company</option></select></div>
                 <div><label for="online-name" class="block text-sm font-semibold text-slate-800">Full name</label><input id="online-name" name="name" value="{{ old('name') }}" required maxlength="150" autocomplete="name" class="mt-1 w-full rounded-lg border-slate-300"></div>
                 <div><label for="online-phone" class="block text-sm font-semibold text-slate-800">WhatsApp / phone number</label><input id="online-phone" type="tel" name="phone" value="{{ old('phone') }}" required maxlength="15" autocomplete="tel" class="mt-1 w-full rounded-lg border-slate-300"></div>
+                <div id="online-email-wrap"><label for="online-email" class="block text-sm font-semibold text-slate-800">Email address</label><input id="online-email" type="email" name="email" value="{{ old('email') }}" required maxlength="254" autocomplete="email" class="mt-1 w-full rounded-lg border-slate-300"><p class="mt-1 text-xs text-slate-500">Registration confirmation will be sent to this email.</p></div>
                 <div id="online-company-details" class="space-y-4 rounded-xl border border-blue-100 bg-blue-50 p-4" hidden>
                     <p class="text-sm font-semibold text-blue-900">Company contact</p>
                     <div><label for="online-company" class="block text-sm font-semibold text-slate-800">Company name</label><input id="online-company" name="company" value="{{ old('company') }}" maxlength="100" autocomplete="organization" class="mt-1 w-full rounded-lg border-slate-300" disabled></div>
@@ -80,8 +82,8 @@
             const form = document.getElementById('online-registration-form'), steps = [...form.querySelectorAll('[data-online-step]')], labels = [...form.querySelectorAll('[data-step-label]')];
             const back = document.getElementById('online-back'), next = document.getElementById('online-next'), submit = document.getElementById('online-submit'), type = document.getElementById('online-type'), batch = document.getElementById('online-batch'), dateWrap = document.getElementById('online-date-wrap'), date = document.getElementById('online-date');
             let current = 0;
-            const applicantType = document.getElementById('online-applicant-type'), companyDetails = document.getElementById('online-company-details');
-            function updateApplicantType() { const company = applicantType.value === 'company'; companyDetails.hidden = !company; companyDetails.querySelectorAll('input').forEach(field => { field.disabled = !company; field.required = company; }); }
+            const applicantType = document.getElementById('online-applicant-type'), companyDetails = document.getElementById('online-company-details'), emailWrap = document.getElementById('online-email-wrap'), emailField = document.getElementById('online-email');
+            function updateApplicantType() { const company = applicantType.value === 'company'; companyDetails.hidden = !company; companyDetails.querySelectorAll('input').forEach(field => { field.disabled = !company; field.required = company; }); emailWrap.hidden = company; emailField.disabled = company; emailField.required = !company; }
             applicantType.addEventListener('change', updateApplicantType); updateApplicantType();
             function update() { steps.forEach((step, i) => { step.hidden = i !== current; }); labels.forEach((label, i) => { label.className = i === current ? 'rounded-full bg-blue-100 px-3 py-2 text-blue-900' : 'rounded-full bg-slate-100 px-3 py-2 text-slate-600'; if (i === current) label.setAttribute('aria-current', 'step'); else label.removeAttribute('aria-current'); }); back.hidden = current === 0; next.hidden = current === 2; submit.hidden = current !== 2; }
             function updateType() { const renewal = type.value === 'recertification'; const training = document.getElementById('online-training').value; dateWrap.hidden = !renewal; date.required = renewal; batch.required = !renewal; if (!renewal) date.value = ''; [...batch.options].forEach(option => { if (option.value) { const unavailable = option.dataset.type !== type.value || (!renewal && option.dataset.method !== training); option.hidden = unavailable; option.disabled = unavailable; } }); if (batch.selectedOptions[0]?.disabled) batch.value = ''; }
@@ -105,3 +107,26 @@
     </div>
 </dialog>
 @if($errors->onlineRegistration->any())<script>document.getElementById('online-registration').showModal();</script>@endif
+@if(session('online_registration_success'))
+@php($regSummary = session('online_registration_summary', []))
+<dialog id="online-registration-success-modal" aria-labelledby="online-registration-success-title" class="w-11/12 max-w-md rounded-2xl border-0 p-0 shadow-xl backdrop:bg-slate-900/60">
+    <div lang="en" class="p-6 sm:p-8 text-center">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-700">
+            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+        </div>
+        <h2 id="online-registration-success-title" class="mt-4 text-2xl font-bold text-slate-900">Registration Submitted!</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ session('online_registration_success') }}</p>
+        @if(!empty($regSummary))
+            <div class="mt-4 rounded-xl border border-blue-100 bg-blue-50 p-4 text-left text-sm text-slate-700 space-y-1">
+                @if(!empty($regSummary['name']))<p><span class="font-semibold text-slate-900">Name:</span> {{ $regSummary['name'] }}</p>@endif
+                @if(!empty($regSummary['training']))<p><span class="font-semibold text-slate-900">Training:</span> {{ $regSummary['training'] }}</p>@endif
+                @if(!empty($regSummary['email']))<p><span class="font-semibold text-slate-900">Confirmation email sent to:</span> {{ $regSummary['email'] }}</p>@endif
+            </div>
+        @endif
+        <form method="dialog" class="mt-6">
+            <button class="w-full rounded-lg bg-brand-700 px-6 py-3 font-semibold text-white hover:bg-brand-800">Done</button>
+        </form>
+    </div>
+</dialog>
+<script>document.getElementById('online-registration-success-modal').showModal();</script>
+@endif
