@@ -73,7 +73,7 @@ class WebsiteContentTest extends TestCase
         $this->assertSame($saved['hero_image'], json_decode(Storage::disk('local')->get('website-content/training.json'), true)['hero_image']);
         $this->actingAs($user)->put(route('website-content.update', 'training'), $data + ['remove_hero_image' => '1'])->assertRedirect();
         Storage::disk('local')->assertMissing($saved['hero_image']);
-        $this->get(route('training'))->assertOk()->assertSee('ndt-training-practical.png');
+        $this->get(route('training'))->assertOk()->assertSee('training-ikhwan-uniform.png');
     }
 
     public function test_non_images_are_rejected(): void
@@ -102,5 +102,65 @@ class WebsiteContentTest extends TestCase
         $this->actingAs($admin)->put(route('website-content.update', 'equipment'), ['heading' => 'Equipment heading', 'description' => 'Equipment introduction', 'products' => $products, 'hero_image' => UploadedFile::fake()->image('equipment.jpg')])->assertRedirect();
         $this->get(route('equipment'))->assertOk()->assertSee('Equipment heading')->assertSee('Updated equipment description')->assertSee(route('website-image', 'equipment'));
         $this->get(route('website-image', 'equipment'))->assertOk();
+    }
+
+    public function test_home_and_contact_hero_colors_and_content_catalog_items_work(): void
+    {
+        Storage::fake('local');
+        Role::create(['name' => 'Superadmin']);
+        $admin = User::factory()->create();
+        $admin->assignRole('Superadmin');
+
+        $this->actingAs($admin)->get(route('website-dashboard'))
+            ->assertOk()
+            ->assertSee('Home')
+            ->assertSee('Contact Us');
+
+        $this->actingAs($admin)->put(route('website-content.update', 'home'), [
+            'eyebrow' => 'SQT Hero',
+            'heading' => 'Custom Home Heading',
+            'highlight_word' => 'Home',
+            'description' => 'Custom home description',
+            'cta_text' => 'Book Now',
+            'hero_bg_color' => '#eef2ff',
+            'hero_text_color' => '#1e293b',
+            'hero_accent_color' => '#2563eb',
+        ])->assertRedirect();
+
+        $this->actingAs($admin)->post(route('website-content.items.store', 'home'), [
+            'title' => 'Custom Catalog Card',
+            'badge' => 'Featured',
+            'price' => 'Rp 9.999.000',
+            'description' => 'Card description here',
+            'image' => UploadedFile::fake()->image('card.jpg'),
+        ])->assertRedirect();
+
+        $this->actingAs($admin)->get(route('website-content.edit', 'home'))
+            ->assertOk()
+            ->assertSee('Rp 9.999.000');
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSeeText('Custom Home Heading')
+            ->assertSee('#eef2ff')
+            ->assertSee('Custom Catalog Card')
+            ->assertSee('Featured')
+            ->assertDontSee('Rp 9.999.000');
+
+        $items = json_decode(Storage::disk('local')->get('website-content/home.json'), true)['content_items'] ?? [];
+        $added = collect($items)->firstWhere('title', 'Custom Catalog Card');
+        $this->assertNotNull($added);
+        $itemId = $added['id'];
+
+        $this->actingAs($admin)->put(route('website-content.items.update', ['home', $itemId]), [
+            'title' => 'Edited Catalog Card',
+            'badge' => 'Updated',
+            'description' => 'Edited description',
+        ])->assertRedirect();
+
+        $this->get(route('home'))->assertOk()->assertSee('Edited Catalog Card');
+
+        $this->actingAs($admin)->delete(route('website-content.items.destroy', ['home', $itemId]))->assertRedirect();
+        $this->get(route('home'))->assertOk()->assertDontSee('Edited Catalog Card');
     }
 }

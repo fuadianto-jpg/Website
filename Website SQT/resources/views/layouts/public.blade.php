@@ -52,12 +52,14 @@
             <p class="mt-3 text-sm text-slate-600">Pilih bagian yang ingin Anda akses. Silakan masuk jika belum login.</p>
             <div class="mt-6 grid gap-3">
                 @php($localAccess = app()->environment('local') && config('app.local_dashboard_access') && in_array(request()->server('REMOTE_ADDR'), ['127.0.0.1', '::1'], true))
-                @foreach (['training' => ['Training', 'blue'], 'consumables' => ['Consumable', 'red'], 'equipment' => ['Equipment', 'slate'], 'calibration' => ['Calibration', 'emerald'], 'contact' => ['Contact Us & Team', 'orange']] as $section => [$label, $color])
-                    @php($classes = ['blue' => 'border-blue-100 bg-blue-50 text-blue-900 hover:bg-blue-100', 'red' => 'border-red-100 bg-red-50 text-red-900 hover:bg-red-100', 'slate' => 'border-slate-100 bg-slate-50 text-slate-900 hover:bg-slate-100', 'emerald' => 'border-emerald-100 bg-emerald-50 text-emerald-900 hover:bg-emerald-100', 'orange' => 'border-orange-100 bg-orange-50 text-orange-900 hover:bg-orange-100'][$color])
+                @foreach ([
+                    'training' => ['Training Management', 'Kelola batch, peserta, verifikasi, dan kelulusan', 'border-blue-100 bg-blue-50 text-blue-900 hover:bg-blue-100'],
+                    'website' => ['Website Management', 'Edit hero & konten semua halaman (Home – Contact Us)', 'border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100'],
+                ] as $section => [$label, $subtitle, $classes])
                     @if($localAccess)
-                        <form method="POST" action="{{ route('local-dashboard', $section) }}">@csrf<button class="w-full rounded-xl border px-5 py-4 text-left font-semibold {{ $classes }}">{{ $label }} <span class="float-right">&rarr;</span></button></form>
+                        <form method="POST" action="{{ route('local-dashboard', $section) }}">@csrf<button class="w-full rounded-xl border px-5 py-4 text-left {{ $classes }}"><span class="flex items-center justify-between font-semibold"><span>{{ $label }}</span><span>&rarr;</span></span><span class="mt-1 block text-xs font-normal opacity-75">{{ $subtitle }}</span></button></form>
                     @else
-                        <a href="{{ $section === 'training' ? route('dashboard') : ($section === 'contact' ? route('team.edit') : route('website-content.edit', $section)) }}" class="rounded-xl border px-5 py-4 font-semibold {{ $classes }}">{{ $label }} <span class="float-right">&rarr;</span></a>
+                        <a href="{{ $section === 'training' ? route('dashboard') : route('website-dashboard') }}" class="block rounded-xl border px-5 py-4 {{ $classes }}"><span class="flex items-center justify-between font-semibold"><span>{{ $label }}</span><span>&rarr;</span></span><span class="mt-1 block text-xs font-normal opacity-75">{{ $subtitle }}</span></a>
                     @endif
                 @endforeach
             </div>

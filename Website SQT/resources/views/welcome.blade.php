@@ -2,18 +2,18 @@
 @section('title', 'NDT Training & Certification')
 @section('content')
     <!-- Hero Section -->
-    <section class="home-hero home-geometric relative bg-white py-12 sm:py-20 lg:py-32 overflow-hidden">
+    <section class="home-hero home-geometric relative bg-white py-12 sm:py-20 lg:py-32 overflow-hidden" @if(website_hero_stored('home', 'hero_bg_color')) style="background-color: {{ website_hero_stored('home', 'hero_bg_color') }};" @endif>
         <div class="max-w-7xl mx-auto px-8 relative z-10 flex flex-col lg:flex-row items-center">
             <div class="lg:w-1/2 flex flex-col items-start lg:pr-8">
-                <h1 class="text-[36px] sm:text-[48px] md:text-[64px] font-bold leading-[1.1] text-gray-900 mb-6 tracking-tight">
-                    Precision and Confidence in <span class="text-highlight-inline">Non-Destructive Testing</span>
+                <h1 class="text-[36px] sm:text-[48px] md:text-[64px] font-bold leading-[1.1] text-gray-900 mb-6 tracking-tight" @if(website_hero_stored('home', 'hero_text_color')) style="color: {{ website_hero_stored('home', 'hero_text_color') }};" @endif>
+                    {!! website_hero_heading('home', 'text-highlight-inline') !!}
                 </h1>
-                <p class="text-lg text-gray-600 mb-10 max-w-lg leading-relaxed">
-                    PT Sarana Quality Teknik provides Nondestructive Testing training based on ASNT SNT-TC-1A, 2024 Edition.
+                <p class="text-lg text-gray-600 mb-10 max-w-lg leading-relaxed" @if(website_hero_stored('home', 'hero_text_color')) style="color: {{ website_hero_stored('home', 'hero_text_color') }}; opacity: 0.85;" @endif>
+                    {{ website_content('home', 'description') }}
                 </p>
                 <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-                    <a href="#schedule" class="px-8 py-3.5 rounded bg-brand-700 text-white font-semibold text-sm uppercase tracking-wide hover:bg-brand-800 transition-colors shadow-md">
-                        Training Schedule
+                    <a href="#schedule" class="px-8 py-3.5 rounded bg-brand-700 text-white font-semibold text-sm uppercase tracking-wide hover:bg-brand-800 transition-colors shadow-md" @if(website_hero_stored('home', 'hero_accent_color')) style="background-color: {{ website_hero_stored('home', 'hero_accent_color') }};" @endif>
+                        {{ website_content('home', 'cta_text', 'Training Schedule') }}
                     </a>
                     <button type="button" onclick="document.getElementById('online-registration').showModal()" aria-haspopup="dialog" aria-controls="online-registration" class="px-8 py-3.5 rounded bg-white border border-gray-300 text-gray-700 font-semibold text-sm uppercase tracking-wide hover:bg-gray-50 transition-colors">
                         Online Registration
@@ -25,7 +25,7 @@
                 <!-- Training illustration -->
                 <div class="relative w-full max-w-[500px]">
                     <div class="relative">
-                    <img src="{{ asset('images/hero-arif-team-siui.png') }}" alt="Illustration of Arif Fuadianto teaching the SQT team with a SIUI ultrasonic flaw detector" class="block h-auto w-full rounded-3xl object-contain" />
+                    <img src="{{ website_content('home', 'hero_image') ? route('website-image', 'home') : asset('images/hero-arif-team-siui.png') }}" alt="Illustration of Arif Fuadianto teaching the SQT team with a SIUI ultrasonic flaw detector" class="block h-auto w-full rounded-3xl object-contain" />
                     <svg aria-hidden="true" class="home-ndt-pulse pointer-events-none absolute" style="left:39.4%;top:71.2%;width:6.3%;height:3.5%" viewBox="0 0 100 70" preserveAspectRatio="none">
                         <rect width="100" height="70" fill="#0a110d" />
                         <path d="M0 58 H12 L16 56 L20 12 L24 58 H40 L44 56 L48 31 L52 58 H71 L75 52 L78 58 H100" fill="none" stroke="#66f045" stroke-width="2.2" stroke-linejoin="round" />
@@ -68,6 +68,7 @@
         </div>
         <script>(() => { const slides = [...document.querySelectorAll('#home-gallery .home-gallery-slide')], dots = [...document.querySelectorAll('[data-gallery-index]')], reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)'); let current = 0, timer; const show = index => { current = index; slides.forEach((slide, i) => { slide.hidden = i !== index; }); dots.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index))); }; const start = () => { clearInterval(timer); if (!reducedMotion.matches && slides.length > 1) timer = setInterval(() => show((current + 1) % slides.length), 5000); }; dots.forEach((dot, index) => dot.addEventListener('click', () => { show(index); start(); })); reducedMotion.addEventListener?.('change', start); start(); })();</script>
         @include('training-schedule')
+        @include('partials.website-content-items', ['section' => 'home'])
         <aside id="home-consumables" class="relative isolate overflow-hidden rounded-2xl border border-red-100 bg-red-50 px-7 py-10 sm:p-12">
             <div class="relative z-10 w-full sm:w-2/3">
                 <p class="text-xs font-bold uppercase tracking-widest text-red-800">Featured brand</p>

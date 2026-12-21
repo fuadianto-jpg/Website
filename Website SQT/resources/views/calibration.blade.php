@@ -2,13 +2,13 @@
 @section('title', 'Calibration')
 @section('content')
 <div>
-    <section class="overflow-hidden bg-lime-50 bg-dots hero-dots">
+    <section class="overflow-hidden bg-lime-50 bg-dots hero-dots" @if(website_hero_stored('calibration', 'hero_bg_color')) style="background-color: {{ website_hero_stored('calibration', 'hero_bg_color') }};" @endif>
         <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
             <div>
-                <p class="text-xs font-bold uppercase tracking-widest text-lime-700">PT Sarana Quality Teknik</p>
-                <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">@foreach (preg_split('/(Precision)/i', website_content('calibration', 'heading'), -1, PREG_SPLIT_DELIM_CAPTURE) as $part)@if (strcasecmp($part, 'Precision') === 0)<span class="hero-marker">{{ $part }}</span>@else{{ $part }}@endif @endforeach</h1>
-                <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">{{ website_content('calibration', 'description') }}</p>
-                <a href="{{ route('contact') }}" class="mt-8 inline-flex rounded bg-lime-700 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-lime-800">Contact our team &rarr;</a>
+                <p class="text-xs font-bold uppercase tracking-widest text-lime-700" @if(website_hero_stored('calibration', 'hero_accent_color')) style="color: {{ website_hero_stored('calibration', 'hero_accent_color') }};" @endif>{{ website_content('calibration', 'eyebrow') }}</p>
+                <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl" @if(website_hero_stored('calibration', 'hero_text_color')) style="color: {{ website_hero_stored('calibration', 'hero_text_color') }};" @endif>{!! website_hero_heading('calibration') !!}</h1>
+                <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600" @if(website_hero_stored('calibration', 'hero_text_color')) style="color: {{ website_hero_stored('calibration', 'hero_text_color') }}; opacity: 0.85;" @endif>{{ website_content('calibration', 'description') }}</p>
+                <a href="{{ route('contact') }}" class="mt-8 inline-flex rounded bg-lime-700 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-lime-800" @if(website_hero_stored('calibration', 'hero_accent_color')) style="background-color: {{ website_hero_stored('calibration', 'hero_accent_color') }};" @endif>{{ website_content('calibration', 'cta_text', 'Contact our team') }} &rarr;</a>
             </div>
             <figure class="mx-auto w-full">
             <div class="relative flex w-full items-center justify-center {{ website_content('calibration', 'hero_image') ? 'overflow-hidden rounded-3xl border border-lime-100 bg-white shadow-sm' : '' }}" style="aspect-ratio: 16 / 10;">
@@ -38,4 +38,5 @@
         <a href="{{ route('contact') }}" class="mt-8 inline-block font-semibold text-lime-800 underline underline-offset-4">Get in touch &rarr;</a>
     </section>
 </div>
+@include('partials.website-content-items', ['section' => 'calibration'])
 @endsection

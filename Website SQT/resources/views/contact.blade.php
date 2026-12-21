@@ -1,17 +1,17 @@
 @extends('layouts.public')
 @section('title', 'Contact Us')
 @section('content')
-<section class="overflow-hidden bg-orange-50 bg-dots hero-dots">
+<section class="overflow-hidden bg-orange-50 bg-dots hero-dots" @if(website_hero_stored('contact', 'hero_bg_color')) style="background-color: {{ website_hero_stored('contact', 'hero_bg_color') }};" @endif>
     <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
         <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-orange-700">PT Sarana Quality Teknik</p>
-            <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">Let's find the <span class="hero-marker">right solution</span> together</h1>
-            <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">Have a question about training, consumables, equipment, or calibration? Get in touch with our team in Balikpapan.</p>
-            <a href="#kantor" class="mt-8 inline-flex rounded bg-orange-700 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-orange-800">Find our office &rarr;</a>
+            <p class="text-xs font-bold uppercase tracking-widest text-orange-700" @if(website_hero_stored('contact', 'hero_accent_color')) style="color: {{ website_hero_stored('contact', 'hero_accent_color') }};" @endif>{{ website_content('contact', 'eyebrow') }}</p>
+            <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl" @if(website_hero_stored('contact', 'hero_text_color')) style="color: {{ website_hero_stored('contact', 'hero_text_color') }};" @endif>{!! website_hero_heading('contact') !!}</h1>
+            <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600" @if(website_hero_stored('contact', 'hero_text_color')) style="color: {{ website_hero_stored('contact', 'hero_text_color') }}; opacity: 0.85;" @endif>{{ website_content('contact', 'description') }}</p>
+            <a href="#kantor" class="mt-8 inline-flex rounded bg-orange-700 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-orange-800" @if(website_hero_stored('contact', 'hero_accent_color')) style="background-color: {{ website_hero_stored('contact', 'hero_accent_color') }};" @endif>{{ website_content('contact', 'cta_text', 'Find our office') }} &rarr;</a>
         </div>
         <figure id="contact-hero-carousel" class="mx-auto w-full" role="region" aria-roledescription="carousel" aria-label="Meet the SQT team">
             <div class="relative flex w-full items-center justify-center" style="aspect-ratio: 16 / 10;">
-                <img data-contact-slide src="{{ asset('images/contact-ninik-grey-hijab.png') }}" alt="Illustration of Ninik Rahayu Ningrum working at her desk" class="h-full w-full object-contain">
+                <img data-contact-slide src="{{ website_content('contact', 'hero_image') ? route('website-image', 'contact') : asset('images/contact-ninik-grey-hijab.png') }}" alt="Illustration of Ninik Rahayu Ningrum working at her desk" class="h-full w-full object-contain">
                 <img data-contact-slide hidden src="{{ asset('images/contact-sumardi-kanti-waist-up.png') }}" alt="AI-generated portrait of Sumardi and Kanti Sabariati shown waist-up together in business attire" class="h-full w-full object-contain">
             </div>
             @php
@@ -145,4 +145,5 @@
 <style>.contact-content #kantor, .contact-content #our-team, .contact-content #office-location { scroll-margin-top: calc(var(--public-header-height, 80px) + var(--contact-nav-height, 80px) + 12px); }</style>
 <script>(() => { const nav = document.getElementById('contact-nav'); const update = () => document.documentElement.style.setProperty('--contact-nav-height', `${nav.getBoundingClientRect().height}px`); update(); if (window.ResizeObserver) new ResizeObserver(update).observe(nav); else window.addEventListener('resize', update); })();</script>
 @include('partials.calendar-2027')
+@include('partials.website-content-items', ['section' => 'contact'])
 @endsection

@@ -1,17 +1,17 @@
 @extends('layouts.public')
 @section('title', 'NDT Training')
 @section('content')
-<section class="overflow-hidden bg-blue-50 bg-dots hero-dots">
+<section class="overflow-hidden bg-blue-50 bg-dots hero-dots" @if(website_hero_stored('training', 'hero_bg_color')) style="background-color: {{ website_hero_stored('training', 'hero_bg_color') }};" @endif>
     <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
         <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-brand-700">PT Sarana Quality Teknik</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-brand-700" @if(website_hero_stored('training', 'hero_accent_color')) style="color: {{ website_hero_stored('training', 'hero_accent_color') }};" @endif>{{ website_content('training', 'eyebrow') }}</p>
             <div class="mt-4 flex items-center gap-4">
                 <div class="flex h-16 w-24 shrink-0 items-center justify-center"><img src="{{ asset('images/logo-multi-spec-sinergindo.png') }}" alt="Logo PT Multi Spec Sinergindo" class="h-full w-full object-contain mix-blend-multiply"></div>
                 <p class="text-sm leading-relaxed text-slate-600"><span class="block text-xs font-semibold uppercase tracking-widest text-brand-700">Collaborated with</span><span class="mt-1 block font-semibold text-slate-800">PT Multi Spec Sinergindo</span></p>
             </div>
-            <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">@foreach (preg_split('/(building skills)/i', website_content('training', 'heading'), -1, PREG_SPLIT_DELIM_CAPTURE) as $part)@if (strcasecmp($part, 'building skills') === 0)<span class="hero-marker">{{ $part }}</span>@else{{ $part }}@endif @endforeach</h1>
-            <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">{{ website_content('training', 'description') }}</p>
-            <a href="#schedule" class="mt-8 inline-flex rounded bg-brand-700 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-brand-800">View training schedule &rarr;</a>
+            <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl" @if(website_hero_stored('training', 'hero_text_color')) style="color: {{ website_hero_stored('training', 'hero_text_color') }};" @endif>{!! website_hero_heading('training') !!}</h1>
+            <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600" @if(website_hero_stored('training', 'hero_text_color')) style="color: {{ website_hero_stored('training', 'hero_text_color') }}; opacity: 0.85;" @endif>{{ website_content('training', 'description') }}</p>
+            <a href="#schedule" class="mt-8 inline-flex rounded bg-brand-700 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-brand-800" @if(website_hero_stored('training', 'hero_accent_color')) style="background-color: {{ website_hero_stored('training', 'hero_accent_color') }};" @endif>{{ website_content('training', 'cta_text', 'View training schedule') }} &rarr;</a>
         </div>
         <div id="training-hero-carousel" class="mx-auto w-full" role="region" aria-roledescription="carousel" aria-label="Training instructors">
             <div class="relative flex w-full items-center justify-center" style="aspect-ratio: 16 / 10;">
@@ -92,6 +92,7 @@
     <script>document.querySelectorAll('[data-training-carousel]').forEach(carousel => { const slides = [...carousel.querySelectorAll('[data-carousel-slide]')], dots = [...carousel.querySelectorAll('[data-carousel-dot]')]; let current = 0; const show = index => { current = (index + slides.length) % slides.length; slides.forEach((slide, i) => slide.hidden = i !== current); dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current))); }; carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => show(current - 1)); carousel.querySelector('[data-carousel-next]').addEventListener('click', () => show(current + 1)); dots.forEach((dot, i) => dot.addEventListener('click', () => show(i))); });</script>
     <div class="home-geometric-section relative isolate space-y-12 before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-white">
     @include('training-schedule')
+    @include('partials.website-content-items', ['section' => 'training'])
     <div class="grid items-stretch gap-6 lg:grid-cols-2">
     <section id="registration" class="training-section rounded-2xl border border-blue-100 bg-white p-6 sm:p-10">
         <p class="text-xs font-bold uppercase tracking-widest text-brand-700">Start your training</p>

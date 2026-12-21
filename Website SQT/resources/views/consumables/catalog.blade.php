@@ -1,11 +1,11 @@
-<section id="about" class="scroll-mt-40 overflow-hidden bg-red-50 bg-dots hero-dots md:scroll-mt-24">
+<section id="about" class="scroll-mt-40 overflow-hidden bg-red-50 bg-dots hero-dots md:scroll-mt-24" @if(website_hero_stored('consumables', 'hero_bg_color')) style="background-color: {{ website_hero_stored('consumables', 'hero_bg_color') }};" @endif>
     <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
         <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-red-800">NDT consumables · MR Chemie</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-red-800" @if(website_hero_stored('consumables', 'hero_accent_color')) style="color: {{ website_hero_stored('consumables', 'hero_accent_color') }};" @endif>{{ website_content('consumables', 'eyebrow') }}</p>
             <div class="mr-chemie-logo mt-4"><img src="{{ asset('images/mr-chemie-logo.png') }}" alt="MR Chemie NDT Materials"></div>
-            <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">@foreach (preg_split('/(invisible visible)/i', website_content('consumables', 'heading'), -1, PREG_SPLIT_DELIM_CAPTURE) as $part)@if (strcasecmp($part, 'invisible visible') === 0)<span class="hero-marker">{{ $part }}</span>@else{{ $part }}@endif @endforeach</h1>
-            <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">{{ website_content('consumables', 'description') }}</p>
-            <a href="#premium-series" class="mt-8 inline-flex rounded bg-red-800 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-red-900">Explore products &rarr;</a>
+            <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl" @if(website_hero_stored('consumables', 'hero_text_color')) style="color: {{ website_hero_stored('consumables', 'hero_text_color') }};" @endif>{!! website_hero_heading('consumables') !!}</h1>
+            <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600" @if(website_hero_stored('consumables', 'hero_text_color')) style="color: {{ website_hero_stored('consumables', 'hero_text_color') }}; opacity: 0.85;" @endif>{{ website_content('consumables', 'description') }}</p>
+            <a href="#premium-series" class="mt-8 inline-flex rounded bg-red-800 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-red-900" @if(website_hero_stored('consumables', 'hero_accent_color')) style="background-color: {{ website_hero_stored('consumables', 'hero_accent_color') }};" @endif>{{ website_content('consumables', 'cta_text', 'Explore products') }} &rarr;</a>
         </div>
         <div id="consumables-hero-carousel" role="region" aria-roledescription="carousel" aria-label="MR Chemie product images" class="w-full">
             <div class="flex aspect-[600/365] items-center justify-center">
@@ -108,7 +108,7 @@
             <div class="grid auto-rows-fr grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
                 @foreach ($catalog->where('series', $slug) as $product)
                     @php($product['description'] = $productDescriptions[$product['code']] ?? $product['description'])
-                    @php($productImage = $threeAkImages[$product['code']] ?? asset('images/mr-chemie/'.$product['image']))
+                    @php($productImage = !empty(website_content('consumables', 'product_images', [])[$product['code']]) ? route('consumable-product-image', $product['code']) : ($threeAkImages[$product['code']] ?? asset('images/mr-chemie/'.$product['image'])))
                     @php($dialogId = 'product-'.$slug.'-'.$loop->index)
                     <div class="product-card h-full overflow-hidden rounded-lg border border-slate-200 bg-white">
                         <button type="button" class="group block h-full w-full cursor-pointer p-3 text-center focus-visible:outline-red-800" onclick="document.getElementById('{{ $dialogId }}').showModal()" aria-label="Details for {{ $product['code'] }}" aria-haspopup="dialog">

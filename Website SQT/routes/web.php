@@ -18,11 +18,25 @@ Route::get('/alumni-photo/{id}', function (string $id) {
     return \Storage::disk('local')->response($path);
 })->name('alumni-photo');
 Route::get('/website-image/{section}', function (string $section) {
-    abort_unless(in_array($section, ['training', 'consumables', 'calibration', 'equipment'], true), 404);
+    abort_unless(in_array($section, ['home', 'training', 'consumables', 'calibration', 'equipment', 'contact'], true), 404);
     $path = website_content($section, 'hero_image');
     abort_unless(is_string($path) && str_starts_with($path, 'website-content/images/') && \Storage::disk('local')->exists($path), 404);
     return \Storage::disk('local')->response($path);
 })->name('website-image');
+Route::get('/website-content-item-image/{section}/{itemId}', function (string $section, string $itemId) {
+    abort_unless(in_array($section, ['home', 'training', 'consumables', 'calibration', 'equipment', 'contact'], true), 404);
+    $items = website_content($section, 'content_items', []);
+    $item = collect($items)->firstWhere('id', $itemId);
+    $path = $item['image'] ?? null;
+    abort_unless(is_string($path) && str_starts_with($path, 'website-content/images/') && \Storage::disk('local')->exists($path), 404);
+    return \Storage::disk('local')->response($path);
+})->name('website-content-item-image');
+Route::get('/consumable-product-image/{code}', function (string $code) {
+    $images = website_content('consumables', 'product_images', []);
+    $path = $images[$code] ?? null;
+    abort_unless(is_string($path) && str_starts_with($path, 'website-content/images/') && \Storage::disk('local')->exists($path), 404);
+    return \Storage::disk('local')->response($path);
+})->name('consumable-product-image');
 Route::get('/equipment-product-image/{code}', function (string $code) {
     $images = website_content('equipment', 'product_images', []);
     $path = $images[$code] ?? null;
@@ -51,8 +65,14 @@ Route::middleware(['auth', 'role:Superadmin|Admin Website'])->group(function () 
     Route::get('/admin/equipment/catalog', [\App\Http\Controllers\Admin\EquipmentCatalogController::class, 'index'])->name('equipment-catalog.index');
     Route::post('/admin/equipment/catalog', [\App\Http\Controllers\Admin\EquipmentCatalogController::class, 'store'])->name('equipment-catalog.store');
     Route::put('/admin/equipment/catalog/{code}', [\App\Http\Controllers\Admin\EquipmentCatalogController::class, 'update'])->name('equipment-catalog.update');
+});
+
+Route::middleware(['auth'])->group(function () {
     Route::get('/admin/website/{section}', [\App\Http\Controllers\Admin\WebsiteContentController::class, 'edit'])->name('website-content.edit');
     Route::put('/admin/website/{section}', [\App\Http\Controllers\Admin\WebsiteContentController::class, 'update'])->name('website-content.update');
+    Route::post('/admin/website/{section}/items', [\App\Http\Controllers\Admin\WebsiteContentController::class, 'storeItem'])->name('website-content.items.store');
+    Route::put('/admin/website/{section}/items/{itemId}', [\App\Http\Controllers\Admin\WebsiteContentController::class, 'updateItem'])->name('website-content.items.update');
+    Route::delete('/admin/website/{section}/items/{itemId}', [\App\Http\Controllers\Admin\WebsiteContentController::class, 'destroyItem'])->name('website-content.items.destroy');
 });
 
 use App\Http\Controllers\DashboardController;

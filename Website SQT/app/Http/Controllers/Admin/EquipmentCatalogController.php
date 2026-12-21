@@ -38,6 +38,7 @@ class EquipmentCatalogController extends Controller
             'name' => 'required|string|max:160',
             'type' => 'required|string|max:120',
             'description' => 'required|string|max:1000',
+            'price' => 'nullable|string|max:80',
             'category' => ['required', 'string', \Illuminate\Validation\Rule::in(array_keys($categories))],
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
@@ -66,7 +67,7 @@ class EquipmentCatalogController extends Controller
             if (! $newImage) return back()->withErrors(['image' => 'Image could not be saved.'])->withInput();
             $image = $newImage;
         }
-        $product = ['code' => $code ?? 'product-'.Str::uuid(), 'name' => $data['name'], 'type' => $data['type'], 'description' => $data['description'], 'image' => $image, 'source_image' => $old['source_image'] ?? null];
+        $product = ['code' => $code ?? 'product-'.Str::uuid(), 'name' => $data['name'], 'type' => $data['type'], 'price' => format_idr($data['price'] ?? ($old['price'] ?? '')), 'description' => $data['description'], 'image' => $image, 'source_image' => $old['source_image'] ?? null];
         if ($oldCategory === $data['category']) {
             array_splice($categories[$data['category']]['products'], $oldIndex, 0, [$product]);
         } else {
@@ -78,6 +79,9 @@ class EquipmentCatalogController extends Controller
             return back()->withErrors(['catalog' => 'Could not save the catalogue.'])->withInput();
         }
         if ($newImage && !empty($old['image'])) $disk->delete($old['image']);
+        if ($request->boolean('return_to_content')) {
+            return redirect()->route('website-content.edit', 'equipment')->with('success', 'Product saved successfully.')->with('active_tab', 'content');
+        }
         return redirect()->route('equipment-catalog.index')->with('success', 'Product saved successfully.');
     }
 }

@@ -1,13 +1,13 @@
 @extends('layouts.public')
 @section('title', 'NDT Equipment & Accessories')
 @section('content')
-<section class="overflow-hidden bg-slate-50 bg-dots hero-dots">
+<section class="overflow-hidden bg-slate-50 bg-dots hero-dots" @if(website_hero_stored('equipment', 'hero_bg_color')) style="background-color: {{ website_hero_stored('equipment', 'hero_bg_color') }};" @endif>
     <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
         <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-slate-700">PT Sarana Quality Teknik · NDT Equipment</p>
-            <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">@foreach (preg_split('/(Tools)/i', website_content('equipment', 'heading'), -1, PREG_SPLIT_DELIM_CAPTURE) as $part)@if (strcasecmp($part, 'Tools') === 0)<span class="hero-marker">{{ $part }}</span>@else{{ $part }}@endif @endforeach</h1>
-            <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">{{ website_content('equipment', 'description') }}</p>
-            <a href="#equipment-categories" class="mt-8 inline-flex rounded bg-slate-700 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-slate-800">Explore equipment &rarr;</a>
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-700" @if(website_hero_stored('equipment', 'hero_accent_color')) style="color: {{ website_hero_stored('equipment', 'hero_accent_color') }};" @endif>{{ website_content('equipment', 'eyebrow') }}</p>
+            <h1 class="mt-5 max-w-xl text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl" @if(website_hero_stored('equipment', 'hero_text_color')) style="color: {{ website_hero_stored('equipment', 'hero_text_color') }};" @endif>{!! website_hero_heading('equipment') !!}</h1>
+            <p class="mt-6 max-w-lg text-lg leading-relaxed text-slate-600" @if(website_hero_stored('equipment', 'hero_text_color')) style="color: {{ website_hero_stored('equipment', 'hero_text_color') }}; opacity: 0.85;" @endif>{{ website_content('equipment', 'description') }}</p>
+            <a href="#equipment-categories" class="mt-8 inline-flex rounded bg-slate-700 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-slate-800" @if(website_hero_stored('equipment', 'hero_accent_color')) style="background-color: {{ website_hero_stored('equipment', 'hero_accent_color') }};" @endif>{{ website_content('equipment', 'cta_text', 'Explore equipment') }} &rarr;</a>
         </div>
         <figure class="mx-auto w-full">
         <div class="relative flex w-full items-center justify-center {{ website_content('equipment', 'hero_image') ? 'overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm' : '' }}" style="aspect-ratio:16 / 10;">
@@ -72,4 +72,5 @@
 <script>
     (() => { const nav = document.getElementById('equipment-nav'); const update = () => document.documentElement.style.setProperty('--equipment-nav-height', `${nav.getBoundingClientRect().height}px`); update(); if (window.ResizeObserver) new ResizeObserver(update).observe(nav); else window.addEventListener('resize', update); })();
 </script>
+@include('partials.website-content-items', ['section' => 'equipment'])
 @endsection

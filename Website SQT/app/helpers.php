@@ -64,3 +64,46 @@ if (!function_exists('website_content')) {
         return $data[$key] ?? config('website-content.'.$section.'.'.$key, $default);
     }
 }
+
+if (!function_exists('website_hero_heading')) {
+    function website_hero_heading(string $section, string $markerClass = 'hero-marker'): string {
+        $heading = (string) website_content($section, 'heading', '');
+        $marker = trim((string) website_content($section, 'highlight_word', ''));
+        if ($marker === '') {
+            return e($heading);
+        }
+        $parts = preg_split('/('.preg_quote($marker, '/').')/i', $heading, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if (!is_array($parts)) {
+            return e($heading);
+        }
+        $accent = website_content($section, 'hero_accent_color');
+        $style = $accent ? ' style="color: '.e($accent).';"' : '';
+        $html = '';
+        foreach ($parts as $part) {
+            if (strcasecmp($part, $marker) === 0) {
+                $html .= '<span class="'.e($markerClass).'"'.$style.'>'.e($part).'</span>';
+            } else {
+                $html .= e($part);
+            }
+        }
+        return $html;
+    }
+}
+
+if (!function_exists('website_hero_stored')) {
+    function website_hero_stored(string $section, string $key, $default = null) {
+        $path = 'website-content/'.$section.'.json';
+        $data = json_decode(\Illuminate\Support\Facades\Storage::disk('local')->get($path) ?: '{}', true) ?: [];
+        return $data[$key] ?? $default;
+    }
+}
+
+if (!function_exists('format_idr')) {
+    function format_idr(?string $value): string {
+        $digits = preg_replace('/\D/', '', (string) $value);
+        if ($digits === '') {
+            return '';
+        }
+        return 'Rp '.number_format((int) $digits, 0, ',', '.');
+    }
+}
