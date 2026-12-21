@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\OnlineTrainingRegistrationConfirmation;
 use App\Models\Batch;
 use App\Models\Participant;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -120,6 +121,19 @@ class OnlineTrainingRequestController extends Controller
                 ? trim(($batch->batch_number ? 'Batch #' . $batch->batch_number . ' · ' : '') . $batch->start_date->format('d M Y') . ' – ' . $batch->end_date->format('d M Y'))
                 : '';
 
+            if ($data['registration_type'] === 'recertification') {
+                $refDate = !empty($data['proposed_date'])
+                    ? Carbon::parse($data['proposed_date'])
+                    : now('Asia/Makassar');
+                $folderYear = $refDate->format('Y');
+                $folderBatch = $refDate->format('F');
+            } else {
+                $folderYear = $batch?->start_date?->format('Y') ?? now('Asia/Makassar')->format('Y');
+                $folderBatch = $batch
+                    ? trim(($batch->batch_number ? 'Batch #' . $batch->batch_number . ' - ' : '') . $batch->method)
+                    : $data['training'];
+            }
+
             $encodeFile = function (string $field) use ($stored, $request): array {
                 $file = $request->file($field);
                 $bytes = Storage::disk('local')->get($stored[$field]);
@@ -135,6 +149,7 @@ class OnlineTrainingRequestController extends Controller
                 'registered_at' => now('Asia/Makassar')->format('Y-m-d H:i:s'),
                 'applicant_type' => $data['applicant_type'],
                 'name' => $data['name'],
+                'email' => $data['applicant_type'] === 'individual' ? ($data['email'] ?? '') : '',
                 'phone' => $data['phone'],
                 'company' => $data['applicant_type'] === 'company' ? ($data['company'] ?? '') : '',
                 'contact_name' => $data['applicant_type'] === 'company' ? ($data['contact_name'] ?? '') : '',
@@ -143,6 +158,8 @@ class OnlineTrainingRequestController extends Controller
                 'registration_type' => $data['registration_type'],
                 'training' => $data['training'],
                 'batch_label' => $batchLabel,
+                'folder_year' => $folderYear,
+                'folder_batch' => $folderBatch,
                 'proposed_date' => $data['proposed_date'] ?? '',
                 'notes' => $data['notes'] ?? '',
                 'files' => [

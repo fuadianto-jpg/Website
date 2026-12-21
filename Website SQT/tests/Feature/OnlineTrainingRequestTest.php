@@ -7,6 +7,7 @@ use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -131,6 +132,36 @@ class OnlineTrainingRequestTest extends TestCase
         $this->get(route('training'))->assertOk()->assertSee('Completed')->assertSee('Open Registration');
         $this->assertSame('completed', \App\Models\Batch::where('batch_number', '1')->value('status'));
         $this->assertSame('active', \App\Models\Batch::where('batch_number', '5')->value('status'));
+        \Carbon\Carbon::setTestNow();
+    }
+
+    public function test_google_webhook_receives_year_and_batch_or_month_folder_names(): void
+    {
+        Storage::fake('local');
+        Mail::fake();
+        Http::fake();
+        config(['services.google_sheets.webhook_url' => 'https://example.test/webhook', 'services.google_sheets.secret' => 'sec']);
+        \Carbon\Carbon::setTestNow('2026-11-11');
+
+        $batch = \App\Models\Batch::where('method', 'UT Level II')->where('status', 'active')->firstOrFail();
+        $this->post(route('online-training-requests.store'), [
+            'applicant_type' => 'individual', 'name' => 'Budi', 'phone' => '08123456789', 'email' => 'budi@example.com',
+            'registration_type' => 'certification', 'batch_id' => $batch->id, 'training' => 'UT Level II', 'return_page' => 'home',
+            'cv' => UploadedFile::fake()->create('cv.pdf', 10, 'application/pdf'),
+            'ijazah' => UploadedFile::fake()->create('ijazah.pdf', 10, 'application/pdf'),
+            'photo' => UploadedFile::fake()->image('photo.jpg'),
+        ])->assertRedirect(route('home').'#schedule');
+
+        $this->post(route('online-training-requests.store'), [
+            'applicant_type' => 'individual', 'name' => 'Sari', 'phone' => '08123456788', 'email' => 'sari@example.com',
+            'registration_type' => 'recertification', 'proposed_date' => '2027-03-15', 'training' => 'PT & MT Level II', 'return_page' => 'home',
+            'cv' => UploadedFile::fake()->create('cv.pdf', 10, 'application/pdf'),
+            'ijazah' => UploadedFile::fake()->create('ijazah.pdf', 10, 'application/pdf'),
+            'photo' => UploadedFile::fake()->image('photo.jpg'),
+        ])->assertRedirect(route('home').'#schedule');
+
+        Http::assertSent(fn ($req) => $req['name'] === 'Budi' && $req['folder_year'] === '2027' && $req['folder_batch'] === 'Batch #1 - UT Level II');
+        Http::assertSent(fn ($req) => $req['name'] === 'Sari' && $req['folder_year'] === '2027' && $req['folder_batch'] === 'March');
         \Carbon\Carbon::setTestNow();
     }
 }
