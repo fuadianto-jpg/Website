@@ -238,9 +238,52 @@
                     @endforeach
                 </div>
             </div>
+        @elseif($section === 'training')
+            <div class="rounded-2xl border border-outline-variant bg-white p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-bold text-primary">Alumni Gallery ({{ count($alumniEntries) }} photos)</h2>
+                        <p class="text-sm text-on-surface-variant">Select any alumni photo card to edit its batch, method, year, or photo.</p>
+                    </div>
+                    <button type="button" onclick="document.getElementById('modal-add-alumni').showModal()" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-90">+ Add Alumni Photo</button>
+                </div>
+                @if(count($alumniEntries))
+                    <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        @foreach($alumniEntries as $entry)
+                            <article role="button" tabindex="0" data-edit-alumni
+                                data-update-action="{{ route('admin.alumni-gallery.update', $entry['id']) }}"
+                                data-delete-action="{{ route('admin.alumni-gallery.destroy', $entry['id']) }}"
+                                data-method="{{ $entry['method'] }}"
+                                data-batch="{{ $entry['batch'] }}"
+                                data-year="{{ $entry['year'] }}"
+                                data-period-start="{{ $entry['period_start'] ?? '' }}"
+                                data-period-end="{{ $entry['period_end'] ?? '' }}"
+                                data-batch-id="{{ $entry['batch_id'] ?? '' }}"
+                                data-image="{{ route('alumni-photo', $entry['id']) }}"
+                                class="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/50 transition hover:border-primary hover:shadow-md">
+                                <div class="flex h-48 items-center justify-center bg-white p-2 border-b border-slate-200">
+                                    <img src="{{ route('alumni-photo', $entry['id']) }}" alt="{{ $entry['method'] }} {{ $entry['batch'] }}" class="h-full w-full object-cover rounded-lg">
+                                </div>
+                                <div class="flex flex-1 flex-col p-4">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="inline-block w-fit rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-900">{{ $entry['year'] }}</span>
+                                        <span class="text-xs font-semibold text-slate-500">{{ $entry['batch'] }}</span>
+                                    </div>
+                                    <h3 class="mt-2 font-bold text-slate-900 group-hover:text-primary">{{ $entry['method'] }}</h3>
+                                    @if(!empty($entry['period_start']) && !empty($entry['period_end']))
+                                        <p class="mt-1 text-xs text-slate-600">{{ $entry['period_start'] }} &ndash; {{ $entry['period_end'] }}</p>
+                                    @endif
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="mt-5 rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">No alumni photos yet. Click <strong>+ Add Alumni Photo</strong> to upload one.</p>
+                @endif
+            </div>
         @endif
 
-        @if(!in_array($section, ['equipment', 'consumables'], true) || count($contentItems))
+        @if(!in_array($section, ['equipment', 'consumables', 'training'], true))
             <div class="rounded-2xl border border-outline-variant bg-white p-6 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -447,6 +490,69 @@
                         <button type="submit" class="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white">Save Changes</button>
                     </div>
                 </form>
+            </div>
+        </dialog>
+    @elseif($section === 'training')
+        {{-- MODAL: ADD ALUMNI PHOTO --}}
+        <dialog id="modal-add-alumni" class="w-11/12 max-w-lg rounded-2xl border-0 p-0 shadow-xl backdrop:bg-slate-900/60">
+            <div class="p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4">
+                    <h3 class="text-xl font-bold text-primary">+ Add Alumni Photo</h3>
+                    <form method="dialog"><button aria-label="Close" class="rounded-full px-3 py-1 text-2xl text-slate-500 hover:bg-slate-100">&times;</button></form>
+                </div>
+                <form method="POST" enctype="multipart/form-data" action="{{ route('admin.alumni-gallery.store') }}" class="mt-5 space-y-4">
+                    @csrf
+                    <div><label class="block text-sm font-semibold">NDT Method</label><input name="method" required maxlength="100" placeholder="e.g. UT Level II" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div><label class="block text-sm font-semibold">Batch</label><input name="batch" required maxlength="100" placeholder="e.g. Batch #1" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                        <div><label class="block text-sm font-semibold">Year</label><input type="number" name="year" required min="1900" max="2100" value="{{ date('Y') }}" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div><label class="block text-sm font-semibold">Period Start (optional)</label><input type="date" name="period_start" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                        <div><label class="block text-sm font-semibold">Period End (optional)</label><input type="date" name="period_end" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                    </div>
+                    <div><label class="block text-sm font-semibold">Linked Batch (optional)</label><select name="batch_id" class="mt-1 w-full rounded-lg border-gray-300"><option value="">None</option>@foreach($batches as $b)<option value="{{ $b->id }}">{{ $b->method }} · Batch {{ $b->batch_number }} ({{ $b->start_date->format('d M Y') }})</option>@endforeach</select></div>
+                    <div><label class="block text-sm font-semibold">Alumni Photo</label><input type="file" name="photo" required accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm"></div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-add-alumni').close()" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
+                        <button type="submit" class="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white">Upload Photo</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+
+        {{-- MODAL: EDIT ALUMNI PHOTO --}}
+        <dialog id="modal-edit-alumni" class="w-11/12 max-w-lg rounded-2xl border-0 p-0 shadow-xl backdrop:bg-slate-900/60">
+            <div class="p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4">
+                    <h3 class="text-xl font-bold text-primary">Edit Alumni Photo</h3>
+                    <form method="dialog"><button aria-label="Close" class="rounded-full px-3 py-1 text-2xl text-slate-500 hover:bg-slate-100">&times;</button></form>
+                </div>
+                <form id="form-edit-alumni" method="POST" enctype="multipart/form-data" class="mt-5 space-y-4">
+                    @csrf @method('PUT')
+                    <div class="flex justify-center rounded-xl border border-slate-200 bg-slate-50 p-3">
+                        <img id="edit-alumni-preview" src="" alt="Preview" class="h-40 w-full object-contain">
+                    </div>
+                    <div><label class="block text-sm font-semibold">NDT Method</label><input id="edit-alumni-method" name="method" required maxlength="100" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div><label class="block text-sm font-semibold">Batch</label><input id="edit-alumni-batch" name="batch" required maxlength="100" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                        <div><label class="block text-sm font-semibold">Year</label><input id="edit-alumni-year" type="number" name="year" required min="1900" max="2100" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div><label class="block text-sm font-semibold">Period Start</label><input id="edit-alumni-start" type="date" name="period_start" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                        <div><label class="block text-sm font-semibold">Period End</label><input id="edit-alumni-end" type="date" name="period_end" class="mt-1 w-full rounded-lg border-gray-300"></div>
+                    </div>
+                    <div><label class="block text-sm font-semibold">Linked Batch</label><select id="edit-alumni-batch-id" name="batch_id" class="mt-1 w-full rounded-lg border-gray-300"><option value="">None</option>@foreach($batches as $b)<option value="{{ $b->id }}">{{ $b->method }} · Batch {{ $b->batch_number }} ({{ $b->start_date->format('d M Y') }})</option>@endforeach</select></div>
+                    <div><label class="block text-sm font-semibold">Replace Photo</label><input id="edit-alumni-photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm"></div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                        <button type="button" id="btn-delete-alumni" class="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100">Delete</button>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="document.getElementById('modal-edit-alumni').close()" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button>
+                            <button type="submit" class="rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white">Save Changes</button>
+                        </div>
+                    </div>
+                </form>
+                <form id="form-delete-alumni" method="POST" class="hidden">@csrf @method('DELETE')</form>
             </div>
         </dialog>
     @endif
@@ -657,6 +763,32 @@
                 const priceHidden = document.getElementById('cons-price-hidden-' + activeConsCode);
                 if (priceHidden) priceHidden.value = editConsPrice.value;
             }
+        });
+    }
+
+    const editAlumniModal = document.getElementById('modal-edit-alumni');
+    const editAlumniPreview = document.getElementById('edit-alumni-preview');
+    bindFilePreview(document.getElementById('edit-alumni-photo'), editAlumniPreview, null);
+    if (editAlumniModal) {
+        document.querySelectorAll('[data-edit-alumni]').forEach((card) => {
+            const openModal = () => {
+                document.getElementById('form-edit-alumni').action = card.dataset.updateAction;
+                document.getElementById('form-delete-alumni').action = card.dataset.deleteAction;
+                document.getElementById('edit-alumni-method').value = card.dataset.method || '';
+                document.getElementById('edit-alumni-batch').value = card.dataset.batch || '';
+                document.getElementById('edit-alumni-year').value = card.dataset.year || '';
+                document.getElementById('edit-alumni-start').value = card.dataset.periodStart || '';
+                document.getElementById('edit-alumni-end').value = card.dataset.periodEnd || '';
+                document.getElementById('edit-alumni-batch-id').value = card.dataset.batchId || '';
+                document.getElementById('edit-alumni-photo').value = '';
+                editAlumniPreview.src = card.dataset.image || '';
+                editAlumniModal.showModal();
+            };
+            card.addEventListener('click', openModal);
+            card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); } });
+        });
+        document.getElementById('btn-delete-alumni')?.addEventListener('click', () => {
+            if (confirm('Delete this alumni photo?')) document.getElementById('form-delete-alumni').submit();
         });
     }
 })();

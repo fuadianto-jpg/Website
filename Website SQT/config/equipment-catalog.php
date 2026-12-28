@@ -9,6 +9,7 @@ return [
             ['name' => 'Smartor Digital Ultrasonic Flaw Detector', 'type' => 'Flaw detector', 'description' => 'Compact ultrasonic flaw detector with inspection functions for welds, plates, and forgings.'],
             ['name' => 'CTS-9005 Digital Ultrasonic Flaw Detector', 'type' => 'Flaw detector', 'description' => 'Compact, portable ultrasonic flaw detector designed for field inspection.'],
             ['name' => 'IIW2 (V2) Block - Carbon Steel', 'type' => 'Calibration block', 'description' => 'A compact IIW Type 2 reference block for ultrasonic testing.'],
+            ['name' => 'CTS-49 Ultrasonic Thickness Gauge', 'type' => 'Thickness gauge', 'description' => 'Portable ultrasonic thickness gauge with A/B-scan display for accurate wall thickness and corrosion measurement.'],
         ],
     ],
     'magnetic-particle' => [

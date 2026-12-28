@@ -11,6 +11,32 @@ class WebsiteContentController extends Controller
 {
     private const SECTIONS = ['home', 'training', 'consumables', 'equipment', 'calibration', 'contact'];
 
+    public function mobileCatalog()
+    {
+        abort_unless(auth()->user()->hasAnyRole(['Superadmin', 'Admin Website']), 403);
+
+        $equipmentCategories = equipment_catalog();
+        $consumablesData = $this->loadSectionData('consumables');
+        $consumablesCatalog = json_decode(file_get_contents(resource_path('data/mr-chemie.json')), true);
+
+        $sectionItems = [];
+        foreach (['home', 'calibration', 'contact'] as $sec) {
+            $secData = $this->loadSectionData($sec);
+            $sectionItems[$sec] = $secData['content_items'] ?? [];
+        }
+        $alumniEntries = AlumniGalleryController::entries();
+        $batches = \App\Models\Batch::orderByDesc('start_date')->get();
+
+        return view('admin.mobile-catalog', compact(
+            'equipmentCategories',
+            'consumablesData',
+            'consumablesCatalog',
+            'sectionItems',
+            'alumniEntries',
+            'batches'
+        ));
+    }
+
     public function edit(string $section)
     {
         $this->checkSection($section);
@@ -20,8 +46,10 @@ class WebsiteContentController extends Controller
             : ($section === 'equipment' ? $this->equipmentProducts() : []);
         $equipmentCategories = $section === 'equipment' ? equipment_catalog() : [];
         $contentItems = $data['content_items'] ?? [];
+        $alumniEntries = $section === 'training' ? AlumniGalleryController::entries() : [];
+        $batches = $section === 'training' ? \App\Models\Batch::orderByDesc('start_date')->get() : collect();
 
-        return view('admin.website-content', compact('section', 'data', 'catalog', 'equipmentCategories', 'contentItems'));
+        return view('admin.website-content', compact('section', 'data', 'catalog', 'equipmentCategories', 'contentItems', 'alumniEntries', 'batches'));
     }
 
     public function update(Request $request, string $section)

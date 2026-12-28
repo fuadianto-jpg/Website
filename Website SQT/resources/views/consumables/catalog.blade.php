@@ -66,7 +66,7 @@
     </div>
 </section>
 <section class="bg-white">
-<div class="mx-auto max-w-7xl px-6 sm:px-8 pt-6 pb-14">
+<div class="mx-auto max-w-7xl px-6 sm:px-8 pt-6 pb-24 md:pb-14">
     @php($series = ['premium-series' => 'Premium Series', 'smartchoice' => 'SmartChoice', 'high-temperature' => 'High Temp'])
     @php($seriesDescriptions = [
         'premium-series' => 'Explore the Premium Series, including selected low-toxicity and biodegradable products for penetrant and magnetic particle testing. Refer to each product specification and safety data sheet for its properties.',
@@ -101,6 +101,63 @@
         <p class="mt-4 leading-relaxed text-slate-600">Explore MR Chemie penetrants, developers, cleaners, and magnetic particle inspection materials available through PT Sarana Quality Teknik.</p>
     </div>
     <p class="text-sm text-slate-600">Select a product to see its application and download its documents.</p>
+
+    {{-- Mobile Search & Segmented Pill Filters (md:hidden) --}}
+    <div id="mobile-consumables-bar" class="sticky z-30 -mx-6 mt-4 border-y border-slate-100 bg-white/85 px-4 py-3 backdrop-blur-md transition-all md:hidden" style="top:var(--public-header-height, 64px)">
+        <div class="relative flex items-center">
+            <svg class="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            <input id="mobile-consumables-search" type="search" placeholder="Search MR®70, penetrant, cleaner..." class="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:border-red-700 focus:bg-white focus:outline-none">
+        </div>
+        <div class="no-scrollbar mt-2.5 flex gap-2 overflow-x-auto pb-0.5" role="tablist" aria-label="Filter series">
+            <button type="button" data-series-filter="all" aria-selected="true" class="mobile-pill shrink-0 rounded-full bg-red-800 px-3.5 py-1.5 text-xs font-semibold text-white">All Series</button>
+            @foreach ($series as $slug => $name)
+                <button type="button" data-series-filter="{{ $slug }}" aria-selected="false" class="mobile-pill shrink-0 rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-700">{{ $name }}</button>
+            @endforeach
+        </div>
+        <div class="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto pb-0.5" aria-label="Filter product type">
+            @foreach (['all' => 'All Types', 'penetrant' => 'Penetrant', 'developer' => 'Developer', 'cleaner' => 'Cleaner / Remover', 'magnetic' => 'Magnetic'] as $typeKey => $typeLabel)
+                <button type="button" data-type-filter="{{ $typeKey }}" aria-pressed="{{ $typeKey === 'all' ? 'true' : 'false' }}" class="mobile-chip shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold {{ $typeKey === 'all' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-600' }}">{{ $typeLabel }}</button>
+            @endforeach
+        </div>
+    </div>
+
+    {{-- Mobile Horizontal Peeking Carousel (Featured Products) --}}
+    @php($featuredCodes = ['MR 311-R', 'MR 70', 'MR 79', 'MR 85', 'MR 76 F'])
+    <div id="mobile-featured-carousel" class="mt-6 md:hidden">
+        <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">Popular Products</h3>
+            <span class="text-xs font-semibold text-red-800">Swipe &rarr;</span>
+        </div>
+        <div class="no-scrollbar mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
+            @foreach ($featuredCodes as $fCode)
+                @php($fProd = $catalog->firstWhere('code', $fCode))
+                @if ($fProd)
+                    @php($fDisplay = preg_match('/^MR\s+(.+)$/', $fProd['code'], $m) ? 'MR<sup class="text-[0.65em] font-semibold">&reg;</sup>'.e(str_replace(' ', '', $m[1])) : e($fProd['code']))
+                    @php($fImg = asset('images/mr-chemie/'.$fProd['image']).'?v='.@filemtime(public_path('images/mr-chemie/'.$fProd['image'])))
+                    <div class="relative w-[68%] shrink-0 snap-start rounded-2xl border border-slate-200/80 bg-gradient-to-b from-slate-50 to-white p-3.5 shadow-sm">
+                        <button type="button" class="fav-btn absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm backdrop-blur" data-fav-id="consumables-{{ $fProd['code'] }}" data-fav-title="{{ strip_tags($fDisplay) }}" data-fav-subtitle="{{ $fProd['description'] }}" data-fav-image="{{ $fImg }}" aria-label="Save {{ $fProd['code'] }}" aria-pressed="false">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>
+                        </button>
+                        <button type="button" class="flex w-full flex-col items-center text-center" onclick="document.querySelector('[data-product-code=\'{{ $fProd['code'] }}\']')?.click()">
+                            <img loading="lazy" src="{{ $fImg }}" alt="{{ $fProd['code'] }}" class="product-cutout-static h-32 w-full object-contain">
+                            <span class="mt-2 text-sm font-bold text-slate-900">{!! $fDisplay !!}</span>
+                            <span class="mt-0.5 line-clamp-1 text-xs text-slate-500">{{ $fProd['description'] }}</span>
+                        </button>
+                    </div>
+                @endif
+            @endforeach
+        </div>
+    </div>
+
+    {{-- Mobile Empty State (when filter returns 0 products) --}}
+    <div id="mobile-consumables-empty" hidden class="mt-10 rounded-3xl border border-slate-100 bg-slate-50/70 px-6 py-12 text-center md:hidden">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-slate-400 shadow-sm">
+            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+        </div>
+        <p class="mt-4 text-base font-bold text-slate-900">No matching products</p>
+        <p class="mt-1 text-sm text-slate-500">Try a different keyword or reset the category filters.</p>
+        <button type="button" id="mobile-consumables-reset" class="mt-5 rounded-full bg-red-800 px-5 py-2.5 text-xs font-semibold text-white">Reset Filters</button>
+    </div>
     @foreach ($series as $slug => $name)
         <section id="{{ $slug }}" class="catalogue-category mt-10 border-t border-red-100 pt-6">
             <h2 class="text-2xl font-bold text-red-900">{{ $name }}</h2>
@@ -108,21 +165,30 @@
             <div class="grid auto-rows-fr grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
                 @foreach ($catalog->where('series', $slug) as $product)
                     @php($product['description'] = $productDescriptions[$product['code']] ?? $product['description'])
-                    @php($productImage = !empty(website_content('consumables', 'product_images', [])[$product['code']]) ? route('consumable-product-image', $product['code']) : ($threeAkImages[$product['code']] ?? asset('images/mr-chemie/'.$product['image'])))
+                    @php($displayCode = preg_match('/^MR\s+(.+)$/', $product['code'], $m) ? 'MR<sup class="text-[0.65em] font-semibold">&reg;</sup>'.e(str_replace(' ', '', $m[1])) : e($product['code']))
+                    @php($productImage = !empty(website_content('consumables', 'product_images', [])[$product['code']]) ? route('consumable-product-image', $product['code']) : asset('images/mr-chemie/'.$product['image']).'?v='.@filemtime(public_path('images/mr-chemie/'.$product['image'])))
                     @php($dialogId = 'product-'.$slug.'-'.$loop->index)
-                    <div class="product-card h-full overflow-hidden rounded-lg border border-slate-200 bg-white">
-                        <button type="button" class="group block h-full w-full cursor-pointer p-3 text-center focus-visible:outline-red-800" onclick="document.getElementById('{{ $dialogId }}').showModal()" aria-label="Details for {{ $product['code'] }}" aria-haspopup="dialog">
-                            <img loading="lazy" class="h-40 sm:h-48 w-full object-contain" src="{{ $productImage }}" data-fallback="{{ asset('images/mr-chemie/'.$product['image']) }}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="{{ $product['code'] }}">
-                            <span class="mt-2 block font-bold text-slate-900 group-hover:text-red-700">{{ $product['code'] }}</span>
+                    @php($descLower = strtolower($product['description']))
+                    @php($productType = str_contains($descLower, 'penetrant') && !str_contains($descLower, 'removal') && !str_contains($descLower, 'makes penetrant') ? 'penetrant' : (str_contains($descLower, 'developer') ? 'developer' : (str_contains($descLower, 'cleaner') || str_contains($descLower, 'remover') ? 'cleaner' : 'magnetic')))
+                    <div class="product-card relative h-full overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-slate-50/70 to-white transition-shadow duration-300 hover:border-red-200 hover:shadow-lg" data-series="{{ $slug }}" data-type="{{ $productType }}" data-search="{{ strtolower($product['code'].' '.$product['description']) }}">
+                        <button type="button" class="fav-btn absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-400 shadow-sm backdrop-blur hover:text-red-600 md:hidden" data-fav-id="consumables-{{ $product['code'] }}" data-fav-title="{{ strip_tags($displayCode) }}" data-fav-subtitle="{{ $product['description'] }}" data-fav-image="{{ $productImage }}" aria-label="Save {{ $product['code'] }}" aria-pressed="false">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>
+                        </button>
+                        <button type="button" data-product-code="{{ $product['code'] }}" class="group flex h-full w-full cursor-pointer flex-col items-center justify-start p-4 text-center focus-visible:outline-red-800" onclick="document.getElementById('{{ $dialogId }}').showModal()" aria-label="Details for {{ $product['code'] }}" aria-haspopup="dialog">
+                            <div class="product-stage flex h-40 sm:h-48 w-full items-center justify-center rounded-lg">
+                                <img loading="lazy" class="product-cutout h-full w-full object-contain" src="{{ $productImage }}" data-fallback="{{ asset('images/mr-chemie/'.$product['image']) }}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="{{ $product['code'] }}">
+                            </div>
+                            <span class="mt-2 block font-bold text-slate-900 group-hover:text-red-700">{!! $displayCode !!}</span>
                             <span class="mt-1 block text-sm text-slate-600 group-hover:text-red-700">{{ $product['description'] }}</span>
                         </button>
                         <dialog id="{{ $dialogId }}" aria-labelledby="{{ $dialogId }}-title" class="product-dialog">
+                            <div class="flex justify-center pt-3 pb-1 md:hidden"><span class="h-1.5 w-10 rounded-full bg-slate-300"></span></div>
                             <div class="product-dialog-header flex items-start justify-between gap-4 border-b border-red-100 bg-red-50 px-6 py-5 sm:px-8">
-                                <div><p class="text-xs font-bold uppercase tracking-widest text-red-800">MR Chemie <span class="text-red-400">/</span> {{ $name }}</p><h3 id="{{ $dialogId }}-title" class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ $product['code'] }}</h3></div>
+                                <div><p class="text-xs font-bold uppercase tracking-widest text-red-800">MR Chemie <span class="text-red-400">/</span> {{ $name }}</p><h3 id="{{ $dialogId }}-title" class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{!! $displayCode !!}</h3></div>
                                 <form method="dialog"><button aria-label="Close product details" class="flex h-10 w-10 items-center justify-center rounded-full border border-red-200 bg-white text-2xl leading-none text-red-800 hover:bg-red-100">&times;</button></form>
                             </div>
                             <div class="grid gap-6 p-6 sm:grid-cols-2 sm:gap-8 sm:p-8">
-                                <div class="flex min-h-52 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-5"><img loading="lazy" class="h-56 w-full object-contain sm:h-64" src="{{ $productImage }}" data-fallback="{{ asset('images/mr-chemie/'.$product['image']) }}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="{{ $product['code'] }}"></div>
+                                <div class="flex min-h-52 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-slate-100/80 p-5"><img loading="lazy" class="product-cutout-static h-56 w-full object-contain sm:h-64" src="{{ $productImage }}" data-fallback="{{ asset('images/mr-chemie/'.$product['image']) }}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="{{ $product['code'] }}"></div>
                                 <div class="flex flex-col justify-center">
                                     <h4 class="text-xs font-bold uppercase tracking-widest text-red-800">About this product</h4>
                                     <p class="mt-3 text-base leading-relaxed text-slate-700">{{ $product['description'] }}</p>
@@ -194,9 +260,33 @@
 </div>
 </section>
 <style>
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .catalogue-category { scroll-margin-top: calc(var(--public-header-height, 80px) + var(--catalogue-navigation-height, 80px) + 12px); }
 .product-dialog { width: min(92vw, 760px); max-height: 85vh; padding: 0; border: 0; border-radius: 16px; box-shadow: 0 20px 60px #0005; }
 .product-dialog::backdrop { background: rgba(15, 23, 42, .65); }
+.product-stage { perspective: 700px; }
+.product-cutout {
+    --rx: 0deg;
+    --ry: 0deg;
+    --sx: 0px;
+    --sy: 10px;
+    --scale: 1;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--scale));
+    filter: drop-shadow(var(--sx) var(--sy) 14px rgba(15, 23, 42, 0.16));
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, filter;
+}
+.product-card:hover .product-cutout {
+    --scale: 1.09;
+    filter: drop-shadow(var(--sx) var(--sy) 18px rgba(15, 23, 42, 0.24));
+}
+.product-cutout-static {
+    filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.18));
+}
+@media (prefers-reduced-motion: reduce) {
+    .product-cutout { transition: none; transform: none !important; }
+}
 </style>
 <script>
     (() => {
@@ -205,5 +295,89 @@
         updateNavHeight();
         if (window.ResizeObserver) new ResizeObserver(updateNavHeight).observe(nav);
         else window.addEventListener('resize', updateNavHeight);
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.product-card').forEach(card => {
+                const img = card.querySelector('.product-cutout');
+                if (!img) return;
+                card.addEventListener('pointermove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                    img.style.setProperty('--rx', `${(-ny * 14).toFixed(2)}deg`);
+                    img.style.setProperty('--ry', `${(nx * 16).toFixed(2)}deg`);
+                    img.style.setProperty('--sx', `${(-nx * 12).toFixed(1)}px`);
+                    img.style.setProperty('--sy', `${(12 - ny * 8).toFixed(1)}px`);
+                });
+                card.addEventListener('pointerleave', () => {
+                    img.style.setProperty('--rx', '0deg');
+                    img.style.setProperty('--ry', '0deg');
+                    img.style.setProperty('--sx', '0px');
+                    img.style.setProperty('--sy', '10px');
+                });
+            });
+        }
+
+        // Mobile search + segmented pill + choice chip filters
+        const searchInput = document.getElementById('mobile-consumables-search');
+        const seriesBtns = [...document.querySelectorAll('[data-series-filter]')];
+        const typeBtns = [...document.querySelectorAll('[data-type-filter]')];
+        const cards = [...document.querySelectorAll('.product-card')];
+        const sections = [...document.querySelectorAll('.catalogue-category')];
+        const emptyBox = document.getElementById('mobile-consumables-empty');
+        const featuredBox = document.getElementById('mobile-featured-carousel');
+        let activeSeries = 'all';
+        let activeType = 'all';
+
+        function applyMobileFilter() {
+            const q = (searchInput?.value || '').trim().toLowerCase();
+            let visibleCount = 0;
+            cards.forEach(card => {
+                const matchSeries = activeSeries === 'all' || card.dataset.series === activeSeries;
+                const matchType = activeType === 'all' || card.dataset.type === activeType;
+                const matchQuery = !q || (card.dataset.search || '').includes(q);
+                const show = matchSeries && matchType && matchQuery;
+                card.hidden = !show;
+                if (show) visibleCount++;
+            });
+            sections.forEach(sec => {
+                const anyVisible = [...sec.querySelectorAll('.product-card')].some(c => !c.hidden);
+                sec.hidden = !anyVisible;
+            });
+            if (emptyBox) emptyBox.hidden = visibleCount > 0;
+            if (featuredBox) featuredBox.hidden = Boolean(q || activeSeries !== 'all' || activeType !== 'all');
+        }
+
+        seriesBtns.forEach(btn => btn.addEventListener('click', () => {
+            activeSeries = btn.dataset.seriesFilter;
+            seriesBtns.forEach(b => {
+                const on = b === btn;
+                b.setAttribute('aria-selected', String(on));
+                b.className = on
+                    ? 'mobile-pill shrink-0 rounded-full bg-red-800 px-3.5 py-1.5 text-xs font-semibold text-white'
+                    : 'mobile-pill shrink-0 rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-700';
+            });
+            applyMobileFilter();
+        }));
+
+        typeBtns.forEach(btn => btn.addEventListener('click', () => {
+            activeType = btn.dataset.typeFilter;
+            typeBtns.forEach(b => {
+                const on = b === btn;
+                b.setAttribute('aria-pressed', String(on));
+                b.className = on
+                    ? 'mobile-chip shrink-0 rounded-full border border-slate-900 bg-slate-900 px-3 py-1 text-[11px] font-semibold text-white'
+                    : 'mobile-chip shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-600';
+            });
+            applyMobileFilter();
+        }));
+
+        searchInput?.addEventListener('input', applyMobileFilter);
+        document.getElementById('mobile-consumables-reset')?.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            seriesBtns[0]?.click();
+            typeBtns[0]?.click();
+        });
     })();
 </script>
+@include('partials.mobile-catalog-dock')

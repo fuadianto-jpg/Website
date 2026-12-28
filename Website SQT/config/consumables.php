@@ -7,7 +7,7 @@ return [
         'code' => 'MR 79',
         'name' => 'AMS solvent remover',
         'method' => 'Penetrant testing',
-        'description' => 'A fast-drying cleaner for surface preparation and removal of excess penetrant.',
+        'description' => 'A fast-drying ketone-based cleaner for surface preparation and removal of excess penetrant.',
         'sample_stock' => 24,
     ],
     'mr-68-c' => [

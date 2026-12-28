@@ -1,243 +1,251 @@
 [
-  {
-    "code": "MR 311-R",
-    "series": "premium-series",
-    "description": "Red penetrant removable with water or solvent.",
-    "image": "mr-311-r.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr311-r",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-311-r-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-311-r-sds.pdf"
+    {
+        "code": "MR 311-R",
+        "series": "premium-series",
+        "description": "Red penetrant removable with water or solvent.",
+        "image": "mr-311-r.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr311-r",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-311-r-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-311-r-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 62",
+        "series": "premium-series",
+        "description": "Solvent-removable red penetrant.",
+        "image": "mr-62.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr62",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-62-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-62-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 672 F",
+        "series": "premium-series",
+        "description": "Fluorescent penetrant for surface inspection.",
+        "image": "mr-672-f.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr672f",
+        "documents": {
+            "MSDS / SDS": "/documents/mr-chemie/mr-672-f-sds.pdf",
+            "Product specification": "/documents/mr-chemie/mr-672-f-specification.pdf"
+        }
+    },
+    {
+        "code": "MR 67",
+        "series": "premium-series",
+        "description": "Red and fluorescent penetrant.",
+        "image": "mr-67.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr67",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-67-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-67-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 70 I",
+        "series": "premium-series",
+        "description": "White solvent-based developer.",
+        "image": "mr-70-i.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr70i",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-70-i-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-70-i-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 70",
+        "series": "premium-series",
+        "description": "White developer that makes penetrant indications easier to see.",
+        "image": "mr-70.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr70",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-70-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-70-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 79",
+        "series": "premium-series",
+        "description": "Special cleaner (ketone-based) for surface preparation and removal of excess penetrant.",
+        "image": "mr-79.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr79",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-79-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-79-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 85",
+        "series": "premium-series",
+        "description": "Acetone-free remover (alcohol-based) for pre-cleaning and intermediate removal of excess penetrant.",
+        "image": "mr-85.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr85",
+        "documents": []
+    },
+    {
+        "code": "MR 76 F",
+        "series": "premium-series",
+        "description": "Fluorescent magnetic particle suspension.",
+        "image": "mr-76-f.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr76f",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-76-f-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-76-f-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 76 S",
+        "series": "premium-series",
+        "description": "Black magnetic particle suspension.",
+        "image": "mr-76-s.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr76s",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-76-s-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-76-s-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 72",
+        "series": "premium-series",
+        "description": "White contrast paint for magnetic particle inspection.",
+        "image": "mr-72.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr72",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-72-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-72-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 114 HB",
+        "series": "premium-series",
+        "description": "Fluorescent magnetic powder composition.",
+        "image": "mr-114-hb.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr114hb",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-114-hb-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-114-hb-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 230",
+        "series": "premium-series",
+        "description": "Dry red magnetic powder.",
+        "image": "mr-230.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr230",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-230-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-230-sds.pdf"
+        }
+    },
+    {
+        "code": "SP-10",
+        "series": "smartchoice",
+        "description": "Solvent-removable red penetrant.",
+        "image": "sp-10.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-sp-10",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/sp-10-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/sp-10-sds.pdf"
+        }
+    },
+    {
+        "code": "WP-15",
+        "series": "smartchoice",
+        "description": "Water-washable penetrant.",
+        "image": "wp-15.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-wp-15",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/wp-15-specification.pdf"
+        }
+    },
+    {
+        "code": "SD-30",
+        "series": "smartchoice",
+        "description": "Solvent-based developer for penetrant testing.",
+        "image": "sd-30.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-sd-30",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/sd-30-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/sd-30-sds.pdf"
+        }
+    },
+    {
+        "code": "SC-20",
+        "series": "smartchoice",
+        "description": "Solvent cleaner.",
+        "image": "sc-20.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-sc-20",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/sc-20-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/sc-20-sds.pdf"
+        }
+    },
+    {
+        "code": "MIK-80",
+        "series": "smartchoice",
+        "description": "Magnetic particle suspension.",
+        "image": "mik-80.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-mik-80",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mik-80-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mik-80-sds.pdf"
+        }
+    },
+    {
+        "code": "WCP-40",
+        "series": "smartchoice",
+        "description": "White background paint for greater contrast in magnetic particle inspection.",
+        "image": "wcp-40.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-wcp-40",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/wcp-40-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/wcp-40-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 68 H",
+        "series": "high-temperature",
+        "description": "Red and fluorescent penetrant for inspecting hot surfaces.",
+        "image": "mr-68-h.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/high-temperature",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-68-h-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-68-h-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 70 H",
+        "series": "high-temperature",
+        "description": "White developer for high-temperature penetrant testing.",
+        "image": "mr-70-h.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/high-temperature",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-70-h-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-70-h-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 91 H",
+        "series": "high-temperature",
+        "description": "Cleaner for high-temperature penetrant testing.",
+        "image": "mr-91-h.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/high-temperature",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-91-h-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-91-h-sds.pdf"
+        }
+    },
+    {
+        "code": "MR 76 SH",
+        "series": "high-temperature",
+        "description": "Magnetic particle suspension for high-temperature inspection.",
+        "image": "mr-76-sh.webp",
+        "source": "https://www.saranaqt.com/consumable/mr-chemie/high-temperature",
+        "documents": {
+            "Product specification": "/documents/mr-chemie/mr-76-sh-specification.pdf",
+            "MSDS / SDS": "/documents/mr-chemie/mr-76-sh-sds.pdf"
+        }
     }
-  },
-  {
-    "code": "MR 62",
-    "series": "premium-series",
-    "description": "Solvent-removable red penetrant.",
-    "image": "mr-62.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr62",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-62-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-62-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 79",
-    "series": "premium-series",
-    "description": "Cleaner for surface preparation and removal of excess penetrant.",
-    "image": "mr-79.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr79",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-79-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-79-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 70 I",
-    "series": "premium-series",
-    "description": "White solvent-based developer.",
-    "image": "mr-70-i.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr70i",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-70-i-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-70-i-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 672 F",
-    "series": "premium-series",
-    "description": "Fluorescent penetrant for surface inspection.",
-    "image": "mr-672-f.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr672f",
-    "documents": {
-      "MSDS / SDS": "/documents/mr-chemie/mr-672-f-sds.pdf",
-      "Product specification": "/documents/mr-chemie/mr-672-f-specification.pdf"
-    }
-  },
-  {
-    "code": "MR 70",
-    "series": "premium-series",
-    "description": "White developer that makes penetrant indications easier to see.",
-    "image": "mr-70.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr70",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-70-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-70-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 67",
-    "series": "premium-series",
-    "description": "Red and fluorescent penetrant.",
-    "image": "mr-67.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr67",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-67-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-67-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 76 F",
-    "series": "premium-series",
-    "description": "Fluorescent magnetic particle suspension.",
-    "image": "mr-76-f.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr76f",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-76-f-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-76-f-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 76 S",
-    "series": "premium-series",
-    "description": "Black magnetic particle suspension.",
-    "image": "mr-76-s.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr76s",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-76-s-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-76-s-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 72",
-    "series": "premium-series",
-    "description": "White contrast paint for magnetic particle inspection.",
-    "image": "mr-72.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr72",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-72-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-72-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 114 HB",
-    "series": "premium-series",
-    "description": "Fluorescent magnetic powder composition.",
-    "image": "mr-114-hb.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr114hb",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-114-hb-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-114-hb-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 230",
-    "series": "premium-series",
-    "description": "Dry red magnetic powder.",
-    "image": "mr-230.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/premium-series/mr230",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-230-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-230-sds.pdf"
-    }
-  },
-  {
-    "code": "SP-10",
-    "series": "smartchoice",
-    "description": "Solvent-removable red penetrant.",
-    "image": "sp-10.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-sp-10",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/sp-10-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/sp-10-sds.pdf"
-    }
-  },
-  {
-    "code": "WP-15",
-    "series": "smartchoice",
-    "description": "Water-washable penetrant.",
-    "image": "wp-15.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-wp-15",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/wp-15-specification.pdf"
-    }
-  },
-  {
-    "code": "SD-30",
-    "series": "smartchoice",
-    "description": "Solvent-based developer for penetrant testing.",
-    "image": "sd-30.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-sd-30",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/sd-30-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/sd-30-sds.pdf"
-    }
-  },
-  {
-    "code": "SC-20",
-    "series": "smartchoice",
-    "description": "Solvent cleaner.",
-    "image": "sc-20.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-sc-20",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/sc-20-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/sc-20-sds.pdf"
-    }
-  },
-  {
-    "code": "MIK-80",
-    "series": "smartchoice",
-    "description": "Magnetic particle suspension.",
-    "image": "mik-80.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-mik-80",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mik-80-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mik-80-sds.pdf"
-    }
-  },
-  {
-    "code": "WCP-40",
-    "series": "smartchoice",
-    "description": "White background paint for greater contrast in magnetic particle inspection.",
-    "image": "wcp-40.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/smartchoice/mr-wcp-40",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/wcp-40-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/wcp-40-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 68 H",
-    "series": "high-temperature",
-    "description": "Red and fluorescent penetrant for inspecting hot surfaces.",
-    "image": "mr-68-h.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/high-temperature",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-68-h-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-68-h-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 70 H",
-    "series": "high-temperature",
-    "description": "White developer for high-temperature penetrant testing.",
-    "image": "mr-70-h.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/high-temperature",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-70-h-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-70-h-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 91 H",
-    "series": "high-temperature",
-    "description": "Cleaner for high-temperature penetrant testing.",
-    "image": "mr-91-h.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/high-temperature",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-91-h-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-91-h-sds.pdf"
-    }
-  },
-  {
-    "code": "MR 76 SH",
-    "series": "high-temperature",
-    "description": "Magnetic particle suspension for high-temperature inspection.",
-    "image": "mr-76-sh.webp",
-    "source": "https://www.saranaqt.com/consumable/mr-chemie/high-temperature",
-    "documents": {
-      "Product specification": "/documents/mr-chemie/mr-76-sh-specification.pdf",
-      "MSDS / SDS": "/documents/mr-chemie/mr-76-sh-sds.pdf"
-    }
-  }
 ]

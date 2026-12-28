@@ -68,28 +68,26 @@
         </div>
         <script>(() => { const slides = [...document.querySelectorAll('#home-gallery .home-gallery-slide')], dots = [...document.querySelectorAll('[data-gallery-index]')], reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)'); let current = 0, timer; const show = index => { current = index; slides.forEach((slide, i) => { slide.hidden = i !== index; }); dots.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index))); }; const start = () => { clearInterval(timer); if (!reducedMotion.matches && slides.length > 1) timer = setInterval(() => show((current + 1) % slides.length), 5000); }; dots.forEach((dot, index) => dot.addEventListener('click', () => { show(index); start(); })); reducedMotion.addEventListener?.('change', start); start(); })();</script>
         @include('training-schedule')
+
         @include('partials.website-content-items', ['section' => 'home'])
-        <aside id="home-consumables" class="relative isolate overflow-hidden rounded-2xl border border-red-100 bg-red-50 px-7 py-10 sm:p-12">
-            <div class="relative z-10 w-full sm:w-2/3">
-                <p class="text-xs font-bold uppercase tracking-widest text-red-800">Featured brand</p>
+        <aside id="home-consumables" class="relative isolate mt-6 overflow-hidden rounded-2xl border border-red-100 bg-red-50 px-7 py-10 sm:p-12">
+            <p class="relative z-10 text-xs font-bold uppercase tracking-widest text-red-800">Featured brand</p>
+            <div class="relative z-10 mt-2 flex w-full flex-col gap-4 md:flex-row md:items-start md:gap-8">
+                <div class="shrink-0">
+
                 <h2 class="sr-only">MR Chemie</h2>
-                <div class="mr-chemie-logo mt-4"><img src="{{ asset('images/mr-chemie-logo.png') }}" alt="MR Chemie NDT Materials"></div>
-                <p class="mt-4 text-3xl font-bold tracking-tight text-slate-900">@foreach (preg_split('/(invisible visible)/i', website_content('consumables', 'heading'), -1, PREG_SPLIT_DELIM_CAPTURE) as $part)@if (strcasecmp($part, 'invisible visible') === 0)<span class="hero-marker highlight-red">{{ $part }}</span>@else{{ $part }}@endif @endforeach</p>
-                <p class="mt-3 text-slate-700">Explore penetrants, developers and magnetic particle supplies for your next inspection.</p>
-                <a class="mt-6 inline-block font-semibold text-red-800 underline underline-offset-4" href="{{ route('consumables.index') }}">View catalogue &rarr;</a>
-            </div>
-            <div id="home-chemie-carousel" role="region" aria-roledescription="carousel" aria-label="MR Chemie product images" class="relative mt-6 flex h-48 w-full flex-col items-center justify-center sm:absolute sm:right-2 sm:top-1/2 sm:mt-0 sm:h-full sm:w-1/3 sm:-translate-y-1/2 sm:py-4">
-                <div class="relative flex min-h-0 w-full flex-1 items-center justify-center">
-                    @foreach ([['penetrant-trio.png', 'MR Chemie penetrant, developer and remover'], ['magnetic-enhanced.png', 'Illustration of MR Chemie magnetic particle products'], ['smartchoice-premium-caps.png', 'MR Chemie SmartChoice products']] as [$heroImage, $heroAlt])
-                        <img data-home-chemie-slide src="{{ asset('images/mr-chemie/hero/'.$heroImage) }}" alt="{{ $heroAlt }}" class="h-full max-h-52 w-full object-contain {{ $heroImage === 'magnetic-enhanced.png' ? 'home-magnetic-aligned' : '' }}" {{ $loop->first ? '' : 'hidden' }}>
-                    @endforeach
-                    <div data-home-chemie-slide hidden class="home-high-temp" role="img" aria-label="MR Chemie High Temp products"><div class="home-high-temp-frame">@for($i = 1; $i <= 3; $i++)<img src="{{ asset('images/mr-chemie/hero/high-temp-enhanced.png') }}" alt="" aria-hidden="true" class="home-high-temp-cutout home-high-temp-{{ $i }}">@endfor</div></div>
+                <div class="mr-chemie-logo" style="width: 255px; max-width: 100%; height: 67px;"><img src="{{ asset('images/mr-chemie-logo.png') }}" alt="MR Chemie NDT Materials"></div>
                 </div>
-                <div class="mt-2 flex justify-center gap-2" aria-label="Choose product image">@foreach (['Penetrant Material', 'Magnetic Particle', 'SmartChoice', 'High Temp'] as $label)<button type="button" data-home-chemie-dot="{{ $loop->index }}" aria-label="Show {{ $label }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" class="home-chemie-dot h-2.5 w-2.5 rounded-full bg-red-200"></button>@endforeach</div>
+                <div class="md:-mt-1">
+                <p class="text-2xl font-bold leading-none tracking-tight text-slate-900 sm:text-3xl">@foreach (preg_split('/(invisible visible)/i', website_content('consumables', 'heading'), -1, PREG_SPLIT_DELIM_CAPTURE) as $part)@if (strcasecmp($part, 'invisible visible') === 0)<span class="hero-marker highlight-red">{{ $part }}</span>@else{{ $part }}@endif @endforeach</p>
+                <p class="mt-0.5 text-sm text-slate-700 sm:text-base">Explore penetrants, developers and magnetic particle supplies for your next inspection.</p>
+                </div>
+            </div>
+            @include('consumables.workshop-shelf')
+            <div class="mt-6">
+                <a class="inline-block font-semibold text-red-800 underline underline-offset-4 hover:text-red-700" href="{{ route('consumables.index') }}">View catalogue &rarr;</a>
             </div>
         </aside>
-        <style>#home-chemie-carousel [data-home-chemie-slide][hidden]{display:none}.home-chemie-dot[aria-pressed="true"]{background:#991b1b}.home-magnetic-aligned{transform:scale(1.08)}.home-high-temp{height:100%;max-height:13rem;width:100%;display:flex;align-items:center;justify-content:center}.home-high-temp-frame{height:100%;max-width:100%;aspect-ratio:3/2;position:relative}.home-high-temp-cutout{position:absolute;inset:0;width:100%;height:100%}.home-high-temp-1{clip-path:polygon(14.7% 4%,15.3% 2%,34.8% 2%,35.5% 4%,35.5% 96%,34.8% 98%,15.3% 98%,14.7% 96%)}.home-high-temp-2{clip-path:polygon(39.5% 4%,40.2% 2%,59.8% 2%,60.5% 4%,60.5% 96%,59.8% 98%,40.2% 98%,39.5% 96%)}.home-high-temp-3{clip-path:polygon(64.5% 4%,65.2% 2%,84.8% 2%,85.5% 4%,85.5% 96%,84.8% 98%,65.2% 98%,64.5% 96%)}</style>
-        <script>(() => { const root = document.getElementById('home-chemie-carousel'); const slides = [...root.querySelectorAll('[data-home-chemie-slide]')], dots = [...root.querySelectorAll('[data-home-chemie-dot]')], reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');let current=0,timer;const show=i=>{current=i;slides.forEach((slide,index)=>slide.hidden=index!==i);dots.forEach((button,index)=>button.setAttribute('aria-pressed',String(index===i)))};const start=()=>{clearInterval(timer);if(!reducedMotion.matches&&slides.length>1)timer=setInterval(()=>show((current+1)%slides.length),3000)};dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start()}));reducedMotion.addEventListener?.('change',start);start(); })();</script>
         <div id="home-services" class="mt-6 grid gap-6 md:grid-cols-2">
             <aside id="home-equipment" class="relative flex flex-col items-start overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 p-7 sm:p-10">
                 <p class="text-xs font-bold uppercase tracking-widest text-slate-700">NDT Equipment</p>

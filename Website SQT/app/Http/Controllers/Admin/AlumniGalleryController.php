@@ -31,7 +31,7 @@ class AlumniGalleryController extends Controller
         $items = self::entries();
         array_unshift($items, array_merge(['id' => (string) Str::uuid(), 'photo' => $path], $this->details($data)));
         $this->save($items);
-        return back()->with('success', 'Alumni photo added.');
+        return back()->with('success', 'Alumni photo added.')->with('active_tab', 'content');
     }
 
     public function update(Request $request, string $id)
@@ -45,7 +45,7 @@ class AlumniGalleryController extends Controller
         $items[$index] = array_merge($items[$index], ['photo' => $path], $this->details($data));
         $this->save($items);
         if ($path !== $old) Storage::disk('local')->delete($old);
-        return back()->with('success', 'Alumni photo updated.');
+        return back()->with('success', 'Alumni photo updated.')->with('active_tab', 'content');
     }
 
     public function destroy(string $id)
@@ -57,7 +57,7 @@ class AlumniGalleryController extends Controller
         array_splice($items, $index, 1);
         $this->save($items);
         Storage::disk('local')->delete($path);
-        return back()->with('success', 'Alumni photo removed.');
+        return back()->with('success', 'Alumni photo removed.')->with('active_tab', 'content');
     }
 
     private function validateEntry(Request $request, bool $required): array

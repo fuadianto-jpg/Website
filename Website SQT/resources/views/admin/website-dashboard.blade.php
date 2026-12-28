@@ -3,6 +3,7 @@
 @section('workspace', 'Website Management')
 @section('workspace-navigation')
     <a href="{{ route('website-dashboard') }}" aria-current="page" class="block px-md py-sm rounded-lg bg-white/20 font-semibold">Website Management</a>
+    <a href="{{ route('mobile-catalog.index') }}" class="block px-md py-sm rounded-lg hover:bg-white/10">Mobile Catalog App</a>
     @foreach([
         'home' => 'Home',
         'training' => 'Training',
@@ -20,6 +21,14 @@
     <p class="text-xs uppercase tracking-widest font-semibold text-secondary">PT Sarana Quality Teknik</p>
     <h1 class="mt-2 text-3xl font-bold text-primary">Website Management</h1>
     <p class="mt-3 text-on-surface-variant">Choose a website page to manage. Each page includes a <strong>Hero</strong> editor (text &amp; colors) and a <strong>Content &amp; Catalog</strong> editor.</p>
+    <div class="mt-6 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 to-slate-50 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-brand-700">Mobile WebApp</p>
+            <p class="mt-1 text-lg font-bold text-primary">Mobile Catalog App (Add &amp; Edit)</p>
+            <p class="text-sm text-on-surface-variant">Touch-friendly 1-column catalog editor designed specifically for smartphones.</p>
+        </div>
+        <a href="{{ route('mobile-catalog.index') }}" class="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-90">Open Mobile Catalog App &rarr;</a>
+    </div>
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @foreach([
             'home' => ['Home', 'Main hero & homepage highlights', 'border-blue-200 bg-blue-50/70'],

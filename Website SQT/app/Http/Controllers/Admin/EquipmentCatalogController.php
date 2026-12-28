@@ -79,6 +79,9 @@ class EquipmentCatalogController extends Controller
             return back()->withErrors(['catalog' => 'Could not save the catalogue.'])->withInput();
         }
         if ($newImage && !empty($old['image'])) $disk->delete($old['image']);
+        if ($request->boolean('return_back')) {
+            return back()->with('success', 'Product saved successfully.');
+        }
         if ($request->boolean('return_to_content')) {
             return redirect()->route('website-content.edit', 'equipment')->with('success', 'Product saved successfully.')->with('active_tab', 'content');
         }

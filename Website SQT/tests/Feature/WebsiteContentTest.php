@@ -162,5 +162,9 @@ class WebsiteContentTest extends TestCase
 
         $this->actingAs($admin)->delete(route('website-content.items.destroy', ['home', $itemId]))->assertRedirect();
         $this->get(route('home'))->assertOk()->assertDontSee('Edited Catalog Card');
+
+        $this->actingAs($admin)->get(route('mobile-catalog.index'))
+            ->assertOk()
+            ->assertSee('Mobile Catalog App');
     }
 }

@@ -60,6 +60,7 @@ Route::view('/consumables/dashboard', 'consumables.dashboard')
 
 Route::middleware(['auth', 'role:Superadmin|Admin Website'])->group(function () {
     Route::view('/admin/website', 'admin.website-dashboard')->name('website-dashboard');
+    Route::get('/admin/mobile-catalog', [\App\Http\Controllers\Admin\WebsiteContentController::class, 'mobileCatalog'])->name('mobile-catalog.index');
     Route::get('/admin/team', [\App\Http\Controllers\Admin\TeamController::class, 'edit'])->name('team.edit');
     Route::put('/admin/team', [\App\Http\Controllers\Admin\TeamController::class, 'update'])->name('team.update');
     Route::get('/admin/equipment/catalog', [\App\Http\Controllers\Admin\EquipmentCatalogController::class, 'index'])->name('equipment-catalog.index');
@@ -107,11 +108,18 @@ Route::middleware('auth')->group(function () {
     Route::post('/participant/registration/{id}/color-blindness', [ParticipantController::class, 'saveColorBlindnessScore'])->name('participant.save_color_blindness');
     Route::post('/participant/registration/{id}/near-vision', [ParticipantController::class, 'saveNearVisionScore'])->name('participant.save_near_vision');
 
-    Route::middleware(['role:Superadmin|Admin Training'])->group(function () {
+    Route::middleware(['role:Superadmin|Admin Training|Admin Website'])->group(function () {
         Route::get('/admin/alumni-gallery', [\App\Http\Controllers\Admin\AlumniGalleryController::class, 'index'])->name('admin.alumni-gallery.index');
         Route::post('/admin/alumni-gallery', [\App\Http\Controllers\Admin\AlumniGalleryController::class, 'store'])->name('admin.alumni-gallery.store');
         Route::put('/admin/alumni-gallery/{id}', [\App\Http\Controllers\Admin\AlumniGalleryController::class, 'update'])->name('admin.alumni-gallery.update');
         Route::delete('/admin/alumni-gallery/{id}', [\App\Http\Controllers\Admin\AlumniGalleryController::class, 'destroy'])->name('admin.alumni-gallery.destroy');
+    });
+
+    Route::middleware(['role:Superadmin|Admin Training'])->group(function () {
+
+
+
+
         Route::resource('admin/batches', \App\Http\Controllers\Admin\BatchController::class)->names('admin.batches');
         Route::get('admin/batches/{batch}/attendance', [\App\Http\Controllers\Admin\BatchController::class, 'attendancePdf'])->name('admin.batches.attendance');
         Route::get('admin/batches/{batch}/receipt', [\App\Http\Controllers\Admin\BatchController::class, 'receiptPdf'])->name('admin.batches.receipt');
