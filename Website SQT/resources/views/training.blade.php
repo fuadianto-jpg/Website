@@ -90,7 +90,7 @@
     </div>
     <style>.training-carousel-dot[aria-pressed="true"]{background:#0054a6}</style>
     <script>document.querySelectorAll('[data-training-carousel]').forEach(carousel => { const slides = [...carousel.querySelectorAll('[data-carousel-slide]')], dots = [...carousel.querySelectorAll('[data-carousel-dot]')]; let current = 0; const show = index => { current = (index + slides.length) % slides.length; slides.forEach((slide, i) => slide.hidden = i !== current); dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current))); }; carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => show(current - 1)); carousel.querySelector('[data-carousel-next]').addEventListener('click', () => show(current + 1)); dots.forEach((dot, i) => dot.addEventListener('click', () => show(i))); });</script>
-    <div class="home-geometric-section relative isolate space-y-12 before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-white">
+    <div class="relative isolate space-y-12 before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-white">
     @include('training-schedule')
     @include('partials.website-content-items', ['section' => 'training'])
     <div class="grid items-stretch gap-6 lg:grid-cols-2">

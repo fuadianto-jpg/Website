@@ -165,6 +165,6 @@ class WebsiteContentTest extends TestCase
 
         $this->actingAs($admin)->get(route('mobile-catalog.index'))
             ->assertOk()
-            ->assertSee('Mobile Catalog App');
+            ->assertSee('SaranaLink');
     }
 }

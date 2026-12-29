@@ -8,14 +8,14 @@
     <h2 class="mt-3 text-3xl font-bold text-slate-900">Training Schedule</h2>
     <div class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         @forelse ($upcomingSchedule as $batch)
-            @php($remainingSeats = max(0, 18 - $batch->requestedSeatsCount()))
+
             <article class="flex h-full flex-col rounded-xl border border-blue-100 bg-white p-6 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold"><span class="uppercase tracking-wider text-blue-700">{{ $batch->batch_number ? 'Batch #'.$batch->batch_number : 'NDT Training' }}</span><span class="rounded-full bg-blue-50 px-3 py-1 text-blue-800">{{ $statusLabels[$batch->status] }}</span></div>
                 <h3 class="mt-4 text-lg font-bold text-slate-900">{{ $batch->method }}</h3>
                 <p class="mt-2 text-base font-medium text-slate-700">{{ $batch->start_date->format('d M Y') }} – {{ $batch->end_date->format('d M Y') }}</p>
                 <p class="mt-2 text-sm text-slate-600">Balikpapan @if($batch->training_days) · {{ $batch->training_days }} days @endif · Rp {{ number_format($batch->price, 0, ',', '.') }}</p>
                 @if($batch->registration_deadline)<p class="mt-1 text-xs text-slate-500">Registration deadline: {{ $batch->registration_deadline->format('d M Y') }}</p>@endif
-                <div class="mt-auto border-t border-blue-100 pt-4"><p class="text-sm font-semibold text-blue-900">{{ $remainingSeats }} of 18 seats remaining</p><p class="mt-1 text-xs text-slate-500">Including registration requests, subject to confirmation.</p></div>
+
             </article>
         @empty
             <p class="col-span-full text-sm text-slate-600">Contact our team for upcoming training dates and availability.</p>

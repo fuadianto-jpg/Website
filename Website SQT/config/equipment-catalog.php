@@ -20,7 +20,7 @@ return [
             ['name' => 'EECI PY-1 Permanent Magnetic Yoke', 'type' => 'Permanent magnetic yoke', 'description' => 'A handheld permanent magnetic yoke for dry and wet magnetic particle testing.'],
             ['name' => 'PM-50 Permanent Magnetic Yoke', 'type' => 'Permanent magnetic yoke', 'description' => 'A permanent magnetic yoke with a flexible cable for magnetic particle inspection.'],
             ['name' => 'Magnaflux Y2 AC Magnetic Yoke', 'type' => 'AC magnetic yoke', 'description' => 'An AC electromagnetic yoke designed for detecting surface indications.'],
-            ['name' => 'EECI EF-6Y AC Magnetic Yoke', 'type' => 'AC magnetic yoke', 'description' => 'A portable AC electromagnetic yoke with articulating legs for magnetic particle testing.'],
+            ['name' => 'Magnatest KY 2N AC Magnetic Yoke', 'type' => 'AC magnetic yoke', 'description' => 'A portable AC electromagnetic yoke with articulating legs for magnetic particle testing.'],
             ['name' => 'Gauss Meter Magnetic Field Indicator', 'type' => 'Field indicator', 'description' => 'An instrument for measuring magnetic field strength.'],
             ['name' => 'Type I (G) General Field Flux Strips', 'type' => 'Flux strips', 'description' => 'Flux strips for checking magnetic field coverage and comparing inspection techniques.'],
             ['name' => 'Magnetic Flux Indicator Gauge', 'type' => 'Field indicator', 'description' => 'A pie gauge for quickly checking the direction of magnetic flux on a surface.'],

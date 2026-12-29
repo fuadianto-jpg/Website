@@ -105,7 +105,7 @@ class OnlineTrainingRequestTest extends TestCase
         DB::table('online_training_requests')->insert(['participant_id' => $participant->id, 'batch_id' => $batch->id, 'name' => 'Seat Test', 'email' => 'seat@example.com', 'phone' => '08123456789', 'training' => $batch->method]);
         \App\Models\Registration::create(['participant_id' => $participant->id, 'batch_id' => $batch->id, 'status' => 'lunas']);
         $this->assertSame(1, $batch->requestedSeatsCount());
-        $this->get(route('home'))->assertOk()->assertSee('17 of 18 seats remaining')->assertDontSee('SQT calendar');
+        $this->get(route('home'))->assertOk()->assertDontSee('seats remaining')->assertDontSee('SQT calendar');
         \Carbon\Carbon::setTestNow();
     }
 

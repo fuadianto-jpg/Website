@@ -9,14 +9,9 @@
         </div>
         <div id="consumables-hero-carousel" role="region" aria-roledescription="carousel" aria-label="MR Chemie product images" class="w-full">
             <div class="flex aspect-[600/365] items-center justify-center">
-                @foreach ([['penetrant-trio.png', 'MR Chemie penetrant, developer and remover'], ['magnetic-enhanced.png', 'Illustration of MR Chemie magnetic particle inspection products'], ['smartchoice-premium-caps.png', 'MR Chemie SmartChoice products']] as [$image, $alt])
-                    <div data-hero-slide class="h-full w-full" {{ $loop->first ? '' : 'hidden' }}><img src="{{ asset('images/mr-chemie/hero/'.$image) }}" alt="{{ $alt }}" class="h-full w-full object-contain {{ $image === 'magnetic-enhanced.png' ? 'hero-magnetic-aligned' : '' }}"></div>
+                @foreach ([['penetrant-trio.png', 'MR Chemie penetrant, developer and remover'], ['magnetic-enhanced.png', 'Illustration of MR Chemie magnetic particle inspection products'], ['smartchoice-premium-caps.png', 'MR Chemie SmartChoice products'], ['high-temp-enhanced.png', 'MR 68 H penetrant, MR 70 H developer and MR 91 H remover for high-temperature inspection']] as [$image, $alt])
+                    <div data-hero-slide class="h-full w-full" {{ $loop->first ? '' : 'hidden' }}><img src="{{ asset('images/mr-chemie/hero/'.$image).'?v='.@filemtime(public_path('images/mr-chemie/hero/'.$image)) }}" alt="{{ $alt }}" class="h-full w-full object-contain"></div>
                 @endforeach
-                <div data-hero-slide hidden class="high-temp-slide h-full w-full" role="img" aria-label="MR 68 H penetrant, MR 70 H developer and MR 91 H remover for high-temperature inspection">
-                    <div class="high-temp-frame">
-                        @for ($i = 1; $i <= 3; $i++)<img src="{{ asset('images/mr-chemie/hero/high-temp-enhanced.png') }}" alt="" aria-hidden="true" class="high-temp-cutout high-temp-cutout-{{ $i }}">@endfor
-                    </div>
-                </div>
             </div>
             <p id="consumables-hero-label" class="mt-3 text-center text-sm font-bold uppercase tracking-widest text-red-800" aria-live="polite">Penetrant Material</p>
             <div class="mt-4 flex justify-center gap-2" aria-label="Choose product image">

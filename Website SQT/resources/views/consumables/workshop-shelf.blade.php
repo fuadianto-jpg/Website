@@ -11,7 +11,7 @@
 
 <div id="workshop-shelf-section" class="pt-3 sm:pt-4">
     <div class="mx-auto max-w-4xl px-2 sm:px-6">
-        <div id="safety-cabinet" class="relative mx-auto">
+        <div id="safety-cabinet" class="is-lit relative mx-auto">
             {{-- Top Matte Neutral Dark Gray Steel Roof Bevel --}}
             <div class="h-3.5 rounded-t-lg border border-b-0 border-neutral-600 shadow-sm" style="background: linear-gradient(180deg, #6b6b6b 0%, #4b4b4b 45%, #333333 100%);"></div>
 
@@ -33,13 +33,23 @@
                                 <img src="{{ asset('images/mr-chemie-logo-white.png') }}?v={{ @filemtime(public_path('images/mr-chemie-logo-white.png')) }}" alt="MR Chemie NDT Materials" class="h-7 w-auto object-contain pointer-events-none">
                             </div>
                         </div>
-                        <span class="rounded bg-red-800 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">Premium Aerosol</span>
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" id="cabinet-light-toggle" aria-pressed="true" aria-label="Toggle cabinet light" class="flex items-center gap-1.5 rounded-full border border-neutral-500/80 bg-neutral-800/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-inner transition hover:border-amber-300/70">
+                                <span id="cabinet-light-dot" class="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d] transition-all"></span>
+                                <span>Light</span>
+                                <span id="cabinet-light-state" class="rounded bg-amber-400/20 px-1.5 py-0.2 text-[9px] text-amber-200">ON</span>
+                            </button>
+                            <span class="rounded bg-red-800 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">Premium Aerosol</span>
+                        </div>
                     </div>
 
                     {{-- 2 Shelf Tiers (5 cans each) --}}
                     <div class="divide-y-4 divide-neutral-700">
                         @foreach ($tiers as $tier)
                             <div class="cabinet-tier relative overflow-visible bg-transparent">
+                                {{-- Recessed LED Strip + Downward Light Wash --}}
+                                <div class="cabinet-led-bar pointer-events-none absolute inset-x-3 top-0 z-20 h-1 rounded-b-full transition-all duration-300"></div>
+                                <div class="cabinet-light-wash pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"></div>
 
                                 {{-- Spray Cans Row (cans resting right on top of the black steel shelf) --}}
                                 <div class="relative z-10 flex items-end justify-around gap-1 overflow-visible px-2 pt-2 pb-0 sm:px-3">
@@ -148,13 +158,44 @@
         z-index: 30;
     }
 
+    .shelf-label {
+        opacity: 0;
+        transform: translateY(4px);
+        pointer-events: none;
+    }
+
     .shelf-can-item:hover .shelf-label,
     .shelf-can-item:focus-visible .shelf-label {
+        opacity: 1;
         background-color: #991b1b;
         border-color: #991b1b;
         color: #ffffff;
         transform: translateY(-5px);
         z-index: 50;
+    }
+
+    /* Cabinet LED Light States */
+    .cabinet-led-bar {
+        background: #3f3f46;
+        box-shadow: none;
+    }
+    .cabinet-light-wash {
+        opacity: 0;
+        background: radial-gradient(ellipse 92% 90% at 50% 0%, rgba(253, 224, 71, 0.16) 0%, rgba(254, 215, 170, 0.12) 48%, rgba(255, 255, 255, 0) 100%);
+    }
+    #safety-cabinet .shelf-can-visual img {
+        transition: filter 300ms ease;
+        filter: brightness(0.88) contrast(0.98);
+    }
+    #safety-cabinet.is-lit .cabinet-led-bar {
+        background: linear-gradient(90deg, #fde68a 0%, #fef3c7 50%, #fde68a 100%);
+        box-shadow: 0 2px 10px 2px rgba(251, 191, 36, 0.35), 0 1px 3px rgba(254, 243, 199, 0.65);
+    }
+    #safety-cabinet.is-lit .cabinet-light-wash {
+        opacity: 1;
+    }
+    #safety-cabinet.is-lit .shelf-can-visual img {
+        filter: brightness(1.01) sepia(0.05) saturate(1.03);
     }
     dialog.product-dialog.is-staging {
         background: transparent;
@@ -181,6 +222,28 @@
     const rack = document.getElementById('safety-cabinet');
     const infoEl = document.getElementById('shelf-active-info');
     if (!rack) return;
+
+    const lightBtn = document.getElementById('cabinet-light-toggle');
+    const lightDot = document.getElementById('cabinet-light-dot');
+    const lightState = document.getElementById('cabinet-light-state');
+    lightBtn?.addEventListener('click', () => {
+        const isLit = rack.classList.toggle('is-lit');
+        lightBtn.setAttribute('aria-pressed', String(isLit));
+        if (lightState) {
+            lightState.textContent = isLit ? 'ON' : 'OFF';
+            lightState.className = isLit
+                ? 'rounded bg-amber-400/20 px-1.5 py-0.2 text-[9px] text-amber-200'
+                : 'rounded bg-neutral-700 px-1.5 py-0.2 text-[9px] text-neutral-400';
+        }
+        if (lightDot) {
+            lightDot.className = isLit
+                ? 'h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d] transition-all'
+                : 'h-2 w-2 rounded-full bg-neutral-500 transition-all';
+        }
+        lightBtn.className = isLit
+            ? 'flex items-center gap-1.5 rounded-full border border-neutral-500/80 bg-neutral-800/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-inner transition hover:border-amber-300/70'
+            : 'flex items-center gap-1.5 rounded-full border border-neutral-600 bg-neutral-800/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 shadow-inner transition hover:border-neutral-400';
+    });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
