@@ -70,8 +70,7 @@
                                                 <img loading="lazy"
                                                     src="{{ $canImg }}"
                                                     alt="{{ $product['code'] }}"
-                                                    class="h-full w-full object-contain object-bottom select-none pointer-events-none"
-                                                    style="transform: scale(1.38) translateY(3px); transform-origin: bottom center;">
+                                                    class="shelf-can-img h-full w-full object-contain object-bottom select-none pointer-events-none">
                                             </div>
 
                                         </button>
@@ -150,6 +149,15 @@
     .shelf-can-visual {
         transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
         transform-origin: bottom center;
+    }
+    .shelf-can-img {
+        transform: scale(1.38) translateY(3px);
+        transform-origin: bottom center;
+    }
+    @media (min-width: 640px) {
+        .shelf-can-img {
+            transform: scale(1.38) translateY(7px);
+        }
     }
 
     .shelf-can-item:hover .shelf-can-visual,
