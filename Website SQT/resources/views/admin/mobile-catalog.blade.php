@@ -95,6 +95,10 @@
                     <button type="button" id="btn-topbar-filter" aria-label="Filter" class="flex h-9 w-9 items-center justify-center rounded-full text-slate-800 transition hover:bg-slate-200/50 active:scale-90">
                         <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h9m4 0h3M13 8a2 2 0 104 0 2 2 0 00-4 0zM4 16h3m4 0h9M7 16a2 2 0 104 0 2 2 0 00-4 0z"/></svg>
                     </button>
+                    <button type="button" id="btn-topbar-cart" aria-label="Keranjang Belanja" class="relative flex h-9 w-9 items-center justify-center rounded-full text-slate-800 transition hover:bg-slate-200/50 active:scale-90">
+                        <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+                        <span id="cart-badge-count" hidden class="absolute -right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-extrabold text-white shadow">0</span>
+                    </button>
                 </div>
             </div>
             <div id="topbar-search-wrap" hidden class="border-t border-slate-200/60 px-4 py-2">
@@ -169,12 +173,12 @@
                             <span class="mt-3 text-sm font-bold text-slate-900">Equipment</span>
                             <span class="mt-0.5 text-[11px] text-slate-500">Alat inspeksi &amp; harga</span>
                         </button>
-                        <button type="button" id="btn-home-add" class="flex flex-col items-start rounded-2xl bg-[#1E324B] p-4 text-left text-white shadow-sm transition active:scale-[0.98]">
-                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white">
-                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        <button type="button" id="btn-home-orders" class="flex flex-col items-start rounded-2xl bg-white p-4 text-left shadow-sm ring-1 ring-slate-200/70 transition active:scale-[0.98]">
+                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                             </span>
-                            <span class="mt-3 text-sm font-bold">+ Tambah Item</span>
-                            <span class="mt-0.5 text-[11px] text-slate-300">Upload produk / alumni baru</span>
+                            <span class="mt-3 text-sm font-bold text-slate-900">Riwayat Transaksi</span>
+                            <span class="mt-0.5 text-[11px] text-slate-500">Log keluar stok &amp; customer</span>
                         </button>
                     </div>
                 </div>
@@ -201,30 +205,33 @@
                 @php($consHeroBg = website_hero_stored('consumables', 'hero_bg_color') ?: '#FEF2F2')
                 @php($consHeroText = website_hero_stored('consumables', 'hero_text_color') ?: '#0F172A')
                 @php($consHeroAccent = website_hero_stored('consumables', 'hero_accent_color') ?: '#991B1B')
-                <div class="relative -mx-4 flex min-h-[50vh] flex-col justify-between gap-4 overflow-hidden bg-dots hero-dots px-4 pt-6 pb-4" style="background-color: {{ $consHeroBg }}; color: {{ $consHeroText }};">
-                    <div class="relative z-10 my-auto grid w-full grid-cols-12 items-center gap-2 py-1">
-                        <div class="col-span-7">
-                            <div class="mr-chemie-logo" style="width: 146px; max-width: 100%; height: 38px;"><img src="{{ asset('images/mr-chemie-logo.png') }}" alt="MR Chemie"></div>
-                            <h2 class="mt-2.5 text-xl font-extrabold leading-[1.14] tracking-tight">{!! website_hero_heading('consumables') !!}</h2>
-                        </div>
-                        <div class="col-span-5 flex items-end justify-center">
-                            <img src="{{ asset('images/consumables-toha-mr76s.png').'?v='.@filemtime(public_path('images/consumables-toha-mr76s.png')) }}" alt="Toha holding MR Chemie 76S" class="h-44 w-full object-contain drop-shadow-md">
+                {{-- 3D Pop-Out Hero Card (Red Concept) --}}
+                <div class="relative mt-5">
+                    <div class="relative rounded-3xl bg-dots hero-dots px-4 pt-4 pb-4 shadow-sm ring-1 ring-red-200/60" style="background-color: {{ $consHeroBg }}; color: {{ $consHeroText }}; clip-path: inset(-48px 0 0 0 round 0 0 24px 24px);">
+                        <div class="grid w-full grid-cols-12 items-end gap-1">
+                            <div class="col-span-6 relative z-10 self-center py-2">
+                                <div class="mr-chemie-logo" style="width: 132px; max-width: 100%; height: 34px;"><img src="{{ asset('images/mr-chemie-logo.png') }}" alt="MR Chemie"></div>
+                                <h2 class="mt-2 text-[19px] font-extrabold leading-[1.12] tracking-tight">{!! website_hero_heading('consumables') !!}</h2>
+                            </div>
+                            <div class="col-span-6 relative z-20 -mt-9 -mb-4 flex items-end justify-end pointer-events-none">
+                                <img src="{{ asset('images/consumables-toha-mr76s.png').'?v='.@filemtime(public_path('images/consumables-toha-mr76s.png')) }}" alt="Toha holding MR Chemie 76S" class="h-48 w-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(15,23,42,0.18)]">
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    {{-- Pill Category Filter over Hero Background (Red Concept) --}}
-                    <div class="relative z-10 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                        @foreach([
-                            ['all', 'All'],
-                            ['premium-series', 'Premium'],
-                            ['smartchoice', 'SmartChoice'],
-                            ['high-temperature', 'High Temp'],
-                        ] as [$sKey, $sLabel])
-                            <button type="button" data-cons-series="{{ $sKey }}" class="{{ $sKey === 'all' ? 'shrink-0 rounded-full bg-[#991B1B] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 active:scale-95' : 'shrink-0 rounded-full bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-red-200/70 backdrop-blur-md transition-all duration-200 hover:bg-white active:scale-95' }}">
-                                {{ $sLabel }}
-                            </button>
-                        @endforeach
-                    </div>
+                {{-- Pill Category Filter (Red Concept) --}}
+                <div class="relative z-10 flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5 pb-0.5">
+                    @foreach([
+                        ['all', 'All'],
+                        ['premium-series', 'Premium'],
+                        ['smartchoice', 'SmartChoice'],
+                        ['high-temperature', 'High Temp'],
+                    ] as [$sKey, $sLabel])
+                        <button type="button" data-cons-series="{{ $sKey }}" class="{{ $sKey === 'all' ? 'shrink-0 rounded-full bg-[#991B1B] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 active:scale-95' : 'shrink-0 rounded-full bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-red-200/70 backdrop-blur-md transition-all duration-200 hover:bg-white active:scale-95' }}">
+                            {{ $sLabel }}
+                        </button>
+                    @endforeach
                 </div>
 
                 {{-- Section Header --}}
@@ -233,60 +240,70 @@
                     <button type="button" id="btn-cons-view-all" class="text-[11px] font-bold text-red-800 hover:text-red-700">View All &rarr;</button>
                 </div>
 
-                {{-- Lookbook Coverflow Product Slider --}}
-                <div id="cons-coverflow-stage" class="relative -mx-4 overflow-hidden bg-white py-3 border-y border-slate-100 select-none">
+                {{-- Lookbook Coverflow Product Slider (Portrait 3:4 Cards + Real-Time Stock + Cart) --}}
+                <div id="cons-coverflow-stage" class="relative -mx-4 overflow-hidden bg-white py-2 border-y border-slate-100 select-none">
                     {{-- Sliding Track --}}
-                    <div id="cons-cf-viewport" class="relative h-52 w-full overflow-hidden">
+                    <div id="cons-cf-viewport" class="relative h-[276px] w-full overflow-hidden">
                         <div id="cons-cf-track" class="flex h-full items-center" style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;">
                             @foreach($consumablesCatalog as $product)
                                 @php($descVal = $consumablesData['products'][$product['code']] ?? $product['description'])
                                 @php($priceVal = format_idr($consumablesData['product_prices'][$product['code']] ?? ''))
+                                @php($stockVal = (int) ($consumablesData['product_stocks'][$product['code']] ?? 0))
                                 @php($imgVal = !empty($consumablesData['product_images'][$product['code']]) ? route('consumable-product-image', $product['code']) : (!empty($product['image']) ? asset('images/mr-chemie/'.$product['image']).'?v='.@filemtime(public_path('images/mr-chemie/'.$product['image'])) : ''))
                                 @php($dispCode = preg_match('/^MR\s+(.+)$/', $product['code'], $m) ? 'MR®'.str_replace(' ', '', $m[1]) : $product['code'])
-                                <button type="button" data-mobile-card data-cf-item data-series="{{ $product['series'] ?? '' }}" data-search="{{ strtolower(($product['name'] ?? $product['code']).' '.$product['code'].' '.($product['series'] ?? '')) }}"
+                                <div role="button" tabindex="0" data-mobile-card data-cf-item data-series="{{ $product['series'] ?? '' }}" data-search="{{ strtolower(($product['name'] ?? $product['code']).' '.$product['code'].' '.($product['series'] ?? '')) }}"
                                     data-kind="consumable"
                                     data-code="{{ $product['code'] }}"
                                     data-name="{{ $dispCode }}"
                                     data-series-label="{{ str_replace('-', ' ', ucfirst($product['series'] ?? 'MR Chemie')) }}"
                                     data-price="{{ $priceVal }}"
+                                    data-stock="{{ $stockVal }}"
                                     data-description="{{ $descVal }}"
                                     data-image="{{ $imgVal }}"
-                                    class="flex h-44 w-[128px] shrink-0 items-center justify-center focus:outline-none"
+                                    class="flex h-[256px] w-[190px] shrink-0 cursor-pointer flex-col justify-between rounded-3xl bg-[#F9F8F6] p-2.5 text-left ring-1 ring-slate-200/80 shadow-md focus:outline-none"
                                     style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease; transform-origin: center center;">
-                                    @if($imgVal)
-                                        <img src="{{ $imgVal }}" alt="{{ $product['code'] }}" class="h-full w-full object-contain pointer-events-none">
-                                    @else
-                                        <span class="text-[10px] text-slate-400">No img</span>
-                                    @endif
-                                </button>
+                                    <div class="relative flex h-28 w-full items-center justify-center overflow-hidden rounded-2xl bg-white/85 p-2">
+                                        <span data-stock-badge class="absolute right-1.5 top-1.5 rounded-full px-2 py-0.5 text-[9px] font-bold ring-1 {{ $stockVal > 0 ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-rose-50 text-rose-700 ring-rose-200' }}">
+                                            {{ $stockVal > 0 ? 'Stok: '.$stockVal : 'Habis' }}
+                                        </span>
+                                        @if($imgVal)
+                                            <img src="{{ $imgVal }}" alt="{{ $product['code'] }}" class="h-full w-full object-contain pointer-events-none">
+                                        @else
+                                            <span class="text-[10px] text-slate-400">No img</span>
+                                        @endif
+                                    </div>
+                                    <div class="mt-1.5 min-w-0">
+                                        <div class="flex items-center justify-between gap-1">
+                                            <span class="truncate rounded-full bg-red-50 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-red-800">{{ str_replace('-', ' ', $product['series'] ?? 'MR Chemie') }}</span>
+                                            @if($priceVal)
+                                                <span class="shrink-0 text-[10px] font-extrabold text-emerald-700">{{ $priceVal }}</span>
+                                            @endif
+                                        </div>
+                                        <h4 class="mt-1 truncate text-[13px] font-extrabold tracking-tight text-[#1E324B]">{{ $dispCode }}</h4>
+                                        <p class="truncate text-[10px] text-slate-500">{{ $descVal }}</p>
+                                    </div>
+                                    <button type="button" data-add-to-cart class="mt-1.5 w-full rounded-xl py-1.5 text-[10px] font-bold transition active:scale-95 {{ $stockVal > 0 ? 'bg-[#991B1B] text-white shadow-sm hover:bg-red-800' : 'bg-slate-200 text-slate-400 cursor-not-allowed' }}" {{ $stockVal > 0 ? '' : 'disabled' }}>
+                                        {{ $stockVal > 0 ? '+ Keranjang' : 'Stok Habis' }}
+                                    </button>
+                                </div>
                             @endforeach
                         </div>
 
                         {{-- Subtle Left / Right Arrows --}}
-                        <button type="button" id="cons-cf-prev" aria-label="Previous product" class="absolute left-3 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur transition hover:text-[#1E324B] active:scale-90">
+                        <button type="button" id="cons-cf-prev" aria-label="Previous product" class="absolute left-3 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur transition hover:text-[#1E324B] active:scale-90">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                         </button>
-                        <button type="button" id="cons-cf-next" aria-label="Next product" class="absolute right-3 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur transition hover:text-[#1E324B] active:scale-90">
+                        <button type="button" id="cons-cf-next" aria-label="Next product" class="absolute right-3 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur transition hover:text-[#1E324B] active:scale-90">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
 
-                    {{-- Counter Pill (Right Below Product Slider) --}}
-                    <div class="mt-1 mb-2 flex items-center justify-center gap-2 text-[10px] font-semibold text-slate-400">
+                    {{-- Counter Pill (Right Below Card Slider) --}}
+                    <div class="mt-1.5 flex items-center justify-center gap-2 text-[10px] font-semibold text-slate-400">
                         <span id="cons-cf-counter">1 / {{ count($consumablesCatalog) }}</span>
                         <span>·</span>
-                        <span>Geser atau klik produk</span>
+                        <span>Geser atau klik kartu</span>
                     </div>
-
-                    {{-- Compact Product Card (Tap card to Edit) --}}
-                    <button type="button" id="cons-cf-meta" class="relative z-30 mx-4 block w-[calc(100%-2rem)] rounded-2xl bg-[#F9F8F6] px-4 py-3 text-left ring-1 ring-slate-200/80 shadow-sm transition active:scale-[0.99] hover:ring-red-200">
-                        <div class="flex items-center justify-between gap-2">
-                            <span id="cons-cf-series" class="rounded-full bg-red-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-red-800">Premium Series</span>
-                            <span id="cons-cf-price" class="text-[11px] font-extrabold text-emerald-700" hidden></span>
-                        </div>
-                        <h4 id="cons-cf-title" class="mt-1 truncate text-sm font-extrabold tracking-tight text-[#1E324B]">MR®311-R</h4>
-                        <p id="cons-cf-desc" class="truncate text-[10px] text-slate-500"></p>
-                    </button>
                 </div>
             </section>
 
@@ -295,8 +312,8 @@
                 @php($eqHeroBg = website_hero_stored('equipment', 'hero_bg_color') ?: '#F8FAFC')
                 @php($eqHeroText = website_hero_stored('equipment', 'hero_text_color') ?: '#0F172A')
                 @php($eqHeroAccent = website_hero_stored('equipment', 'hero_accent_color') ?: '#334155')
-                <div class="relative -mx-4 flex min-h-[50vh] flex-col justify-between gap-4 overflow-hidden bg-dots hero-dots px-4 pt-6 pb-4" style="background-color: {{ $eqHeroBg }}; color: {{ $eqHeroText }};">
-                    <div class="my-auto grid w-full grid-cols-12 items-center gap-2 py-2">
+                <div class="relative -mx-4 flex flex-col justify-between gap-2.5 overflow-hidden bg-dots hero-dots px-4 pt-3 pb-3" style="background-color: {{ $eqHeroBg }}; color: {{ $eqHeroText }};">
+                    <div class="grid w-full grid-cols-12 items-center gap-2 py-1">
                         <div class="col-span-7 relative z-10">
                             <p class="text-[9px] font-bold uppercase tracking-[0.16em]" style="color: {{ $eqHeroAccent }};">{{ website_content('equipment', 'eyebrow') }}</p>
                             <h2 class="mt-1.5 text-xl font-extrabold leading-[1.12] tracking-tight">{!! website_hero_heading('equipment') !!}</h2>
@@ -329,56 +346,69 @@
                     <button type="button" id="btn-eq-view-all" class="text-[11px] font-bold text-slate-700 hover:text-slate-900">View All &rarr;</button>
                 </div>
 
-                {{-- Lookbook Coverflow Product Slider --}}
-                <div id="eq-coverflow-stage" class="relative -mx-4 overflow-hidden bg-white py-3 border-y border-slate-100 select-none">
-                    <div id="eq-cf-viewport" class="relative h-52 w-full overflow-hidden">
+                {{-- Lookbook Coverflow Product Slider (Portrait 3:4 Cards + Real-Time Stock + Cart) --}}
+                <div id="eq-coverflow-stage" class="relative -mx-4 overflow-hidden bg-white py-2 border-y border-slate-100 select-none">
+                    <div id="eq-cf-viewport" class="relative h-[276px] w-full overflow-hidden">
                         <div id="eq-cf-track" class="flex h-full items-center" style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;">
                             @foreach($equipmentCategories as $slug => $cat)
                                 @foreach($cat['products'] as $prod)
                                     @php($prodImg = !empty($prod['image']) ? route('equipment-product-image', $prod['code']) : ($prod['source_image'] ?? ''))
-                                    <button type="button" data-mobile-card data-eq-cf-item data-series="{{ $slug }}" data-search="{{ strtolower($prod['name'].' '.($prod['type'] ?? '').' '.$cat['title']) }}"
+                                    @php($eqPriceVal = format_idr($prod['price'] ?? ''))
+                                    @php($eqStockVal = (int) ($prod['stock'] ?? 0))
+                                    <div role="button" tabindex="0" data-mobile-card data-eq-cf-item data-series="{{ $slug }}" data-search="{{ strtolower($prod['name'].' '.($prod['type'] ?? '').' '.$cat['title']) }}"
                                         data-kind="equipment"
+                                        data-code="{{ $prod['code'] }}"
                                         data-action="{{ route('equipment-catalog.update', $prod['code']) }}"
                                         data-name="{{ $prod['name'] }}"
                                         data-type="{{ $prod['type'] ?? '' }}"
                                         data-category="{{ $slug }}"
                                         data-series-label="{{ $cat['title'] }}"
-                                        data-price="{{ format_idr($prod['price'] ?? '') }}"
+                                        data-price="{{ $eqPriceVal }}"
+                                        data-stock="{{ $eqStockVal }}"
                                         data-description="{{ $prod['description'] }}"
                                         data-image="{{ $prodImg }}"
-                                        class="flex h-44 w-[136px] shrink-0 items-center justify-center focus:outline-none"
+                                        class="flex h-[256px] w-[190px] shrink-0 cursor-pointer flex-col justify-between rounded-3xl bg-[#F9F8F6] p-2.5 text-left ring-1 ring-slate-200/80 shadow-md focus:outline-none"
                                         style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease; transform-origin: center center;">
-                                        @if($prodImg)
-                                            <img src="{{ $prodImg }}" alt="{{ $prod['name'] }}" class="h-full w-full object-contain pointer-events-none">
-                                        @else
-                                            <span class="text-[10px] text-slate-400">No img</span>
-                                        @endif
-                                    </button>
+                                        <div class="relative flex h-28 w-full items-center justify-center overflow-hidden rounded-2xl bg-white/85 p-2">
+                                            <span data-stock-badge class="absolute right-1.5 top-1.5 rounded-full px-2 py-0.5 text-[9px] font-bold ring-1 {{ $eqStockVal > 0 ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-rose-50 text-rose-700 ring-rose-200' }}">
+                                                {{ $eqStockVal > 0 ? 'Stok: '.$eqStockVal : 'Habis' }}
+                                            </span>
+                                            @if($prodImg)
+                                                <img src="{{ $prodImg }}" alt="{{ $prod['name'] }}" class="h-full w-full object-contain pointer-events-none">
+                                            @else
+                                                <span class="text-[10px] text-slate-400">No img</span>
+                                            @endif
+                                        </div>
+                                        <div class="mt-1.5 min-w-0">
+                                            <div class="flex items-center justify-between gap-1">
+                                                <span class="truncate rounded-full bg-slate-200/80 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-slate-700">{{ $cat['title'] }}</span>
+                                                @if($eqPriceVal)
+                                                    <span class="shrink-0 text-[10px] font-extrabold text-emerald-700">{{ $eqPriceVal }}</span>
+                                                @endif
+                                            </div>
+                                            <h4 class="mt-1 truncate text-[13px] font-extrabold tracking-tight text-[#1E324B]">{{ $prod['name'] }}</h4>
+                                            <p class="truncate text-[10px] text-slate-500">{{ $prod['description'] }}</p>
+                                        </div>
+                                        <button type="button" data-add-to-cart class="mt-1.5 w-full rounded-xl py-1.5 text-[10px] font-bold transition active:scale-95 {{ $eqStockVal > 0 ? 'bg-slate-700 text-white shadow-sm hover:bg-slate-800' : 'bg-slate-200 text-slate-400 cursor-not-allowed' }}" {{ $eqStockVal > 0 ? '' : 'disabled' }}>
+                                            {{ $eqStockVal > 0 ? '+ Keranjang' : 'Stok Habis' }}
+                                        </button>
+                                    </div>
                                 @endforeach
                             @endforeach
                         </div>
-                        <button type="button" id="eq-cf-prev" aria-label="Previous equipment" class="absolute left-3 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur transition hover:text-[#1E324B] active:scale-90">
+                        <button type="button" id="eq-cf-prev" aria-label="Previous equipment" class="absolute left-3 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur transition hover:text-[#1E324B] active:scale-90">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                         </button>
-                        <button type="button" id="eq-cf-next" aria-label="Next equipment" class="absolute right-3 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur transition hover:text-[#1E324B] active:scale-90">
+                        <button type="button" id="eq-cf-next" aria-label="Next equipment" class="absolute right-3 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-600 shadow-sm ring-1 ring-slate-200/70 backdrop-blur transition hover:text-[#1E324B] active:scale-90">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
 
-                    <div class="mt-1 mb-2 flex items-center justify-center gap-2 text-[10px] font-semibold text-slate-400">
+                    <div class="mt-1.5 flex items-center justify-center gap-2 text-[10px] font-semibold text-slate-400">
                         <span id="eq-cf-counter">1 / {{ collect($equipmentCategories)->sum(fn ($c) => count($c['products'])) }}</span>
                         <span>·</span>
-                        <span>Geser atau klik produk</span>
+                        <span>Geser atau klik kartu</span>
                     </div>
-
-                    <button type="button" id="eq-cf-meta" class="relative z-30 mx-4 block w-[calc(100%-2rem)] rounded-2xl bg-[#F9F8F6] px-4 py-3 text-left ring-1 ring-slate-200/80 shadow-sm transition active:scale-[0.99] hover:ring-slate-300">
-                        <div class="flex items-center justify-between gap-2">
-                            <span id="eq-cf-series" class="rounded-full bg-slate-200/80 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-700">Ultrasonic Testing</span>
-                            <span id="eq-cf-price" class="text-[11px] font-extrabold text-emerald-700" hidden></span>
-                        </div>
-                        <h4 id="eq-cf-title" class="mt-1 truncate text-sm font-extrabold tracking-tight text-[#1E324B]">Equipment</h4>
-                        <p id="eq-cf-desc" class="truncate text-[10px] text-slate-500"></p>
-                    </button>
                 </div>
             </section>
 
@@ -387,7 +417,7 @@
                 @php($trHeroBg = website_hero_stored('training', 'hero_bg_color') ?: '#EFF6FF')
                 @php($trHeroText = website_hero_stored('training', 'hero_text_color') ?: '#0F172A')
                 @php($trHeroAccent = website_hero_stored('training', 'hero_accent_color') ?: '#1D4ED8')
-                <div class="relative -mx-4 flex min-h-[50vh] items-center overflow-hidden bg-dots hero-dots px-4 py-6" style="background-color: {{ $trHeroBg }}; color: {{ $trHeroText }};">
+                <div class="relative -mx-4 flex min-h-[28vh] items-center overflow-hidden bg-dots hero-dots px-4 py-3" style="background-color: {{ $trHeroBg }}; color: {{ $trHeroText }};">
                     <div class="grid w-full grid-cols-12 items-center gap-2">
                         <div class="col-span-7 relative z-10">
                             <p class="text-[9px] font-bold uppercase tracking-[0.16em]" style="color: {{ $trHeroAccent }};">{{ website_content('training', 'eyebrow') }}</p>
@@ -648,9 +678,10 @@
                     <img id="m-eq-preview" src="" alt="Preview" class="h-32 w-full object-contain hidden">
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-700">Product Name</label><input id="m-eq-name" name="name" required maxlength="160" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-2">
                     <div><label class="block text-xs font-semibold text-slate-700">Type</label><input id="m-eq-type" name="type" required maxlength="120" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
                     <div><label class="block text-xs font-semibold text-slate-700">Price (IDR)</label><input id="m-eq-price" name="price" maxlength="80" placeholder="Rp 12.500.000" data-idr-input class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-700">Stok</label><input id="m-eq-stock" name="stock" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-700">Category</label><select id="m-eq-category" name="category" required class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm">@foreach($equipmentCategories as $slug => $cat)<option value="{{ $slug }}">{{ $cat['title'] }}</option>@endforeach</select></div>
                 <div><label class="block text-xs font-semibold text-slate-700">Description</label><textarea id="m-eq-description" name="description" rows="3" required maxlength="1000" class="mt-1 w-full rounded-xl border-slate-300 text-sm"></textarea></div>
@@ -678,15 +709,117 @@
                 @foreach($consumablesCatalog as $product)
                     <input type="hidden" id="m-cons-desc-hidden-{{ $product['code'] }}" name="products[{{ $product['code'] }}]" value="{{ $consumablesData['products'][$product['code']] ?? $product['description'] }}">
                     <input type="hidden" id="m-cons-price-hidden-{{ $product['code'] }}" name="product_prices[{{ $product['code'] }}]" value="{{ $consumablesData['product_prices'][$product['code']] ?? '' }}">
+                    <input type="hidden" id="m-cons-stock-hidden-{{ $product['code'] }}" name="product_stocks[{{ $product['code'] }}]" value="{{ (int) ($consumablesData['product_stocks'][$product['code']] ?? 0) }}">
                 @endforeach
                 <div class="flex justify-center rounded-2xl border border-slate-200 bg-slate-50 p-2">
                     <img id="m-cons-preview" src="" alt="Preview" class="h-32 w-full object-contain hidden">
                 </div>
-                <div><label class="block text-xs font-semibold text-slate-700">Price (IDR)</label><input id="m-cons-price" maxlength="80" placeholder="Rp 350.000" data-idr-input class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold text-slate-700">Price (IDR)</label><input id="m-cons-price" maxlength="80" placeholder="Rp 350.000" data-idr-input class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-700">Stok</label><input id="m-cons-stock" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
+                </div>
                 <div><label class="block text-xs font-semibold text-slate-700">Description</label><textarea id="m-cons-description" rows="3" required maxlength="1000" class="mt-1 w-full rounded-xl border-slate-300 text-sm"></textarea></div>
                 <div><label class="block text-xs font-semibold text-slate-700">Replace Photo</label><input id="m-cons-image" type="file" accept="image/*" class="mt-1 block w-full text-xs"></div>
                 <button type="submit" class="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-md" style="background:#1d4ed8; color:#ffffff;">Save Changes</button>
             </form>
+        </div>
+    </dialog>
+
+    {{-- BOTTOM SHEET: SHOPPING CART & REAL-TIME STOCK CHECKOUT --}}
+    <dialog id="sheet-cart" class="bottom-sheet">
+        <div class="p-5 pb-8 overflow-y-auto max-h-[88vh]">
+            <div class="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-200"></div>
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-red-700">Real-Time Stock Monitor</p>
+                    <h2 class="text-lg font-extrabold text-slate-900">Keranjang Belanja</h2>
+                </div>
+                <form method="dialog"><button aria-label="Close" class="rounded-full px-2.5 py-1 text-xl text-slate-500">&times;</button></form>
+            </div>
+
+            <div class="mt-4 space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700">Nama Customer / Perusahaan <span class="text-red-600">*</span></label>
+                    <input id="cart-customer-name" type="text" placeholder="Contoh: PT Maju Jaya / Bpk. Budi" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700">Catatan (Opsional)</label>
+                    <input id="cart-notes" type="text" placeholder="No. PO / Keterangan pengiriman" class="mt-1 w-full rounded-xl border-slate-300 py-2 text-xs">
+                </div>
+
+                <div id="cart-items-list" class="space-y-2"></div>
+
+                <div id="cart-summary" hidden class="rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+                        <span>Total Item</span>
+                        <span id="cart-total-items" class="font-extrabold text-slate-900">0</span>
+                    </div>
+                    <div class="mt-1 flex items-center justify-between text-sm font-extrabold text-[#1E324B]">
+                        <span>Estimasi Total</span>
+                        <span id="cart-total-amount" class="text-emerald-700">Rp 0</span>
+                    </div>
+                    <button type="button" id="btn-cart-checkout" class="mt-3 w-full rounded-2xl bg-[#991B1B] py-3 text-sm font-bold text-white shadow-md transition active:scale-95">
+                        Proses &amp; Kurangi Stok
+                    </button>
+                </div>
+
+                <p id="cart-feedback" hidden class="rounded-xl px-3 py-2 text-xs font-semibold"></p>
+
+                <div class="pt-2 border-t border-slate-200">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Riwayat Keluar Stok Terbaru</h3>
+                    <div id="cart-orders-list" class="mt-2 space-y-2">
+                        @forelse(array_slice($mobileOrders ?? [], 0, 5) as $ord)
+                            <div class="rounded-xl bg-white p-2.5 ring-1 ring-slate-200/80 text-[11px]">
+                                <div class="flex items-center justify-between font-bold text-slate-800">
+                                    <span>{{ $ord['customer_name'] ?? 'Customer' }}</span>
+                                    <span class="text-[10px] font-medium text-slate-400">{{ $ord['created_at'] ?? '' }}</span>
+                                </div>
+                                <p class="mt-0.5 text-[10px] text-slate-500">
+                                    {{ collect($ord['items'] ?? [])->map(fn ($i) => ($i['name'] ?? $i['code']).' x'.$i['qty'])->implode(', ') }}
+                                </p>
+                            </div>
+                        @empty
+                            <p class="text-[11px] text-slate-400">Belum ada transaksi keluar stok.</p>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    {{-- BOTTOM SHEET: RIWAYAT TRANSAKSI --}}
+    <dialog id="sheet-orders" class="bottom-sheet">
+        <div class="p-5 pb-8 overflow-y-auto max-h-[88vh]">
+            <div class="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-200"></div>
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Stock &amp; Sales Log</p>
+                    <h2 class="text-lg font-extrabold text-slate-900">Riwayat Transaksi</h2>
+                </div>
+                <form method="dialog"><button aria-label="Close" class="rounded-full px-2.5 py-1 text-xl text-slate-500">&times;</button></form>
+            </div>
+            <div id="orders-full-list" class="mt-4 space-y-2.5">
+                @forelse($mobileOrders ?? [] as $ord)
+                    <div class="rounded-2xl bg-[#F9F8F6] p-3 ring-1 ring-slate-200/80">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-[#1E324B]">{{ $ord['customer_name'] ?? 'Customer' }}</span>
+                            <span class="text-[10px] font-medium text-slate-400">{{ $ord['created_at'] ?? '' }}</span>
+                        </div>
+                        <p class="mt-1 text-[11px] text-slate-600">
+                            {{ collect($ord['items'] ?? [])->map(fn ($i) => ($i['name'] ?? $i['code']).' x'.$i['qty'])->implode(', ') }}
+                        </p>
+                        @if(!empty($ord['notes']))
+                            <p class="mt-1 text-[10px] italic text-slate-400">{{ $ord['notes'] }}</p>
+                        @endif
+                        <div class="mt-1.5 flex items-center justify-between text-[10px] font-bold">
+                            <span class="text-slate-500">{{ $ord['total_items'] ?? 0 }} item · oleh {{ $ord['created_by'] ?? 'Admin' }}</span>
+                            <span class="text-emerald-700">{{ format_idr((string) ($ord['total_amount'] ?? 0)) ?: 'Rp 0' }}</span>
+                        </div>
+                    </div>
+                @empty
+                    <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">Belum ada riwayat transaksi keluar stok.</div>
+                @endforelse
+            </div>
         </div>
     </dialog>
 
@@ -869,8 +1002,8 @@
                 track.style.transform = `translateX(${offset}px)`;
                 visible.forEach((el, i) => {
                     const dist = Math.abs(i - idx);
-                    el.style.transform = dist === 0 ? 'scale(1.16)' : (dist === 1 ? 'scale(0.75)' : 'scale(0.6)');
-                    el.style.opacity = dist === 0 ? '1' : (dist === 1 ? '0.35' : '0.16');
+                    el.style.transform = dist === 0 ? 'scale(1.04)' : (dist === 1 ? 'scale(0.82)' : 'scale(0.7)');
+                    el.style.opacity = dist === 0 ? '1' : (dist === 1 ? '0.45' : '0.2');
                     el.style.zIndex = dist === 0 ? '20' : (dist === 1 ? '10' : '5');
                 });
                 const cur = visible[idx];
@@ -939,7 +1072,7 @@
         }
 
         const eqCf = createCoverflow({
-            viewportId: 'eq-cf-viewport', trackId: 'eq-cf-track', itemSel: '[data-eq-cf-item]', itemW: 136,
+            viewportId: 'eq-cf-viewport', trackId: 'eq-cf-track', itemSel: '[data-eq-cf-item]', itemW: 190,
             seriesBtnSel: '[data-eq-series]', seriesDataKey: 'eqSeries', headingId: 'eq-active-heading',
             viewAllId: 'btn-eq-view-all', prevId: 'eq-cf-prev', nextId: 'eq-cf-next', metaId: 'eq-cf-meta',
             seriesElId: 'eq-cf-series', titleElId: 'eq-cf-title', descElId: 'eq-cf-desc', priceElId: 'eq-cf-price',
@@ -1016,7 +1149,7 @@
             if (cfIndex >= visible.length) cfIndex = 0;
             if (cfIndex < 0) cfIndex = visible.length - 1;
 
-            const itemW = 128;
+            const itemW = 190;
             const vw = cfViewport.clientWidth || 360;
             const offset = (vw / 2) - (cfIndex * itemW + itemW / 2);
             cfTrack.style.transform = `translateX(${offset}px)`;
@@ -1024,16 +1157,16 @@
             visible.forEach((el, i) => {
                 const dist = Math.abs(i - cfIndex);
                 if (dist === 0) {
-                    el.style.transform = 'scale(1.2)';
+                    el.style.transform = 'scale(1.04)';
                     el.style.opacity = '1';
                     el.style.zIndex = '20';
                 } else if (dist === 1) {
-                    el.style.transform = 'scale(0.75)';
-                    el.style.opacity = '0.35';
+                    el.style.transform = 'scale(0.82)';
+                    el.style.opacity = '0.45';
                     el.style.zIndex = '10';
                 } else {
-                    el.style.transform = 'scale(0.6)';
-                    el.style.opacity = '0.16';
+                    el.style.transform = 'scale(0.7)';
+                    el.style.opacity = '0.2';
                     el.style.zIndex = '5';
                 }
             });
@@ -1243,6 +1376,7 @@
                     document.getElementById('m-eq-name').value = card.dataset.name || '';
                     document.getElementById('m-eq-type').value = card.dataset.type || '';
                     document.getElementById('m-eq-price').value = card.dataset.price || '';
+                    document.getElementById('m-eq-stock').value = card.dataset.stock || '0';
                     document.getElementById('m-eq-category').value = card.dataset.category || '';
                     document.getElementById('m-eq-description').value = card.dataset.description || '';
                     document.getElementById('m-eq-image').value = '';
@@ -1254,6 +1388,7 @@
                     document.getElementById('m-cons-series').textContent = card.dataset.seriesLabel || card.dataset.series || '';
                     document.getElementById('m-cons-name').textContent = card.dataset.name || '';
                     document.getElementById('m-cons-price').value = card.dataset.price || '';
+                    document.getElementById('m-cons-stock').value = card.dataset.stock || '0';
                     document.getElementById('m-cons-description').value = card.dataset.description || '';
                     mConsFile.value = '';
                     mConsFile.name = `product_images[${activeConsCode}]`;
@@ -1293,9 +1428,225 @@
             if (!activeConsCode) return;
             const d = document.getElementById('m-cons-desc-hidden-' + activeConsCode);
             const p = document.getElementById('m-cons-price-hidden-' + activeConsCode);
+            const s = document.getElementById('m-cons-stock-hidden-' + activeConsCode);
             if (d) d.value = document.getElementById('m-cons-description').value;
             if (p) p.value = document.getElementById('m-cons-price').value;
+            if (s) s.value = document.getElementById('m-cons-stock').value || '0';
         });
+
+        // Real-Time Stock & Shopping Cart
+        const cart = [];
+        const sheetCart = document.getElementById('sheet-cart');
+        const cartBadge = document.getElementById('cart-badge-count');
+        const cartListEl = document.getElementById('cart-items-list');
+        const cartSummaryEl = document.getElementById('cart-summary');
+        const cartTotalItemsEl = document.getElementById('cart-total-items');
+        const cartTotalAmountEl = document.getElementById('cart-total-amount');
+        const cartFeedbackEl = document.getElementById('cart-feedback');
+        const cartOrdersListEl = document.getElementById('cart-orders-list');
+
+        function parsePriceInt(str) {
+            const digits = String(str || '').replace(/\D+/g, '');
+            return digits ? parseInt(digits, 10) : 0;
+        }
+        function formatIdrInt(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+        function updateCardStockUI(card, newStock) {
+            card.dataset.stock = String(newStock);
+            const badge = card.querySelector('[data-stock-badge]');
+            const btn = card.querySelector('[data-add-to-cart]');
+            if (badge) {
+                badge.textContent = newStock > 0 ? `Stok: ${newStock}` : 'Habis';
+                badge.className = 'absolute right-1.5 top-1.5 rounded-full px-2 py-0.5 text-[9px] font-bold ring-1 ' + (newStock > 0 ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-rose-50 text-rose-700 ring-rose-200');
+            }
+            if (btn) {
+                btn.disabled = newStock <= 0;
+                btn.textContent = newStock > 0 ? '+ Keranjang' : 'Stok Habis';
+                const activeBg = card.dataset.kind === 'equipment' ? 'bg-slate-700 text-white shadow-sm hover:bg-slate-800' : 'bg-[#991B1B] text-white shadow-sm hover:bg-red-800';
+                btn.className = 'mt-1.5 w-full rounded-xl py-1.5 text-[10px] font-bold transition active:scale-95 ' + (newStock > 0 ? activeBg : 'bg-slate-200 text-slate-400 cursor-not-allowed');
+            }
+        }
+        function renderCart() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            if (cartBadge) {
+                cartBadge.textContent = String(totalQty);
+                cartBadge.hidden = totalQty === 0;
+            }
+            if (!cartListEl) return;
+            if (!cart.length) {
+                cartListEl.innerHTML = '<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-xs text-slate-500">Keranjang masih kosong. Klik <strong>+ Keranjang</strong> pada kartu produk.</div>';
+                if (cartSummaryEl) cartSummaryEl.hidden = true;
+                return;
+            }
+            let totalAmount = 0;
+            cartListEl.innerHTML = cart.map((item, idx) => {
+                const sub = item.unitPrice * item.qty;
+                totalAmount += sub;
+                return `<div class="flex items-center justify-between gap-2 rounded-2xl bg-white p-2.5 ring-1 ring-slate-200">
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-xs font-extrabold text-slate-900">${item.name}</p>
+                        <p class="text-[10px] text-slate-500">${item.unitPrice ? formatIdrInt(item.unitPrice) : 'Harga belum diatur'} · Stok: ${item.maxStock}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-cart-dec="${idx}" class="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold text-slate-700">-</button>
+                        <span class="w-5 text-center text-xs font-extrabold text-slate-900">${item.qty}</span>
+                        <button type="button" data-cart-inc="${idx}" class="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold text-slate-700">+</button>
+                    </div>
+                </div>`;
+            }).join('');
+            if (cartTotalItemsEl) cartTotalItemsEl.textContent = String(totalQty);
+            if (cartTotalAmountEl) cartTotalAmountEl.textContent = formatIdrInt(totalAmount);
+            if (cartSummaryEl) cartSummaryEl.hidden = false;
+
+            cartListEl.querySelectorAll('[data-cart-dec]').forEach((b) => b.addEventListener('click', () => {
+                const i = Number(b.dataset.cartDec);
+                if (cart[i].qty > 1) cart[i].qty--;
+                else cart.splice(i, 1);
+                renderCart();
+            }));
+            cartListEl.querySelectorAll('[data-cart-inc]').forEach((b) => b.addEventListener('click', () => {
+                const i = Number(b.dataset.cartInc);
+                if (cart[i].qty < cart[i].maxStock) cart[i].qty++;
+                renderCart();
+            }));
+        }
+
+        document.querySelectorAll('[data-add-to-cart]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = btn.closest('[data-mobile-card]');
+                if (!card) return;
+                const stock = parseInt(card.dataset.stock || '0', 10);
+                if (stock <= 0) return;
+                const kind = card.dataset.kind;
+                const code = card.dataset.code;
+                const existing = cart.find((i) => i.kind === kind && i.code === code);
+                if (existing) {
+                    if (existing.qty >= stock) {
+                        btn.textContent = 'Maks Stok!';
+                        setTimeout(() => { btn.textContent = '+ Keranjang'; }, 900);
+                        return;
+                    }
+                    existing.qty++;
+                } else {
+                    cart.push({
+                        kind,
+                        code,
+                        name: card.dataset.name || code,
+                        unitPrice: parsePriceInt(card.dataset.price),
+                        maxStock: stock,
+                        qty: 1,
+                    });
+                }
+                renderCart();
+                btn.textContent = '✓ Ditambah';
+                setTimeout(() => { btn.textContent = '+ Keranjang'; }, 700);
+            });
+        });
+
+        const sheetOrders = document.getElementById('sheet-orders');
+        const ordersFullListEl = document.getElementById('orders-full-list');
+        function renderOrdersFull(orders) {
+            if (!ordersFullListEl) return;
+            if (!orders || !orders.length) {
+                ordersFullListEl.innerHTML = '<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">Belum ada riwayat transaksi keluar stok.</div>';
+                return;
+            }
+            ordersFullListEl.innerHTML = orders.map((ord) => `<div class="rounded-2xl bg-[#F9F8F6] p-3 ring-1 ring-slate-200/80"><div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold text-[#1E324B]">${ord.customer_name || 'Customer'}</span><span class="text-[10px] font-medium text-slate-400">${ord.created_at || ''}</span></div><p class="mt-1 text-[11px] text-slate-600">${(ord.items || []).map((it) => `${it.name || it.code} x${it.qty}`).join(', ')}</p>${ord.notes ? `<p class="mt-1 text-[10px] italic text-slate-400">${ord.notes}</p>` : ''}<div class="mt-1.5 flex items-center justify-between text-[10px] font-bold"><span class="text-slate-500">${ord.total_items || 0} item · oleh ${ord.created_by || 'Admin'}</span><span class="text-emerald-700">${formatIdrInt(ord.total_amount || 0)}</span></div></div>`).join('');
+        }
+        document.getElementById('btn-home-orders')?.addEventListener('click', async () => {
+            sheetOrders?.showModal();
+            try {
+                const res = await fetch('{{ route("mobile-catalog.stocks") }}', { headers: { 'Accept': 'application/json' } });
+                if (res.ok) {
+                    const json = await res.json();
+                    if (Array.isArray(json.orders)) renderOrdersFull(json.orders);
+                }
+            } catch (_) {}
+        });
+
+        document.getElementById('btn-topbar-cart')?.addEventListener('click', () => {
+            if (cartFeedbackEl) cartFeedbackEl.hidden = true;
+            renderCart();
+            sheetCart?.showModal();
+        });
+
+        document.getElementById('btn-cart-checkout')?.addEventListener('click', async () => {
+            const customerName = document.getElementById('cart-customer-name')?.value.trim() || '';
+            const notes = document.getElementById('cart-notes')?.value.trim() || '';
+            if (!customerName) {
+                if (cartFeedbackEl) {
+                    cartFeedbackEl.textContent = 'Masukkan nama customer terlebih dahulu.';
+                    cartFeedbackEl.className = 'rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700';
+                    cartFeedbackEl.hidden = false;
+                }
+                return;
+            }
+            if (!cart.length) return;
+            const btn = document.getElementById('btn-cart-checkout');
+            btn.disabled = true;
+            btn.textContent = 'Memproses...';
+            try {
+                const res = await fetch('{{ route("mobile-catalog.checkout") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '{{ csrf_token() }}',
+                    },
+                    body: JSON.stringify({
+                        customer_name: customerName,
+                        notes,
+                        items: cart.map((i) => ({ kind: i.kind, code: i.code, qty: i.qty })),
+                    }),
+                });
+                const json = await res.json();
+                if (!res.ok) {
+                    throw new Error(json.message || 'Gagal memproses transaksi.');
+                }
+                Object.entries(json.updated_stocks || {}).forEach(([k, val]) => {
+                    const [kind, ...rest] = k.split(':');
+                    const code = rest.join(':');
+                    document.querySelectorAll(`[data-mobile-card][data-kind="${kind}"][data-code="${CSS.escape(code)}"]`).forEach((c) => updateCardStockUI(c, val));
+                });
+                if (cartOrdersListEl && Array.isArray(json.orders)) {
+                    cartOrdersListEl.innerHTML = json.orders.slice(0, 5).map((ord) => `<div class="rounded-xl bg-white p-2.5 ring-1 ring-slate-200/80 text-[11px]"><div class="flex items-center justify-between font-bold text-slate-800"><span>${ord.customer_name}</span><span class="text-[10px] font-medium text-slate-400">${ord.created_at}</span></div><p class="mt-0.5 text-[10px] text-slate-500">${(ord.items || []).map((it) => `${it.name} x${it.qty}`).join(', ')}</p></div>`).join('');
+                }
+                cart.length = 0;
+                document.getElementById('cart-customer-name').value = '';
+                document.getElementById('cart-notes').value = '';
+                renderCart();
+                if (cartFeedbackEl) {
+                    cartFeedbackEl.textContent = `Berhasil! Stok untuk ${json.order?.customer_name || customerName} telah diperbarui real-time.`;
+                    cartFeedbackEl.className = 'rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700';
+                    cartFeedbackEl.hidden = false;
+                }
+            } catch (err) {
+                if (cartFeedbackEl) {
+                    cartFeedbackEl.textContent = err.message;
+                    cartFeedbackEl.className = 'rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700';
+                    cartFeedbackEl.hidden = false;
+                }
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Proses & Kurangi Stok';
+            }
+        });
+
+        setInterval(async () => {
+            if (document.hidden) return;
+            try {
+                const res = await fetch('{{ route("mobile-catalog.stocks") }}', { headers: { 'Accept': 'application/json' } });
+                if (!res.ok) return;
+                const json = await res.json();
+                Object.entries(json.stocks || {}).forEach(([k, val]) => {
+                    const [kind, ...rest] = k.split(':');
+                    const code = rest.join(':');
+                    document.querySelectorAll(`[data-mobile-card][data-kind="${kind}"][data-code="${CSS.escape(code)}"]`).forEach((c) => updateCardStockUI(c, val));
+                });
+            } catch (_) {}
+        }, 15000);
 
         document.getElementById('m-btn-delete-item').addEventListener('click', () => {
             if (confirm('Delete this item?')) document.getElementById('m-form-delete-item').submit();

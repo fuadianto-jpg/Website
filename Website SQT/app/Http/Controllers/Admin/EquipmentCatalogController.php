@@ -39,6 +39,7 @@ class EquipmentCatalogController extends Controller
             'type' => 'required|string|max:120',
             'description' => 'required|string|max:1000',
             'price' => 'nullable|string|max:80',
+            'stock' => 'nullable|integer|min:0',
             'category' => ['required', 'string', \Illuminate\Validation\Rule::in(array_keys($categories))],
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
@@ -67,7 +68,7 @@ class EquipmentCatalogController extends Controller
             if (! $newImage) return back()->withErrors(['image' => 'Image could not be saved.'])->withInput();
             $image = $newImage;
         }
-        $product = ['code' => $code ?? 'product-'.Str::uuid(), 'name' => $data['name'], 'type' => $data['type'], 'price' => format_idr($data['price'] ?? ($old['price'] ?? '')), 'description' => $data['description'], 'image' => $image, 'source_image' => $old['source_image'] ?? null];
+        $product = ['code' => $code ?? 'product-'.Str::uuid(), 'name' => $data['name'], 'type' => $data['type'], 'price' => format_idr($data['price'] ?? ($old['price'] ?? '')), 'stock' => (int) ($data['stock'] ?? ($old['stock'] ?? 0)), 'description' => $data['description'], 'image' => $image, 'source_image' => $old['source_image'] ?? null];
         if ($oldCategory === $data['category']) {
             array_splice($categories[$data['category']]['products'], $oldIndex, 0, [$product]);
         } else {

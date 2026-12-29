@@ -61,6 +61,8 @@ Route::view('/consumables/dashboard', 'consumables.dashboard')
 Route::middleware(['auth', 'role:Superadmin|Admin Website'])->group(function () {
     Route::view('/admin/website', 'admin.website-dashboard')->name('website-dashboard');
     Route::get('/admin/mobile-catalog', [\App\Http\Controllers\Admin\WebsiteContentController::class, 'mobileCatalog'])->name('mobile-catalog.index');
+    Route::get('/admin/mobile-catalog/stocks', [\App\Http\Controllers\Admin\WebsiteContentController::class, 'mobileStocks'])->name('mobile-catalog.stocks');
+    Route::post('/admin/mobile-catalog/checkout', [\App\Http\Controllers\Admin\WebsiteContentController::class, 'mobileCheckout'])->name('mobile-catalog.checkout');
     Route::get('/admin/team', [\App\Http\Controllers\Admin\TeamController::class, 'edit'])->name('team.edit');
     Route::put('/admin/team', [\App\Http\Controllers\Admin\TeamController::class, 'update'])->name('team.update');
     Route::get('/admin/equipment/catalog', [\App\Http\Controllers\Admin\EquipmentCatalogController::class, 'index'])->name('equipment-catalog.index');

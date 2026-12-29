@@ -26,6 +26,7 @@ class WebsiteContentController extends Controller
         }
         $alumniEntries = AlumniGalleryController::entries();
         $batches = \App\Models\Batch::orderByDesc('start_date')->get();
+        $mobileOrders = json_decode(Storage::disk('local')->get('website-content/mobile-orders.json') ?: '[]', true) ?: [];
 
         return view('admin.mobile-catalog', compact(
             'equipmentCategories',
@@ -33,8 +34,145 @@ class WebsiteContentController extends Controller
             'consumablesCatalog',
             'sectionItems',
             'alumniEntries',
-            'batches'
+            'batches',
+            'mobileOrders'
         ));
+    }
+
+    public function mobileStocks()
+    {
+        abort_unless(auth()->user()->hasAnyRole(['Superadmin', 'Admin Website']), 403);
+
+        $consumables = $this->loadSectionData('consumables');
+        $consStocks = $consumables['product_stocks'] ?? [];
+        $stocks = [];
+        foreach (json_decode(file_get_contents(resource_path('data/mr-chemie.json')), true) as $p) {
+            $code = $p['code'];
+            $stocks['consumable:'.$code] = (int) ($consStocks[$code] ?? 0);
+        }
+        foreach (equipment_catalog() as $cat) {
+            foreach ($cat['products'] as $prod) {
+                $code = $prod['code'];
+                $stocks['equipment:'.$code] = (int) ($prod['stock'] ?? 0);
+            }
+        }
+        $orders = json_decode(Storage::disk('local')->get('website-content/mobile-orders.json') ?: '[]', true) ?: [];
+
+        return response()->json(['stocks' => $stocks, 'orders' => array_slice($orders, 0, 15)]);
+    }
+
+    public function mobileCheckout(Request $request)
+    {
+        abort_unless(auth()->user()->hasAnyRole(['Superadmin', 'Admin Website']), 403);
+
+        $data = $request->validate([
+            'customer_name' => 'required|string|max:120',
+            'notes' => 'nullable|string|max:300',
+            'items' => 'required|array|min:1',
+            'items.*.kind' => 'required|in:consumable,equipment',
+            'items.*.code' => 'required|string|max:120',
+            'items.*.qty' => 'required|integer|min:1|max:9999',
+        ]);
+
+        $disk = Storage::disk('local');
+        $consumablesData = json_decode($disk->get('website-content/consumables.json') ?: '{}', true) ?: [];
+        $consCatalog = collect(json_decode(file_get_contents(resource_path('data/mr-chemie.json')), true))->keyBy('code');
+        $consStocks = $consumablesData['product_stocks'] ?? [];
+        $consPrices = $consumablesData['product_prices'] ?? [];
+
+        $eqCategories = equipment_catalog();
+        $eqIndex = [];
+        foreach ($eqCategories as $slug => $cat) {
+            foreach ($cat['products'] as $idx => $prod) {
+                $eqIndex[$prod['code']] = [$slug, $idx, $prod];
+            }
+        }
+
+        $orderItems = [];
+        $totalAmount = 0;
+        $totalItems = 0;
+
+        foreach ($data['items'] as $reqItem) {
+            $kind = $reqItem['kind'];
+            $code = $reqItem['code'];
+            $qty = (int) $reqItem['qty'];
+
+            if ($kind === 'consumable') {
+                if (! $consCatalog->has($code)) {
+                    return response()->json(['message' => "Produk consumable {$code} tidak ditemukan."], 422);
+                }
+                $curStock = (int) ($consStocks[$code] ?? 0);
+                if ($qty > $curStock) {
+                    return response()->json(['message' => "Stok {$code} tidak mencukupi (tersisa {$curStock})."], 422);
+                }
+                $consStocks[$code] = $curStock - $qty;
+                $unitPrice = (int) preg_replace('/\D+/', '', (string) ($consPrices[$code] ?? '0'));
+                $totalAmount += $unitPrice * $qty;
+                $totalItems += $qty;
+                $orderItems[] = [
+                    'kind' => 'consumable',
+                    'code' => $code,
+                    'name' => $code,
+                    'qty' => $qty,
+                    'unit_price' => $unitPrice,
+                    'remaining_stock' => $consStocks[$code],
+                ];
+            } else {
+                if (! isset($eqIndex[$code])) {
+                    return response()->json(['message' => "Produk equipment {$code} tidak ditemukan."], 422);
+                }
+                [$slug, $idx, $prod] = $eqIndex[$code];
+                $curStock = (int) ($prod['stock'] ?? 0);
+                if ($qty > $curStock) {
+                    return response()->json(['message' => "Stok {$prod['name']} tidak mencukupi (tersisa {$curStock})."], 422);
+                }
+                $newStock = $curStock - $qty;
+                $eqCategories[$slug]['products'][$idx]['stock'] = $newStock;
+                $eqIndex[$code][2]['stock'] = $newStock;
+                $unitPrice = (int) preg_replace('/\D+/', '', (string) ($prod['price'] ?? '0'));
+                $totalAmount += $unitPrice * $qty;
+                $totalItems += $qty;
+                $orderItems[] = [
+                    'kind' => 'equipment',
+                    'code' => $code,
+                    'name' => $prod['name'],
+                    'qty' => $qty,
+                    'unit_price' => $unitPrice,
+                    'remaining_stock' => $newStock,
+                ];
+            }
+        }
+
+        $consumablesData['product_stocks'] = $consStocks;
+        $disk->put('website-content/consumables.json', json_encode($consumablesData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+        $disk->put('website-content/equipment-catalog.json', json_encode($eqCategories, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+
+        $orders = json_decode($disk->get('website-content/mobile-orders.json') ?: '[]', true) ?: [];
+        $order = [
+            'id' => 'ORD-'.now()->format('YmdHis'),
+            'customer_name' => $data['customer_name'],
+            'notes' => $data['notes'] ?? '',
+            'items' => $orderItems,
+            'total_items' => $totalItems,
+            'total_amount' => $totalAmount,
+            'created_at' => now()->format('d M Y H:i'),
+            'created_by' => auth()->user()->name ?? 'Admin',
+        ];
+        array_unshift($orders, $order);
+        $orders = array_slice($orders, 0, 50);
+        $disk->put('website-content/mobile-orders.json', json_encode($orders, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+
+        $updatedStocks = [];
+        foreach ($orderItems as $oi) {
+            $updatedStocks[$oi['kind'].':'.$oi['code']] = $oi['remaining_stock'];
+        }
+
+        return response()->json([
+            'ok' => true,
+            'order' => $order,
+            'updated_stocks' => $updatedStocks,
+            'orders' => array_slice($orders, 0, 15),
+        ]);
     }
 
     public function edit(string $section)
@@ -75,6 +213,8 @@ class WebsiteContentController extends Controller
             $rules['product_images.*'] = 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120';
             $rules['product_prices'] = 'nullable|array';
             $rules['product_prices.*'] = 'nullable|string|max:80';
+            $rules['product_stocks'] = 'nullable|array';
+            $rules['product_stocks.*'] = 'nullable|integer|min:0';
         }
         $data = $request->validate($rules);
 
@@ -90,6 +230,13 @@ class WebsiteContentController extends Controller
         $merged = array_merge($previous, $data);
         if (isset($merged['product_prices']) && is_array($merged['product_prices'])) {
             $merged['product_prices'] = array_map(fn ($p) => format_idr($p), $merged['product_prices']);
+        }
+        if (isset($data['product_stocks']) && is_array($data['product_stocks'])) {
+            $prevStocks = $previous['product_stocks'] ?? [];
+            foreach ($data['product_stocks'] as $sCode => $sVal) {
+                $prevStocks[$sCode] = max(0, (int) $sVal);
+            }
+            $merged['product_stocks'] = $prevStocks;
         }
         unset($merged['hero_image'], $merged['remove_hero_image']);
 

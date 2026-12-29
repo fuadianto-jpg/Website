@@ -27,19 +27,19 @@
                 {{-- Inner Open-Frame Cabinet Bay (Transparent Interior) --}}
                 <div class="relative flex-1 border-[5px] border-neutral-700 bg-transparent">
                     {{-- Top Header Strip inside Cabinet --}}
-                    <div class="relative z-20 flex items-center justify-between border-b-2 border-neutral-600 px-4 py-2 shadow-md" style="background: linear-gradient(180deg, #4b4b4b 0%, #383838 65%, #262626 100%);">
-                        <div class="flex items-center gap-4">
+                    <div class="relative z-20 flex flex-wrap items-center justify-between gap-1.5 border-b-2 border-neutral-600 px-2.5 py-1.5 sm:px-4 sm:py-2 shadow-md" style="background: linear-gradient(180deg, #4b4b4b 0%, #383838 65%, #262626 100%);">
+                        <div class="flex items-center">
                             <div class="flex items-center select-none" aria-label="MR Chemie">
-                                <img src="{{ asset('images/mr-chemie-logo-white.png') }}?v={{ @filemtime(public_path('images/mr-chemie-logo-white.png')) }}" alt="MR Chemie NDT Materials" class="h-7 w-auto object-contain pointer-events-none">
+                                <img src="{{ asset('images/mr-chemie-logo-white.png') }}?v={{ @filemtime(public_path('images/mr-chemie-logo-white.png')) }}" alt="MR Chemie NDT Materials" class="h-5 w-auto sm:h-7 object-contain pointer-events-none">
                             </div>
                         </div>
-                        <div class="flex items-center gap-2.5">
-                            <button type="button" id="cabinet-light-toggle" aria-pressed="true" aria-label="Toggle cabinet light" class="flex items-center gap-1.5 rounded-full border border-neutral-500/80 bg-neutral-800/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-inner transition hover:border-amber-300/70">
-                                <span id="cabinet-light-dot" class="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d] transition-all"></span>
+                        <div class="flex items-center gap-1.5 sm:gap-2.5">
+                            <button type="button" id="cabinet-light-toggle" aria-pressed="true" aria-label="Toggle cabinet light" class="flex items-center gap-1 sm:gap-1.5 rounded-full border border-neutral-500/80 bg-neutral-800/90 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-amber-200 shadow-inner transition hover:border-amber-300/70">
+                                <span id="cabinet-light-dot" class="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d] transition-all"></span>
                                 <span>Light</span>
-                                <span id="cabinet-light-state" class="rounded bg-amber-400/20 px-1.5 py-0.2 text-[9px] text-amber-200">ON</span>
+                                <span id="cabinet-light-state" class="rounded bg-amber-400/20 px-1 sm:px-1.5 py-0.2 text-[8px] sm:text-[9px] text-amber-200">ON</span>
                             </button>
-                            <span class="rounded bg-red-800 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">Premium Aerosol</span>
+                            <span class="whitespace-nowrap rounded bg-red-800 px-1.5 py-0.5 sm:px-2.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">Premium Aerosol</span>
                         </div>
                     </div>
 
@@ -52,7 +52,7 @@
                                 <div class="cabinet-light-wash pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"></div>
 
                                 {{-- Spray Cans Row (cans resting right on top of the black steel shelf) --}}
-                                <div class="relative z-10 flex items-end justify-around gap-1 overflow-visible px-2 pt-2 pb-0 sm:px-3">
+                                <div class="relative z-10 flex items-end justify-around gap-1 overflow-visible px-2 pt-1 pb-0 sm:px-3 sm:pt-2">
                                     @foreach ($tier['items'] as $product)
                                         @php($canImg = !empty($shelfImages[$product['code']]) ? route('consumable-product-image', $product['code']) : asset('images/mr-chemie/'.$product['image']).'?v='.@filemtime(public_path('images/mr-chemie/'.$product['image'])))
                                         @php($canDesc = $shelfDescriptions[$product['code']] ?? $product['description'])
@@ -62,16 +62,16 @@
                                             data-shelf-desc="{{ $canDesc }}"
                                             aria-label="Inspect {{ $product['code'] }}">
                                             {{-- Label tightly above the can cap --}}
-                                            <span class="shelf-label relative z-40 -mb-6 inline-block rounded border border-slate-300 bg-white/95 px-2 py-0.5 text-[11px] font-bold text-slate-800 shadow-sm transition-all duration-200">
+                                            <span class="shelf-label relative z-40 -mb-2 sm:-mb-6 inline-block rounded border border-slate-300 bg-white/95 px-1.5 py-0.5 sm:px-2 text-[9px] sm:text-[11px] font-bold text-slate-800 shadow-sm transition-all duration-200">
                                                 {{ $product['code'] }}
                                             </span>
                                             {{-- Large Spray Can resting cleanly on top of the black shelf --}}
-                                            <div class="shelf-can-visual relative z-20 flex h-52 w-full items-end justify-center overflow-visible sm:h-56">
+                                            <div class="shelf-can-visual relative z-20 flex h-20 w-full items-end justify-center overflow-visible sm:h-52 md:h-56">
                                                 <img loading="lazy"
                                                     src="{{ $canImg }}"
                                                     alt="{{ $product['code'] }}"
                                                     class="h-full w-full object-contain object-bottom select-none pointer-events-none"
-                                                    style="transform: scale(1.38) translateY(8px); transform-origin: bottom center;">
+                                                    style="transform: scale(1.38) translateY(3px); transform-origin: bottom center;">
                                             </div>
 
                                         </button>
