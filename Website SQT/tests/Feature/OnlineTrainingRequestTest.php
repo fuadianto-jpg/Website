@@ -1,6 +1,7 @@
 <?php
 namespace Tests\Feature;
 
+use App\Mail\AdminNewTrainingRegistrationNotification;
 use App\Mail\OnlineTrainingRegistrationConfirmation;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
@@ -26,6 +27,9 @@ class OnlineTrainingRequestTest extends TestCase
         \Carbon\Carbon::setTestNow();
         Mail::assertSent(OnlineTrainingRegistrationConfirmation::class, function ($mail) {
             return $mail->hasTo('participant@example.com');
+        });
+        Mail::assertSent(AdminNewTrainingRegistrationNotification::class, function ($mail) {
+            return $mail->hasTo('admin@saranaqt.com');
         });
         $this->assertGuest();
         $this->assertDatabaseHas('online_training_requests', ['name' => 'Test Participant', 'email' => 'participant@example.com', 'training' => 'UT Level II']);

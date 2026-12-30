@@ -21,7 +21,7 @@
         .alumni-poster::after{content:"";position:absolute;inset:0;border:clamp(3px,.7cqw,6px) solid #fff;box-shadow:inset 0 0 0 2px #93b4dc;pointer-events:none}
         .alumni-photo-frame{height:74%;min-height:0;padding:2.4% 2.4% 0;background:transparent}
         .alumni-photo{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;background:transparent;border-radius:4px 4px 0 0}
-        .alumni-brand-top{position:absolute;top:3%;left:4%;display:flex;align-items:center;gap:4px;color:#fff;text-shadow:0 1px 4px #000,0 0 8px #0008;pointer-events:none}
+        .alumni-brand-top{position:absolute;top:4.8%;left:5.6%;display:flex;align-items:center;gap:4px;color:#fff;text-shadow:0 1px 4px #000,0 0 8px #0008;pointer-events:none}
         .alumni-brand-top .alumni-logo{width:6cqw;height:6cqw;object-fit:contain;flex:none}
         .alumni-brand-top strong,.alumni-brand-top span{display:block;line-height:1.15}
         .alumni-brand-top strong{font-size:2.1cqw}
@@ -227,6 +227,7 @@
                         ['premium-series', 'Premium'],
                         ['smartchoice', 'SmartChoice'],
                         ['high-temperature', 'High Temp'],
+                        ['out-of-stock', 'Out of Stock'],
                     ] as [$sKey, $sLabel])
                         <button type="button" data-cons-series="{{ $sKey }}" class="{{ $sKey === 'all' ? 'shrink-0 rounded-full bg-[#991B1B] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 active:scale-95' : 'shrink-0 rounded-full bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-red-200/70 backdrop-blur-md transition-all duration-200 hover:bg-white active:scale-95' }}">
                             {{ $sLabel }}
@@ -240,10 +241,10 @@
                     <button type="button" id="btn-cons-view-all" class="text-[11px] font-bold text-red-800 hover:text-red-700">View All &rarr;</button>
                 </div>
 
-                {{-- Lookbook Coverflow Product Slider (Portrait 3:4 Cards + Real-Time Stock + Cart) --}}
+                {{-- Lookbook Coverflow Product Slider (Large Portrait Cards + Full Description + Real-Time Stock) --}}
                 <div id="cons-coverflow-stage" class="relative -mx-4 overflow-hidden bg-white py-2 border-y border-slate-100 select-none">
                     {{-- Sliding Track --}}
-                    <div id="cons-cf-viewport" class="relative h-[276px] w-full overflow-hidden">
+                    <div id="cons-cf-viewport" class="relative h-[336px] w-full overflow-hidden">
                         <div id="cons-cf-track" class="flex h-full items-center" style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;">
                             @foreach($consumablesCatalog as $product)
                                 @php($descVal = $consumablesData['products'][$product['code']] ?? $product['description'])
@@ -260,9 +261,9 @@
                                     data-stock="{{ $stockVal }}"
                                     data-description="{{ $descVal }}"
                                     data-image="{{ $imgVal }}"
-                                    class="flex h-[256px] w-[190px] shrink-0 cursor-pointer flex-col justify-between rounded-3xl bg-[#F9F8F6] p-2.5 text-left ring-1 ring-slate-200/80 shadow-md focus:outline-none"
+                                    class="flex min-h-[304px] w-[228px] shrink-0 cursor-pointer flex-col justify-between rounded-3xl bg-[#F9F8F6] p-3 text-left ring-1 ring-slate-200/80 shadow-md focus:outline-none"
                                     style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease; transform-origin: center center;">
-                                    <div class="relative flex h-28 w-full items-center justify-center overflow-hidden rounded-2xl bg-white/85 p-2">
+                                    <div class="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-2xl bg-white/85 p-1.5">
                                         <span data-stock-badge class="absolute right-1.5 top-1.5 rounded-full px-2 py-0.5 text-[9px] font-bold ring-1 {{ $stockVal > 0 ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-rose-50 text-rose-700 ring-rose-200' }}">
                                             {{ $stockVal > 0 ? 'Stok: '.$stockVal : 'Habis' }}
                                         </span>
@@ -272,15 +273,15 @@
                                             <span class="text-[10px] text-slate-400">No img</span>
                                         @endif
                                     </div>
-                                    <div class="mt-1.5 min-w-0">
+                                    <div class="mt-2 min-w-0 flex-1">
                                         <div class="flex items-center justify-between gap-1">
                                             <span class="truncate rounded-full bg-red-50 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-red-800">{{ str_replace('-', ' ', $product['series'] ?? 'MR Chemie') }}</span>
                                             @if($priceVal)
                                                 <span class="shrink-0 text-[10px] font-extrabold text-emerald-700">{{ $priceVal }}</span>
                                             @endif
                                         </div>
-                                        <h4 class="mt-1 truncate text-[13px] font-extrabold tracking-tight text-[#1E324B]">{{ $dispCode }}</h4>
-                                        <p class="truncate text-[10px] text-slate-500">{{ $descVal }}</p>
+                                        <h4 class="mt-1 truncate text-sm font-extrabold tracking-tight text-[#1E324B]">{{ $dispCode }}</h4>
+                                        <p class="mt-0.5 text-[10.5px] leading-snug text-slate-500 whitespace-normal">{{ $descVal }}</p>
                                     </div>
                                     <button type="button" data-add-to-cart class="mt-1.5 w-full rounded-xl py-1.5 text-[10px] font-bold transition active:scale-95 {{ $stockVal > 0 ? 'bg-[#991B1B] text-white shadow-sm hover:bg-red-800' : 'bg-slate-200 text-slate-400 cursor-not-allowed' }}" {{ $stockVal > 0 ? '' : 'disabled' }}>
                                         {{ $stockVal > 0 ? '+ Keranjang' : 'Stok Habis' }}
@@ -312,32 +313,40 @@
                 @php($eqHeroBg = website_hero_stored('equipment', 'hero_bg_color') ?: '#F8FAFC')
                 @php($eqHeroText = website_hero_stored('equipment', 'hero_text_color') ?: '#0F172A')
                 @php($eqHeroAccent = website_hero_stored('equipment', 'hero_accent_color') ?: '#334155')
-                <div class="relative -mx-4 flex flex-col justify-between gap-2.5 overflow-hidden bg-dots hero-dots px-4 pt-3 pb-3" style="background-color: {{ $eqHeroBg }}; color: {{ $eqHeroText }};">
-                    <div class="grid w-full grid-cols-12 items-center gap-2 py-1">
-                        <div class="col-span-7 relative z-10">
-                            <p class="text-[9px] font-bold uppercase tracking-[0.16em]" style="color: {{ $eqHeroAccent }};">{{ website_content('equipment', 'eyebrow') }}</p>
-                            <h2 class="mt-1.5 text-xl font-extrabold leading-[1.12] tracking-tight">{!! website_hero_heading('equipment') !!}</h2>
-                        </div>
-                        <div id="mobile-eq-hero-carousel" class="col-span-5 flex flex-col items-center justify-center">
-                            <div class="relative flex h-32 w-full items-center justify-center">
-                                <img src="{{ website_content('equipment', 'hero_image') ? route('website-image', 'equipment') : asset('images/equipment-toha-selected.png') }}" alt="NDT Equipment" class="h-full w-full {{ website_content('equipment', 'hero_image') ? 'rounded-2xl object-cover shadow-md' : 'object-contain drop-shadow-md' }}">
+                {{-- 3D Pop-Out Hero Card (Dark Gray Concept) --}}
+                <div class="relative mt-5">
+                    <div class="relative rounded-3xl bg-dots hero-dots px-4 pt-4 pb-4 shadow-sm ring-1 ring-slate-300/70" style="background-color: {{ $eqHeroBg }}; color: {{ $eqHeroText }}; clip-path: inset(-48px 0 0 0 round 0 0 24px 24px);">
+                        <div class="grid w-full grid-cols-12 items-end gap-1">
+                            <div class="col-span-6 relative z-10 self-center py-2">
+                                <div class="flex items-center gap-2">
+                                    <img src="{{ asset('images/logo-sqt.png') }}" alt="PT Sarana Quality Teknik" class="h-8 w-auto shrink-0 object-contain">
+                                    <div class="min-w-0">
+                                        <p class="text-[11px] font-extrabold leading-tight text-slate-900">PT Sarana Quality Teknik</p>
+                                        <p class="text-[9px] font-medium leading-tight text-slate-600">NDT Precision You Can Trust</p>
+                                    </div>
+                                </div>
+                                <h2 class="mt-2 text-[19px] font-extrabold leading-[1.12] tracking-tight">{!! website_hero_heading('equipment') !!}</h2>
+                            </div>
+                            <div class="col-span-6 relative z-20 -mt-9 -mb-4 flex items-end justify-end pointer-events-none">
+                                <img src="{{ asset('images/equipment-indra-smartor.png').'?v='.@filemtime(public_path('images/equipment-indra-smartor.png')) }}" alt="Indra using SIUI Smartor" class="h-48 w-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(15,23,42,0.18)]">
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    {{-- Pill Category Filter over Hero Background (Dark Gray Concept) --}}
-                    <div class="relative z-10 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                        @foreach([
-                            ['all', 'All'],
-                            ['ultrasonic', 'Ultrasonic'],
-                            ['magnetic-particle', 'Magnetic'],
-                            ['liquid-penetrant', 'Penetrant'],
-                        ] as [$eKey, $eLabel])
-                            <button type="button" data-eq-series="{{ $eKey }}" class="{{ $eKey === 'all' ? 'shrink-0 rounded-full bg-slate-700 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 active:scale-95' : 'shrink-0 rounded-full bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-300/70 backdrop-blur-md transition-all duration-200 hover:bg-white active:scale-95' }}">
-                                {{ $eLabel }}
-                            </button>
-                        @endforeach
-                    </div>
+                {{-- Pill Category Filter (Dark Gray Concept) --}}
+                <div class="relative z-10 flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5 pb-0.5">
+                    @foreach([
+                        ['all', 'All'],
+                        ['ultrasonic', 'Ultrasonic'],
+                        ['magnetic-particle', 'Magnetic'],
+                        ['liquid-penetrant', 'Penetrant'],
+                        ['out-of-stock', 'Out of Stock'],
+                    ] as [$eKey, $eLabel])
+                        <button type="button" data-eq-series="{{ $eKey }}" class="{{ $eKey === 'all' ? 'shrink-0 rounded-full bg-slate-700 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 active:scale-95' : 'shrink-0 rounded-full bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-300/70 backdrop-blur-md transition-all duration-200 hover:bg-white active:scale-95' }}">
+                            {{ $eLabel }}
+                        </button>
+                    @endforeach
                 </div>
 
                 {{-- Section Header --}}
@@ -346,9 +355,9 @@
                     <button type="button" id="btn-eq-view-all" class="text-[11px] font-bold text-slate-700 hover:text-slate-900">View All &rarr;</button>
                 </div>
 
-                {{-- Lookbook Coverflow Product Slider (Portrait 3:4 Cards + Real-Time Stock + Cart) --}}
+                {{-- Lookbook Coverflow Product Slider (Large Portrait Cards + Full Description + Real-Time Stock) --}}
                 <div id="eq-coverflow-stage" class="relative -mx-4 overflow-hidden bg-white py-2 border-y border-slate-100 select-none">
-                    <div id="eq-cf-viewport" class="relative h-[276px] w-full overflow-hidden">
+                    <div id="eq-cf-viewport" class="relative h-[336px] w-full overflow-hidden">
                         <div id="eq-cf-track" class="flex h-full items-center" style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;">
                             @foreach($equipmentCategories as $slug => $cat)
                                 @foreach($cat['products'] as $prod)
@@ -367,9 +376,9 @@
                                         data-stock="{{ $eqStockVal }}"
                                         data-description="{{ $prod['description'] }}"
                                         data-image="{{ $prodImg }}"
-                                        class="flex h-[256px] w-[190px] shrink-0 cursor-pointer flex-col justify-between rounded-3xl bg-[#F9F8F6] p-2.5 text-left ring-1 ring-slate-200/80 shadow-md focus:outline-none"
+                                        class="flex min-h-[304px] w-[228px] shrink-0 cursor-pointer flex-col justify-between rounded-3xl bg-[#F9F8F6] p-3 text-left ring-1 ring-slate-200/80 shadow-md focus:outline-none"
                                         style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease; transform-origin: center center;">
-                                        <div class="relative flex h-28 w-full items-center justify-center overflow-hidden rounded-2xl bg-white/85 p-2">
+                                        <div class="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-2xl bg-white/85 p-1.5">
                                             <span data-stock-badge class="absolute right-1.5 top-1.5 rounded-full px-2 py-0.5 text-[9px] font-bold ring-1 {{ $eqStockVal > 0 ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-rose-50 text-rose-700 ring-rose-200' }}">
                                                 {{ $eqStockVal > 0 ? 'Stok: '.$eqStockVal : 'Habis' }}
                                             </span>
@@ -379,15 +388,15 @@
                                                 <span class="text-[10px] text-slate-400">No img</span>
                                             @endif
                                         </div>
-                                        <div class="mt-1.5 min-w-0">
+                                        <div class="mt-2 min-w-0 flex-1">
                                             <div class="flex items-center justify-between gap-1">
                                                 <span class="truncate rounded-full bg-slate-200/80 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-slate-700">{{ $cat['title'] }}</span>
                                                 @if($eqPriceVal)
                                                     <span class="shrink-0 text-[10px] font-extrabold text-emerald-700">{{ $eqPriceVal }}</span>
                                                 @endif
                                             </div>
-                                            <h4 class="mt-1 truncate text-[13px] font-extrabold tracking-tight text-[#1E324B]">{{ $prod['name'] }}</h4>
-                                            <p class="truncate text-[10px] text-slate-500">{{ $prod['description'] }}</p>
+                                            <h4 class="mt-1 truncate text-sm font-extrabold tracking-tight text-[#1E324B]">{{ $prod['name'] }}</h4>
+                                            <p class="mt-0.5 text-[10.5px] leading-snug text-slate-500 whitespace-normal">{{ $prod['description'] }}</p>
                                         </div>
                                         <button type="button" data-add-to-cart class="mt-1.5 w-full rounded-xl py-1.5 text-[10px] font-bold transition active:scale-95 {{ $eqStockVal > 0 ? 'bg-slate-700 text-white shadow-sm hover:bg-slate-800' : 'bg-slate-200 text-slate-400 cursor-not-allowed' }}" {{ $eqStockVal > 0 ? '' : 'disabled' }}>
                                             {{ $eqStockVal > 0 ? '+ Keranjang' : 'Stok Habis' }}
@@ -417,39 +426,48 @@
                 @php($trHeroBg = website_hero_stored('training', 'hero_bg_color') ?: '#EFF6FF')
                 @php($trHeroText = website_hero_stored('training', 'hero_text_color') ?: '#0F172A')
                 @php($trHeroAccent = website_hero_stored('training', 'hero_accent_color') ?: '#1D4ED8')
-                <div class="relative -mx-4 flex min-h-[28vh] items-center overflow-hidden bg-dots hero-dots px-4 py-3" style="background-color: {{ $trHeroBg }}; color: {{ $trHeroText }};">
-                    <div class="grid w-full grid-cols-12 items-center gap-2">
-                        <div class="col-span-7 relative z-10">
-                            <p class="text-[9px] font-bold uppercase tracking-[0.16em]" style="color: {{ $trHeroAccent }};">{{ website_content('training', 'eyebrow') }}</p>
-                            <h2 class="mt-1.5 text-xl font-extrabold leading-[1.12] tracking-tight">{!! website_hero_heading('training') !!}</h2>
-                        </div>
-                        <div id="mobile-tr-hero-carousel" class="col-span-5 flex flex-col items-center justify-center">
-                            <div class="relative flex h-32 w-full items-center justify-center">
-                                <div data-tr-hero-slide class="h-full w-full">
-                                    <img src="{{ website_content('training', 'hero_image') ? route('website-image', 'training') : asset('images/training-ikhwan-uniform.png') }}" alt="NDT Training Instructor" class="h-full w-full object-contain drop-shadow-md">
+                {{-- 3D Pop-Out Hero Card (Blue Concept) --}}
+                <div class="relative mt-5">
+                    <div class="relative rounded-3xl bg-dots hero-dots px-4 pt-4 pb-4 shadow-sm ring-1 ring-blue-200/70" style="background-color: {{ $trHeroBg }}; color: {{ $trHeroText }}; clip-path: inset(-48px 0 0 0 round 0 0 24px 24px);">
+                        <div class="grid w-full grid-cols-12 items-end gap-1">
+                            <div class="col-span-6 relative z-10 self-center py-2">
+                                <div class="flex items-center gap-2">
+                                    <img src="{{ asset('images/logo-multi-spec-sinergindo.png') }}" alt="Multi Spec Sinergindo" class="h-8 w-auto shrink-0 object-contain">
+                                    <p class="text-[11px] font-bold leading-tight text-slate-900">PT Multi Spec Sinergindo</p>
                                 </div>
-                                <div data-tr-hero-slide hidden class="h-full w-full">
-                                    <img src="{{ asset('images/training-arif-mt-cans-v2.png') }}" alt="NDT Magnetic Particle Instructor" class="h-full w-full object-contain drop-shadow-md">
-                                </div>
+                                <h2 class="mt-2 text-[19px] font-extrabold leading-[1.12] tracking-tight">{!! website_hero_heading('training') !!}</h2>
                             </div>
-                            <div class="mt-1 flex justify-center gap-1.5">
-                                <button type="button" data-tr-hero-dot="0" aria-label="Instructor 1" class="h-1.5 w-1.5 rounded-full bg-blue-700 transition-colors"></button>
-                                <button type="button" data-tr-hero-dot="1" aria-label="Instructor 2" class="h-1.5 w-1.5 rounded-full bg-blue-200 transition-colors"></button>
+                            <div class="col-span-6 relative z-20 -mt-9 -mb-4 flex items-end justify-end pointer-events-none">
+                                <img src="{{ asset('images/training-ikhwan-teaching.png').'?v='.@filemtime(public_path('images/training-ikhwan-teaching.png')) }}" alt="Ikhwan teaching NDT" class="h-48 w-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(15,23,42,0.18)]">
                             </div>
                         </div>
                     </div>
                 </div>
 
+                {{-- Pill Category Filter (Blue Concept) --}}
+                <div class="relative z-10 flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5 pb-0.5">
+                    @foreach([
+                        ['all', 'All'],
+                        ['ut', 'UT'],
+                        ['pt-mt', 'MT & PT'],
+                        ['utg', 'UTG'],
+                    ] as [$tKey, $tLabel])
+                        <button type="button" data-tr-series="{{ $tKey }}" class="{{ $tKey === 'all' ? 'shrink-0 rounded-full bg-blue-700 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 active:scale-95' : 'shrink-0 rounded-full bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-blue-200/70 backdrop-blur-md transition-all duration-200 hover:bg-white active:scale-95' }}">
+                            {{ $tLabel }}
+                        </button>
+                    @endforeach
+                </div>
+
                 {{-- Section Header --}}
-                <div class="flex items-center justify-between pt-1">
+                <div class="flex items-center justify-between pt-0.5">
                     <h3 id="tr-active-heading" class="text-sm font-extrabold tracking-tight text-[#1E324B]">Alumni Gallery</h3>
-                    <span class="text-[11px] font-semibold text-blue-700">{{ count($alumniEntries) }} Batches</span>
+                    <button type="button" id="btn-tr-view-all" class="text-[11px] font-bold text-blue-700 hover:text-blue-800">View All &rarr;</button>
                 </div>
 
                 @if(count($alumniEntries))
-                    {{-- Lookbook Coverflow Alumni Slider --}}
-                    <div id="tr-coverflow-stage" class="relative -mx-4 overflow-hidden bg-white py-3 border-y border-slate-100 select-none">
-                        <div id="tr-cf-viewport" class="relative h-52 w-full overflow-hidden">
+                    {{-- Lookbook Coverflow Alumni Slider (Unified Portrait Cards) --}}
+                    <div id="tr-coverflow-stage" class="relative -mx-4 overflow-hidden bg-white py-2 border-y border-slate-100 select-none">
+                        <div id="tr-cf-viewport" class="relative h-[328px] w-full overflow-hidden">
                             <div id="tr-cf-track" class="flex h-full items-center" style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;">
                                 @foreach($alumniEntries as $entry)
                                     @php($mLower = strtolower($entry['method']))
@@ -469,24 +487,35 @@
                                         data-price="{{ $periodText }}"
                                         data-description="{{ $entry['batch'] }}{{ $periodText ? ' · '.$periodText : '' }}"
                                         data-image="{{ route('alumni-photo', $entry['id']) }}"
-                                        class="flex aspect-[4/3] w-[216px] shrink-0 overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-200/80 focus:outline-none text-left"
+                                        class="flex min-h-[296px] w-[228px] shrink-0 flex-col justify-between rounded-3xl bg-[#F9F8F6] p-3 text-left ring-1 ring-slate-200/80 shadow-md focus:outline-none"
                                         style="transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease; transform-origin: center center;">
-                                        <div class="alumni-poster w-full h-full pointer-events-none">
-                                            <div class="alumni-photo-frame">
-                                                <img class="alumni-photo" src="{{ route('alumni-photo', $entry['id']) }}" alt="{{ $entry['method'] }}" loading="lazy">
-                                            </div>
-                                            <div class="alumni-brand-top">
-                                                <img src="{{ asset('images/logo-sqt.png') }}" alt="" class="alumni-logo">
-                                                <div><strong>PT Sarana Quality Teknik</strong><span>NDT Precision You Can Trust</span></div>
-                                            </div>
-                                            <div class="alumni-caption">
-                                                <div class="alumni-caption-info">
-                                                    <p class="alumni-caption-label">NDT TRAINING</p>
-                                                    <h3>{{ $entry['method'] }}</h3>
-                                                    <p>Batch {{ $entry['batch'] }} · {{ $entry['year'] }}</p>
-                                                    @if($periodText)<p>{{ $periodText }}</p>@endif
+                                        <div class="w-full overflow-hidden rounded-2xl bg-white shadow-sm">
+                                            <div class="alumni-poster w-full pointer-events-none">
+                                                <div class="alumni-photo-frame">
+                                                    <img class="alumni-photo" src="{{ route('alumni-photo', $entry['id']) }}" alt="{{ $entry['method'] }}" loading="lazy">
+                                                </div>
+                                                <div class="alumni-brand-top">
+                                                    <img src="{{ asset('images/logo-sqt.png') }}" alt="" class="alumni-logo">
+                                                    <div><strong>PT Sarana Quality Teknik</strong><span>NDT Precision You Can Trust</span></div>
+                                                </div>
+                                                <div class="alumni-caption">
+                                                    <div class="alumni-caption-info">
+                                                        <p class="alumni-caption-label">NDT TRAINING</p>
+                                                        <h3>{{ $entry['method'] }}</h3>
+                                                        <p>Batch {{ $entry['batch'] }} · {{ $entry['year'] }}</p>
+                                                        @if($periodText)<p>{{ $periodText }}</p>@endif
+                                                    </div>
                                                 </div>
                                             </div>
+                                        </div>
+                                        <div class="mt-2 min-w-0 flex-1">
+                                            <div class="flex items-center justify-between gap-1">
+                                                <span class="rounded-full bg-blue-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-blue-800">{{ $entry['year'] }} · {{ $entry['batch'] }}</span>
+                                                @if($periodText)
+                                                    <span class="truncate text-[9px] font-semibold text-slate-500">{{ $periodText }}</span>
+                                                @endif
+                                            </div>
+                                            <h4 class="mt-1.5 text-[13px] font-extrabold leading-snug tracking-tight text-[#1E324B] whitespace-normal">{{ $entry['method'] }}</h4>
                                         </div>
                                     </button>
                                 @endforeach
@@ -499,20 +528,11 @@
                             </button>
                         </div>
 
-                        <div class="mt-1 mb-2 flex items-center justify-center gap-2 text-[10px] font-semibold text-slate-400">
+                        <div class="mt-1.5 flex items-center justify-center gap-2 text-[10px] font-semibold text-slate-400">
                             <span id="tr-cf-counter">1 / {{ count($alumniEntries) }}</span>
                             <span>·</span>
-                            <span>Geser atau klik foto</span>
+                            <span>Geser atau klik kartu</span>
                         </div>
-
-                        <button type="button" id="tr-cf-meta" class="relative z-30 mx-4 block w-[calc(100%-2rem)] rounded-2xl bg-[#F9F8F6] px-4 py-3 text-left ring-1 ring-slate-200/80 shadow-sm transition active:scale-[0.99] hover:ring-blue-200">
-                            <div class="flex items-center justify-between gap-2">
-                                <span id="tr-cf-series" class="rounded-full bg-blue-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-blue-800">Alumni</span>
-                                <span id="tr-cf-price" class="text-[10px] font-semibold text-slate-500" hidden></span>
-                            </div>
-                            <h4 id="tr-cf-title" class="mt-1 truncate text-sm font-extrabold tracking-tight text-[#1E324B]">Training Method</h4>
-                            <p id="tr-cf-desc" class="truncate text-[10px] text-slate-500"></p>
-                        </button>
                     </div>
                 @else
                     <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">No alumni photos yet. Tap <strong>+ Add alumni</strong> to upload.</div>
@@ -594,7 +614,22 @@
                     <div><label class="block text-xs font-semibold text-slate-700">Price (IDR)</label><input name="price" maxlength="80" placeholder="Rp 5.000.000" data-idr-input class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-700">Description</label><textarea name="description" rows="3" required maxlength="1500" class="mt-1 w-full rounded-xl border-slate-300 text-sm"></textarea></div>
-                <div><label class="block text-xs font-semibold text-slate-700">Photo (Camera / Gallery)</label><input type="file" name="image" accept="image/*" class="mt-1 block w-full text-xs"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700">Photo (Camera / Gallery)</label>
+                    <input id="add-page-image" type="file" name="image" accept="image/*" class="sr-only">
+                    <div class="mt-1.5 grid grid-cols-2 gap-2">
+                        <button type="button" data-pick-gallery="add-page-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2.5 text-xs font-bold text-slate-700 transition active:scale-95">
+                            <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Galeri</span>
+                        </button>
+                        <button type="button" data-pick-camera="add-page-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 py-2.5 text-xs font-bold text-blue-800 transition active:scale-95">
+                            <svg class="h-4 w-4 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>Kamera</span>
+                        </button>
+                    </div>
+                    <p data-file-name="add-page-image" class="mt-1 text-[10px] text-slate-400">Belum ada gambar dipilih</p>
+                    <img id="add-page-preview" src="" alt="Preview" class="mt-2 h-24 w-full rounded-xl border border-slate-200 bg-slate-50 object-contain hidden">
+                </div>
                 <button type="submit" class="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-md" style="background:#1d4ed8; color:#ffffff;">Save Item</button>
             </form>
 
@@ -610,7 +645,22 @@
                     <div><label class="block text-xs font-semibold text-slate-700">Period Start</label><input type="date" name="period_start" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
                     <div><label class="block text-xs font-semibold text-slate-700">Period End</label><input type="date" name="period_end" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
                 </div>
-                <div><label class="block text-xs font-semibold text-slate-700">Alumni Photo (Camera / Gallery)</label><input type="file" name="photo" required accept="image/*" class="mt-1 block w-full text-xs"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700">Alumni Photo (Camera / Gallery)</label>
+                    <input id="add-al-photo" type="file" name="photo" required accept="image/*" class="sr-only">
+                    <div class="mt-1.5 grid grid-cols-2 gap-2">
+                        <button type="button" data-pick-gallery="add-al-photo" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2.5 text-xs font-bold text-slate-700 transition active:scale-95">
+                            <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Galeri</span>
+                        </button>
+                        <button type="button" data-pick-camera="add-al-photo" class="flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 py-2.5 text-xs font-bold text-blue-800 transition active:scale-95">
+                            <svg class="h-4 w-4 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>Kamera</span>
+                        </button>
+                    </div>
+                    <p data-file-name="add-al-photo" class="mt-1 text-[10px] text-slate-400">Belum ada foto dipilih</p>
+                    <img id="add-al-preview" src="" alt="Preview" class="mt-2 h-24 w-full rounded-xl border border-slate-200 bg-slate-50 object-contain hidden">
+                </div>
                 <button type="submit" class="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-md" style="background:#1d4ed8; color:#ffffff;">Upload Alumni Photo</button>
             </form>
 
@@ -625,7 +675,22 @@
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-700">Category</label><select name="category" required class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm">@foreach($equipmentCategories as $slug => $cat)<option value="{{ $slug }}">{{ $cat['title'] }}</option>@endforeach</select></div>
                 <div><label class="block text-xs font-semibold text-slate-700">Description</label><textarea name="description" rows="3" required maxlength="1000" class="mt-1 w-full rounded-xl border-slate-300 text-sm"></textarea></div>
-                <div><label class="block text-xs font-semibold text-slate-700">Photo (Camera / Gallery)</label><input type="file" name="image" accept="image/*" class="mt-1 block w-full text-xs"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700">Photo (Camera / Gallery)</label>
+                    <input id="add-eq-image" type="file" name="image" accept="image/*" class="sr-only">
+                    <div class="mt-1.5 grid grid-cols-2 gap-2">
+                        <button type="button" data-pick-gallery="add-eq-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2.5 text-xs font-bold text-slate-700 transition active:scale-95">
+                            <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Galeri</span>
+                        </button>
+                        <button type="button" data-pick-camera="add-eq-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 py-2.5 text-xs font-bold text-blue-800 transition active:scale-95">
+                            <svg class="h-4 w-4 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>Kamera</span>
+                        </button>
+                    </div>
+                    <p data-file-name="add-eq-image" class="mt-1 text-[10px] text-slate-400">Belum ada gambar dipilih</p>
+                    <img id="add-eq-preview" src="" alt="Preview" class="mt-2 h-24 w-full rounded-xl border border-slate-200 bg-slate-50 object-contain hidden">
+                </div>
                 <button type="submit" class="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-md" style="background:#1d4ed8; color:#ffffff;">Save Equipment Product</button>
             </form>
         </div>
@@ -653,7 +718,15 @@
                     <div><label class="block text-xs font-semibold text-slate-700">Period Start</label><input id="m-al-start" type="date" name="period_start" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
                     <div><label class="block text-xs font-semibold text-slate-700">Period End</label><input id="m-al-end" type="date" name="period_end" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
                 </div>
-                <div><label class="block text-xs font-semibold text-slate-700">Replace Photo</label><input id="m-al-photo" type="file" name="photo" accept="image/*" class="mt-1 block w-full text-xs"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700">Replace Photo</label>
+                    <input id="m-al-photo" type="file" name="photo" accept="image/*" class="sr-only">
+                    <div class="mt-1.5 grid grid-cols-2 gap-2">
+                        <button type="button" data-pick-gallery="m-al-photo" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 transition active:scale-95"><span>Galeri</span></button>
+                        <button type="button" data-pick-camera="m-al-photo" class="flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 py-2 text-xs font-bold text-blue-800 transition active:scale-95"><span>Kamera</span></button>
+                    </div>
+                    <p data-file-name="m-al-photo" class="mt-1 text-[10px] text-slate-400"></p>
+                </div>
                 <div class="flex gap-2 pt-2">
                     <button type="button" id="m-btn-delete-alumni" class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">Delete</button>
                     <button type="submit" class="flex-1 rounded-2xl py-3 text-sm font-bold text-white shadow-md" style="background:#1d4ed8; color:#ffffff;">Save Changes</button>
@@ -685,7 +758,15 @@
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-700">Category</label><select id="m-eq-category" name="category" required class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm">@foreach($equipmentCategories as $slug => $cat)<option value="{{ $slug }}">{{ $cat['title'] }}</option>@endforeach</select></div>
                 <div><label class="block text-xs font-semibold text-slate-700">Description</label><textarea id="m-eq-description" name="description" rows="3" required maxlength="1000" class="mt-1 w-full rounded-xl border-slate-300 text-sm"></textarea></div>
-                <div><label class="block text-xs font-semibold text-slate-700">Replace Photo</label><input id="m-eq-image" type="file" name="image" accept="image/*" class="mt-1 block w-full text-xs"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700">Replace Photo</label>
+                    <input id="m-eq-image" type="file" name="image" accept="image/*" class="sr-only">
+                    <div class="mt-1.5 grid grid-cols-2 gap-2">
+                        <button type="button" data-pick-gallery="m-eq-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 transition active:scale-95"><span>Galeri</span></button>
+                        <button type="button" data-pick-camera="m-eq-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 py-2 text-xs font-bold text-blue-800 transition active:scale-95"><span>Kamera</span></button>
+                    </div>
+                    <p data-file-name="m-eq-image" class="mt-1 text-[10px] text-slate-400"></p>
+                </div>
                 <button type="submit" class="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-md" style="background:#1d4ed8; color:#ffffff;">Save Changes</button>
             </form>
         </div>
@@ -719,7 +800,15 @@
                     <div><label class="block text-xs font-semibold text-slate-700">Stok</label><input id="m-cons-stock" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-700">Description</label><textarea id="m-cons-description" rows="3" required maxlength="1000" class="mt-1 w-full rounded-xl border-slate-300 text-sm"></textarea></div>
-                <div><label class="block text-xs font-semibold text-slate-700">Replace Photo</label><input id="m-cons-image" type="file" accept="image/*" class="mt-1 block w-full text-xs"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700">Replace Photo</label>
+                    <input id="m-cons-image" type="file" accept="image/*" class="sr-only">
+                    <div class="mt-1.5 grid grid-cols-2 gap-2">
+                        <button type="button" data-pick-gallery="m-cons-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 transition active:scale-95"><span>Galeri</span></button>
+                        <button type="button" data-pick-camera="m-cons-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 py-2 text-xs font-bold text-blue-800 transition active:scale-95"><span>Kamera</span></button>
+                    </div>
+                    <p data-file-name="m-cons-image" class="mt-1 text-[10px] text-slate-400"></p>
+                </div>
                 <button type="submit" class="w-full rounded-2xl py-3.5 text-sm font-bold text-white shadow-md" style="background:#1d4ed8; color:#ffffff;">Save Changes</button>
             </form>
         </div>
@@ -754,8 +843,16 @@
                         <span>Total Item</span>
                         <span id="cart-total-items" class="font-extrabold text-slate-900">0</span>
                     </div>
-                    <div class="mt-1 flex items-center justify-between text-sm font-extrabold text-[#1E324B]">
-                        <span>Estimasi Total</span>
+                    <div class="mt-1 flex items-center justify-between text-xs font-semibold text-slate-600">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal-amount" class="font-bold text-slate-800">Rp 0</span>
+                    </div>
+                    <div class="mt-1 flex items-center justify-between text-xs font-semibold text-slate-600">
+                        <span>PPN (11%)</span>
+                        <span id="cart-ppn-amount" class="font-bold text-slate-800">Rp 0</span>
+                    </div>
+                    <div class="mt-1.5 flex items-center justify-between border-t border-slate-200 pt-1.5 text-sm font-extrabold text-[#1E324B]">
+                        <span>Total (+ PPN 11%)</span>
                         <span id="cart-total-amount" class="text-emerald-700">Rp 0</span>
                     </div>
                     <button type="button" id="btn-cart-checkout" class="mt-3 w-full rounded-2xl bg-[#991B1B] py-3 text-sm font-bold text-white shadow-md transition active:scale-95">
@@ -842,7 +939,15 @@
                     <div><label class="block text-xs font-semibold text-slate-700">Price (IDR)</label><input id="m-item-price" name="price" maxlength="80" placeholder="Rp 5.000.000" data-idr-input class="mt-1 w-full rounded-xl border-slate-300 py-2.5 text-sm"></div>
                 </div>
                 <div><label class="block text-xs font-semibold text-slate-700">Description</label><textarea id="m-item-description" name="description" rows="3" required maxlength="1500" class="mt-1 w-full rounded-xl border-slate-300 text-sm"></textarea></div>
-                <div><label class="block text-xs font-semibold text-slate-700">Replace Photo</label><input id="m-item-image" type="file" name="image" accept="image/*" class="mt-1 block w-full text-xs"></div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700">Replace Photo</label>
+                    <input id="m-item-image" type="file" name="image" accept="image/*" class="sr-only">
+                    <div class="mt-1.5 grid grid-cols-2 gap-2">
+                        <button type="button" data-pick-gallery="m-item-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-bold text-slate-700 transition active:scale-95"><span>Galeri</span></button>
+                        <button type="button" data-pick-camera="m-item-image" class="flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 py-2 text-xs font-bold text-blue-800 transition active:scale-95"><span>Kamera</span></button>
+                    </div>
+                    <p data-file-name="m-item-image" class="mt-1 text-[10px] text-slate-400"></p>
+                </div>
                 <div class="flex gap-2 pt-2">
                     <button type="button" id="m-btn-delete-item" class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">Delete</button>
                     <button type="submit" class="flex-1 rounded-2xl py-3 text-sm font-bold text-white shadow-md" style="background:#1d4ed8; color:#ffffff;">Save Changes</button>
@@ -1023,12 +1128,20 @@
                 seriesBtns.forEach((btn) => {
                     const on = btn.dataset[cfg.seriesDataKey] === activeSeries;
                     btn.className = on
-                        ? 'shrink-0 rounded-full bg-slate-700 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 active:scale-95'
-                        : 'shrink-0 rounded-full bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-300/70 backdrop-blur-md transition-all duration-200 hover:bg-white active:scale-95';
+                        ? (cfg.activePillClass || 'shrink-0 rounded-full bg-slate-700 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 active:scale-95')
+                        : (cfg.idlePillClass || 'shrink-0 rounded-full bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-300/70 backdrop-blur-md transition-all duration-200 hover:bg-white active:scale-95');
                 });
                 if (headingEl) headingEl.textContent = cfg.labels[activeSeries] || cfg.labels.all;
                 items.forEach((el) => {
-                    el.style.display = (activeSeries === 'all' || el.dataset.series === activeSeries) ? '' : 'none';
+                    const hasStockFilter = cfg.seriesDataKey === 'eqSeries';
+                    const stockVal = parseInt(el.dataset.stock || '0', 10);
+                    let show = (activeSeries === 'all' || el.dataset.series === activeSeries);
+                    if (hasStockFilter) {
+                        show = activeSeries === 'out-of-stock'
+                            ? stockVal <= 0
+                            : (stockVal > 0 && (activeSeries === 'all' || el.dataset.series === activeSeries));
+                    }
+                    el.style.display = show ? '' : 'none';
                 });
                 idx = 0;
                 render();
@@ -1068,23 +1181,26 @@
                     openMobileCardModal(card);
                 });
             });
-            return { render };
+            return { render, selectSeries };
         }
 
         const eqCf = createCoverflow({
-            viewportId: 'eq-cf-viewport', trackId: 'eq-cf-track', itemSel: '[data-eq-cf-item]', itemW: 190,
+            viewportId: 'eq-cf-viewport', trackId: 'eq-cf-track', itemSel: '[data-eq-cf-item]', itemW: 228,
             seriesBtnSel: '[data-eq-series]', seriesDataKey: 'eqSeries', headingId: 'eq-active-heading',
             viewAllId: 'btn-eq-view-all', prevId: 'eq-cf-prev', nextId: 'eq-cf-next', metaId: 'eq-cf-meta',
             seriesElId: 'eq-cf-series', titleElId: 'eq-cf-title', descElId: 'eq-cf-desc', priceElId: 'eq-cf-price',
             counterId: 'eq-cf-counter', iconBgClass: 'bg-slate-100 text-slate-700',
-            labels: { all: 'All Equipment', ultrasonic: 'Ultrasonic Testing', 'magnetic-particle': 'Magnetic Particle', 'liquid-penetrant': 'Liquid Penetrant' },
+            labels: { all: 'All Equipment', ultrasonic: 'Ultrasonic Testing', 'magnetic-particle': 'Magnetic Particle', 'liquid-penetrant': 'Liquid Penetrant', 'out-of-stock': 'Out of Stock' },
         });
+        eqCf.selectSeries('all');
         const trCf = createCoverflow({
-            viewportId: 'tr-cf-viewport', trackId: 'tr-cf-track', itemSel: '[data-tr-cf-item]', itemW: 216,
+            viewportId: 'tr-cf-viewport', trackId: 'tr-cf-track', itemSel: '[data-tr-cf-item]', itemW: 228,
             seriesBtnSel: '[data-tr-series]', seriesDataKey: 'trSeries', headingId: 'tr-active-heading',
             viewAllId: 'btn-tr-view-all', prevId: 'tr-cf-prev', nextId: 'tr-cf-next', metaId: 'tr-cf-meta',
             seriesElId: 'tr-cf-series', titleElId: 'tr-cf-title', descElId: 'tr-cf-desc', priceElId: 'tr-cf-price',
             counterId: 'tr-cf-counter', iconBgClass: 'bg-blue-50 text-blue-700',
+            activePillClass: 'shrink-0 rounded-full bg-blue-700 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all duration-200 active:scale-95',
+            idlePillClass: 'shrink-0 rounded-full bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-blue-200/70 backdrop-blur-md transition-all duration-200 hover:bg-white active:scale-95',
             labels: { all: 'Alumni Gallery', ut: 'UT Alumni', 'pt-mt': 'MT & PT Alumni', utg: 'UTG (UT Thickness) Alumni' },
         });
 
@@ -1111,7 +1227,7 @@
         let activeConsSeries = 'all';
         const consSeriesBtns = document.querySelectorAll('[data-cons-series]');
         const consHeading = document.getElementById('cons-active-heading');
-        const consLabels = { 'all': 'All Consumables', 'premium-series': 'Premium Series', 'smartchoice': 'SmartChoice', 'high-temperature': 'High Temp' };
+        const consLabels = { 'all': 'All Consumables', 'premium-series': 'Premium Series', 'smartchoice': 'SmartChoice', 'high-temperature': 'High Temp', 'out-of-stock': 'Out of Stock' };
 
         function selectConsSeries(series) {
             activeConsSeries = (series === activeConsSeries && series !== 'all') ? 'all' : series;
@@ -1149,7 +1265,7 @@
             if (cfIndex >= visible.length) cfIndex = 0;
             if (cfIndex < 0) cfIndex = visible.length - 1;
 
-            const itemW = 190;
+            const itemW = 228;
             const vw = cfViewport.clientWidth || 360;
             const offset = (vw / 2) - (cfIndex * itemW + itemW / 2);
             cfTrack.style.transform = `translateX(${offset}px)`;
@@ -1229,7 +1345,13 @@
             let visibleCount = 0;
             activePanel.querySelectorAll('[data-mobile-card]').forEach((card) => {
                 const matchSearch = !q || card.dataset.search.includes(q);
-                const matchSeries = !isCons || activeConsSeries === 'all' || card.dataset.series === activeConsSeries;
+                let matchSeries = true;
+                if (isCons) {
+                    const stockVal = parseInt(card.dataset.stock || '0', 10);
+                    matchSeries = activeConsSeries === 'out-of-stock'
+                        ? stockVal <= 0
+                        : (stockVal > 0 && (activeConsSeries === 'all' || card.dataset.series === activeConsSeries));
+                }
                 const show = matchSearch && matchSeries;
                 card.style.display = show ? '' : 'none';
                 if (show) visibleCount++;
@@ -1358,6 +1480,37 @@
         const mItemPreview = document.getElementById('m-item-preview');
         bindPreview(document.getElementById('m-item-image'), mItemPreview);
 
+        bindPreview(document.getElementById('add-page-image'), document.getElementById('add-page-preview'));
+        bindPreview(document.getElementById('add-al-photo'), document.getElementById('add-al-preview'));
+        bindPreview(document.getElementById('add-eq-image'), document.getElementById('add-eq-preview'));
+
+        document.querySelectorAll('[data-pick-gallery]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const inp = document.getElementById(btn.dataset.pickGallery);
+                if (!inp) return;
+                inp.removeAttribute('capture');
+                inp.click();
+            });
+        });
+        document.querySelectorAll('[data-pick-camera]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const inp = document.getElementById(btn.dataset.pickCamera);
+                if (!inp) return;
+                inp.setAttribute('capture', 'environment');
+                inp.click();
+            });
+        });
+        document.querySelectorAll('[data-file-name]').forEach((labelEl) => {
+            const inp = document.getElementById(labelEl.dataset.fileName);
+            inp?.addEventListener('change', () => {
+                const f = inp.files && inp.files[0];
+                if (f) {
+                    labelEl.textContent = '✓ ' + f.name;
+                    labelEl.className = 'mt-1 text-[10px] font-semibold text-emerald-700';
+                }
+            });
+        });
+
         function openMobileCardModal(card) {
                 const kind = card.dataset.kind;
                 if (kind === 'alumni') {
@@ -1441,6 +1594,8 @@
         const cartListEl = document.getElementById('cart-items-list');
         const cartSummaryEl = document.getElementById('cart-summary');
         const cartTotalItemsEl = document.getElementById('cart-total-items');
+        const cartSubtotalAmountEl = document.getElementById('cart-subtotal-amount');
+        const cartPpnAmountEl = document.getElementById('cart-ppn-amount');
         const cartTotalAmountEl = document.getElementById('cart-total-amount');
         const cartFeedbackEl = document.getElementById('cart-feedback');
         const cartOrdersListEl = document.getElementById('cart-orders-list');
@@ -1495,8 +1650,12 @@
                     </div>
                 </div>`;
             }).join('');
+            const ppnAmount = Math.round(totalAmount * 0.11);
+            const grandTotal = totalAmount + ppnAmount;
             if (cartTotalItemsEl) cartTotalItemsEl.textContent = String(totalQty);
-            if (cartTotalAmountEl) cartTotalAmountEl.textContent = formatIdrInt(totalAmount);
+            if (cartSubtotalAmountEl) cartSubtotalAmountEl.textContent = formatIdrInt(totalAmount);
+            if (cartPpnAmountEl) cartPpnAmountEl.textContent = formatIdrInt(ppnAmount);
+            if (cartTotalAmountEl) cartTotalAmountEl.textContent = formatIdrInt(grandTotal);
             if (cartSummaryEl) cartSummaryEl.hidden = false;
 
             cartListEl.querySelectorAll('[data-cart-dec]').forEach((b) => b.addEventListener('click', () => {

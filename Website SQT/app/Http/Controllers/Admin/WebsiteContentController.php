@@ -147,6 +147,10 @@ class WebsiteContentController extends Controller
         $disk->put('website-content/consumables.json', json_encode($consumablesData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
         $disk->put('website-content/equipment-catalog.json', json_encode($eqCategories, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
 
+        $subtotal = $totalAmount;
+        $ppnAmount = (int) round($subtotal * 0.11);
+        $grandTotal = $subtotal + $ppnAmount;
+
         $orders = json_decode($disk->get('website-content/mobile-orders.json') ?: '[]', true) ?: [];
         $order = [
             'id' => 'ORD-'.now()->format('YmdHis'),
@@ -154,7 +158,9 @@ class WebsiteContentController extends Controller
             'notes' => $data['notes'] ?? '',
             'items' => $orderItems,
             'total_items' => $totalItems,
-            'total_amount' => $totalAmount,
+            'subtotal' => $subtotal,
+            'ppn_amount' => $ppnAmount,
+            'total_amount' => $grandTotal,
             'created_at' => now()->format('d M Y H:i'),
             'created_by' => auth()->user()->name ?? 'Admin',
         ];

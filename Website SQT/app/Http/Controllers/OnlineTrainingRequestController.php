@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\AdminNewTrainingRegistrationNotification;
 use App\Mail\OnlineTrainingRegistrationConfirmation;
 use App\Models\Batch;
 use App\Models\Participant;
@@ -62,6 +63,7 @@ class OnlineTrainingRequestController extends Controller
             });
             $this->syncToGoogleSheets($data, $stored, $request);
             $this->sendConfirmationEmail($data);
+            $this->sendAdminNotificationEmail($data);
         } catch (\Throwable $exception) {
             Storage::disk('local')->delete(array_values($stored));
             report($exception);
@@ -102,6 +104,37 @@ class OnlineTrainingRequestController extends Controller
                 'registration_type_label' => $data['registration_type'] === 'recertification' ? 'Renewal / Recertification' : 'Initial Certification',
                 'training' => $data['training'],
                 'schedule_label' => $scheduleLabel,
+            ]));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
+    private function sendAdminNotificationEmail(array $data): void
+    {
+        $adminEmail = (string) config('mail.from.address', 'admin@saranaqt.com');
+        if (empty($adminEmail)) {
+            return;
+        }
+
+        try {
+            $batch = !empty($data['batch_id']) ? Batch::find($data['batch_id']) : null;
+            $scheduleLabel = $batch
+                ? trim(($batch->batch_number ? 'Batch #' . $batch->batch_number . ' · ' : '') . $batch->start_date->format('d M Y') . ' – ' . $batch->end_date->format('d M Y'))
+                : (!empty($data['proposed_date']) ? 'Preferred date: ' . $data['proposed_date'] : 'To be confirmed');
+
+            Mail::to($adminEmail)->send(new AdminNewTrainingRegistrationNotification([
+                'applicant_type_label' => $data['applicant_type'] === 'company' ? 'Company' : 'Individual',
+                'name' => $data['name'],
+                'phone' => $data['phone'],
+                'email' => $data['applicant_type'] === 'company' ? ($data['contact_email'] ?? null) : ($data['email'] ?? null),
+                'company' => $data['applicant_type'] === 'company' ? ($data['company'] ?? null) : null,
+                'contact_name' => $data['contact_name'] ?? null,
+                'contact_phone' => $data['contact_phone'] ?? null,
+                'registration_type_label' => $data['registration_type'] === 'recertification' ? 'Renewal / Recertification' : 'Initial Certification',
+                'training' => $data['training'],
+                'schedule_label' => $scheduleLabel,
+                'notes' => $data['notes'] ?? null,
             ]));
         } catch (\Throwable $e) {
             report($e);
